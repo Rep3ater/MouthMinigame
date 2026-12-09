@@ -1,0 +1,40 @@
+/mouth start
+/mouth arena start
+/time set day
+/effect give @p mouthminigame:unknown_identity
+/effect give @p mouthminigame:unknown_identity infinite 1 true
+/kill 274d83a4-5761-4ee5-b267-38e9116ca417
+/mouth challenge 66
+/mouth challenge
+/mouth challenge 2
+/time set day
+/asmodeus
+/effect clear
+/mouth stop
+/asmodeus
+/effect give @s minecraft:strength 40 266
+/effect give @s minecraft:strength 40 25
+/summon mouthminigame:asmoday
+/effect clear
+/asmodeus
+/effect give @s minecraft:strength 40 25
+/summon mouthminigame:asmoday
+/asmodeus
+/effect give @s minecraft:strength 40 25
+/asmodeus
+/effect give @s minecraft:strength 40 25
+/summon mouthminigame:asmoday
+/asmodeus
+/effect give @s minecraft:strength infinite 25
+/asmodeus
+/effect give @s minecraft:strength infinite 25
+/summon mouthminigame:asmoday
+/asmodeus
+/summon mouthminigame:asmoday
+/asmodeus
+/effect give @s minecraft:strength infinite 25
+/asmodeus
+/effect give @s minecraft:strength infinite 25
+/asmodeus
+/give @s mouthminigame:barnabei_paper
+/give @s mouthminigame:gay_paper

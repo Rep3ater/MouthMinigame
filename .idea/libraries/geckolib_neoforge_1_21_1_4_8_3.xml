@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="geckolib-neoforge-1.21.1-4.8.3">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/libs/geckolib-neoforge-1.21.1-4.8.3.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

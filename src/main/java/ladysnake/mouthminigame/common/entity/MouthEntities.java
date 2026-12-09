@@ -1,0 +1,67 @@
+package ladysnake.mouthminigame.common.entity;
+
+import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.entity.pvp.BullDemonEntity;
+import ladysnake.mouthminigame.common.entity.pvp.MacePvperEntity;
+import ladysnake.mouthminigame.common.entity.pvp.PaperEntity;
+import ladysnake.mouthminigame.common.entity.pvp.SwordShieldEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class MouthEntities {
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+        DeferredRegister.create(Registries.ENTITY_TYPE, MouthMinigameMod.MOD_ID);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MouthEntity>> MOUTH = ENTITY_TYPES.register(
+        "mouth",
+        () -> EntityType.Builder.<MouthEntity>of(MouthEntity::new, MobCategory.MISC)
+            .sized(13.0F, 19.2F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("mouth").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BullDemonEntity>> BULL_DEMON = ENTITY_TYPES.register(
+        "bull_demon",
+        () -> EntityType.Builder.of(BullDemonEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("bull_demon").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SwordShieldEntity>> SWORD_SHIELD = ENTITY_TYPES.register(
+        "sword_shield",
+        () -> EntityType.Builder.of(SwordShieldEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("sword_shield").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MacePvperEntity>> MACE_PVPER = ENTITY_TYPES.register(
+        "mace_pvper",
+        () -> EntityType.Builder.of(MacePvperEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("mace_pvper").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PaperEntity>> PAPER = ENTITY_TYPES.register(
+        "paper",
+        () -> EntityType.Builder.of(PaperEntity::new, MobCategory.MISC)
+            .sized(0.75F, 0.9F)
+            .clientTrackingRange(4)
+            .build(MouthMinigameMod.id("paper").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<AsmodayEntity>> ASMODAY = ENTITY_TYPES.register(
+        "asmoday",
+        () -> EntityType.Builder.of(AsmodayEntity::new, MobCategory.MISC)
+            .sized(3.0F, 4.0F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("asmoday").toString())
+    );
+
+    private MouthEntities() {}
+}

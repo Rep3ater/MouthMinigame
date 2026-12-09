@@ -1,0 +1,16 @@
+{
+  "block.mouthminigame.floor": "Piso",
+  "block.mouthminigame.wall": "Parede",
+  "block.mouthminigame.top_wall": "Parede Superior",
+  "block.mouthminigame.ceiling": "Teto",
+  "block.mouthminigame.upside_down_iron_door": "Porta de Ferro Invertida",
+  "entity.mouthminigame.mouth": "Boca",
+  "entity.mouthminigame.bull_demon": "Bull Demon",
+  "entity.mouthminigame.sword_shield": "Espada & Escudo",
+  "entity.mouthminigame.mace_pvper": "Mace PvPer",
+  "item.mouthminigame.bull_demon_spawn_egg": "Ovo Gerador de Bull Demon",
+  "item.mouthminigame.sword_shield_spawn_egg": "Ovo Gerador de Espada & Escudo",
+  "item.mouthminigame.mace_pvper_spawn_egg": "Ovo Gerador de Mace PvPer",
+  "effect.mouthminigame.unknown_identity": "Identidade Desconhecida",
+  "effect.mouthminigame.unknown_identity.description": "Seu rosto não é mais seu."
+}

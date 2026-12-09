@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="artifacts">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/build/moddev/artifacts/neoforge-21.1.172-merged.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/moddev/artifacts/neoforge-21.1.172-sources.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/moddev/artifacts/neoforge-21.1.172.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/moddev/artifacts/neoforge-21.1.172-client-extra-aka-minecraft-resources.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

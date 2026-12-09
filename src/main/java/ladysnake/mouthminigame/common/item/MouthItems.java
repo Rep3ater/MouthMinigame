@@ -1,0 +1,29 @@
+package ladysnake.mouthminigame.common.item;
+
+import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class MouthItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MouthMinigameMod.MOD_ID);
+
+    public static final DeferredItem<Item> GAY_PAPER = ITEMS.register("gay_paper",
+            () -> new Item(new Item.Properties())
+    );
+    public static final DeferredItem<QuizPaperItem> BARNABEI_PAPER = ITEMS.register(
+        "barnabei_paper",
+        () -> new QuizPaperItem(QuizPaper.BARNABEI, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<QuizPaperItem> PURUSHOTTAM_PAPER = ITEMS.register(
+        "purshottam_paper",
+        () -> new QuizPaperItem(QuizPaper.PURUSHOTTAM, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<QuizPaperItem> FREDERICH_PAPER = ITEMS.register(
+        "frederich_paper",
+        () -> new QuizPaperItem(QuizPaper.FREDERICH, new Item.Properties().stacksTo(1))
+    );
+
+    private MouthItems() {}
+}

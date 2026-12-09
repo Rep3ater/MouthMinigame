@@ -1,0 +1,22 @@
+{
+  "entity.mouth.open": {
+    "sounds": [
+      "mouthminigame:mouth/open"
+    ]
+  },
+  "entity.mouth.close_impact": {
+    "sounds": [
+      "mouthminigame:mouth/close_impact"
+    ]
+  },
+  "entity.mouth.tense_music": {
+    "sounds": [
+      "mouthminigame:mouth/tense_music"
+    ]
+  },
+  "entity.mouth.heartbeat": {
+    "sounds": [
+      "mouthminigame:mouth/heartbeat"
+    ]
+  }
+}

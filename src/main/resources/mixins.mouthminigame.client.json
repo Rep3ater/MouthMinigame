@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "ladysnake.mouthminigame.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "AbstractClientPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

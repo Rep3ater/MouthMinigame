@@ -1,0 +1,8 @@
+Model Information:
+* title:	Mouth
+* source:	https://sketchfab.com/3d-models/mouth-0382ef3e20a742f5a76b9b41551c8d8a
+* author:	Russian guy (https://sketchfab.com/Russian_Guy2007)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

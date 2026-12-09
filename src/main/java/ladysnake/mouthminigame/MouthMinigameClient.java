@@ -1,0 +1,53 @@
+package ladysnake.mouthminigame;
+
+import ladysnake.mouthminigame.client.network.PaperClientNetworking;
+import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
+import ladysnake.mouthminigame.client.render.MouthChaseClientEffects;
+import ladysnake.mouthminigame.client.render.entity.MouthRenderer;
+import ladysnake.mouthminigame.client.render.entity.PaperEntityRenderer;
+import ladysnake.mouthminigame.client.render.entity.PvpPlayerRenderer;
+import ladysnake.mouthminigame.client.network.UnknownIdentityClientNetworking;
+import ladysnake.mouthminigame.client.render.entity.AsmodayRenderer;
+import ladysnake.mouthminigame.common.entity.MouthEntities;
+import net.minecraft.client.Minecraft;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+public final class MouthMinigameClient {
+    private MouthMinigameClient() {}
+
+    public static void init(IEventBus modEventBus) {
+        modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
+        modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
+        modEventBus.addListener(CutsceneClientNetworking::registerPayloadHandlers);
+        modEventBus.addListener(MouthMinigameClient::onRegisterRenderers);
+        NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFov);
+        NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFogColor);
+        NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onRenderFog);
+    }
+
+    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(MouthEntities.MOUTH.get(), MouthRenderer::new);
+        event.registerEntityRenderer(MouthEntities.PAPER.get(), PaperEntityRenderer::new);
+        event.registerEntityRenderer(MouthEntities.ASMODAY.get(), AsmodayRenderer::new);
+        event.registerEntityRenderer(
+            MouthEntities.BULL_DEMON.get(),
+            ctx -> new PvpPlayerRenderer(ctx, MouthMinigameMod.id("textures/entity/pvp/bull_demon.png"))
+        );
+        event.registerEntityRenderer(
+            MouthEntities.SWORD_SHIELD.get(),
+            ctx -> new PvpPlayerRenderer(ctx, MouthMinigameMod.id("textures/entity/pvp/sword_shield.png"))
+        );
+        event.registerEntityRenderer(
+            MouthEntities.MACE_PVPER.get(),
+            ctx -> new PvpPlayerRenderer(ctx, MouthMinigameMod.id("textures/entity/pvp/mace_pvper.png"))
+        );
+    }
+
+    private static void onClientTick(ClientTickEvent.Post event) {
+        MouthChaseClientEffects.tick(Minecraft.getInstance());
+    }
+}
