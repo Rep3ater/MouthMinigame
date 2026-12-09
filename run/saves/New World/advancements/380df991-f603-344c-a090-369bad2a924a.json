@@ -183,6 +183,7 @@
   "minecraft:adventure/kill_all_mobs": {
     "criteria": {
       "minecraft:stray": "2026-12-09 18:14:04 -0300",
+      "minecraft:spider": "2026-12-09 20:40:38 -0300",
       "minecraft:zombie": "2026-12-09 18:06:05 -0300"
     },
     "done": false

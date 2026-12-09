@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mouthminigame:gay_paper"
+    "layer0": "mouthminigame:item/gay_paper"
   }
 }
