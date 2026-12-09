@@ -26,3 +26,10 @@ config="mixins.mouthminigame.client.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="player_animation_library"
+    type="required"
+    versionRange="[1.1.6,)"
+    ordering="AFTER"
+    side="BOTH"
