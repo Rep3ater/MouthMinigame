@@ -11,7 +11,7 @@ Standalone Mouth Chase corridor minigame, entity, and custom school/corridor blo
 '''
 
 [[mixins]]
-config="mixins.mouthminigame.client.json"
+config="mixins.kingsrequiem.client.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"

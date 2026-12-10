@@ -1,0 +1,78 @@
+{
+  "entity.mouth.open": {
+    "sounds": [
+      "kingsrequiem:mouth/open"
+    ]
+  },
+  "entity.mouth.close_impact": {
+    "sounds": [
+      "kingsrequiem:mouth/close_impact"
+    ]
+  },
+  "entity.mouth.tense_music": {
+    "sounds": [
+      "kingsrequiem:mouth/tense_music"
+    ]
+  },
+  "entity.mouth.heartbeat": {
+    "sounds": [
+      "kingsrequiem:mouth/heartbeat"
+    ]
+  },
+  "item.vodka_shot.drink": {
+    "subtitle": "subtitles.kingsrequiem.vodka_shot.drink",
+    "sounds": [
+      "minecraft:random/drink"
+    ]
+  },
+  "item.vodka_shot.gulp": {
+    "subtitle": "subtitles.kingsrequiem.vodka_shot.gulp",
+    "sounds": [
+      "minecraft:random/burp"
+    ]
+  },
+  "item.vodka_shot.slide": {
+    "subtitle": "subtitles.kingsrequiem.vodka_shot.slide",
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2"
+    ]
+  },
+  "entity.player.hiccup": {
+    "subtitle": "subtitles.kingsrequiem.player.hiccup",
+    "sounds": [
+      "minecraft:random/burp"
+    ]
+  },
+  "entity.player.drunk_fall": {
+    "subtitle": "subtitles.kingsrequiem.player.drunk_fall",
+    "sounds": [
+      "minecraft:damage/fallbig"
+    ]
+  },
+  "dialogue.a": {
+    "sounds": [
+      "kingsrequiem:dialogue/a"
+    ]
+  },
+  "dialogue.e": {
+    "sounds": [
+      "kingsrequiem:dialogue/e"
+    ]
+  },
+  "dialogue.i": {
+    "sounds": [
+      "kingsrequiem:dialogue/i"
+    ]
+  },
+  "dialogue.o": {
+    "sounds": [
+      "kingsrequiem:dialogue/o"
+    ]
+  },
+  "dialogue.u": {
+    "sounds": [
+      "kingsrequiem:dialogue/u"
+    ]
+  }
+}

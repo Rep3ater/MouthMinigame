@@ -37,11 +37,11 @@ public final class VodkaShotClientNetworking {
             return;
         }
 
-        boolean started = controller.triggerAnimation(MouthMinigameMod.id("shot"));
+        boolean started = controller.triggerAnimation(MouthMinigameMod.id(payload.animation()));
         if (!started) {
-            LOGGER.error("PAL could not find animation mouthminigame:shot. Check that vodka.shot.json is loaded from assets/mouthminigame/player_animations and contains the animation key 'shot'.");
+            LOGGER.error("PAL could not find animation kingsrequiem:{}.", payload.animation());
         } else {
-            LOGGER.debug("Started PAL animation mouthminigame:shot for player {}.", player.getName().getString());
+            LOGGER.debug("Started PAL animation kingsrequiem:{} for player {}.", payload.animation(), player.getName().getString());
         }
     }
 }

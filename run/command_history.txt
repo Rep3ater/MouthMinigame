@@ -42,3 +42,7 @@
 /give @s minecraft:short_grass
 /give @s mouthminigame:vodka_shot
 /effect clear
+/time set day
+/effect clear
+/time set day
+/summon kingsrequiem:asmoday

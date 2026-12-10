@@ -2,7 +2,10 @@ package ladysnake.mouthminigame.common.item;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.MaceItem;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -33,6 +36,18 @@ public final class MouthItems {
     public static final DeferredItem<QuizPaperItem> FREDERICH_PAPER = ITEMS.register(
         "frederich_paper",
         () -> new QuizPaperItem(QuizPaper.FREDERICH, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<MaceItem> BAALS_MACE = ITEMS.register(
+        "baals_mace",
+        () -> new MaceItem(new Item.Properties()
+            .rarity(Rarity.EPIC)
+            .durability(500)
+            .component(DataComponents.TOOL, MaceItem.createToolProperties())
+            .attributes(MaceItem.createAttributes()))
+    );
+    public static final DeferredItem<TrumpetItem> TRUMPET = ITEMS.register(
+        "trumpet",
+        () -> new TrumpetItem(new Item.Properties().stacksTo(1))
     );
 
     private MouthItems() {}

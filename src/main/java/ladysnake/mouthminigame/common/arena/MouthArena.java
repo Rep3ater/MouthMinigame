@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Places the static school arena ({@code data/mouthminigame/structure/mouth_arena.nbt}) centered on a player.
+ * Places the static school arena ({@code data/kingsrequiem/structure/mouth_arena.nbt}) centered on a player.
  *
  * <p>The structure is deliberately not registered as a worldgen structure or structure set, so the only way
  * to spawn it is the {@code /mouth arena start} command.</p>

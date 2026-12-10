@@ -3,31 +3,31 @@ loaderVersion="[4,)"
 license="GPL-3.0-or-later"
 
 [[mods]]
-modId="mouthminigame"
+modId="kingsrequiem"
 version="1.0.0"
-displayName="Mouth Minigame"
+displayName="KingsRequiem"
 description='''
 Standalone Mouth Chase corridor minigame, entity, and custom school/corridor blocks for NeoForge 1.21.1.
 '''
 
 [[mixins]]
-config="mixins.mouthminigame.client.json"
+config="mixins.kingsrequiem.client.json"
 
-[[dependencies.mouthminigame]]
+[[dependencies.kingsrequiem]]
     modId="neoforge"
     type="required"
     versionRange="[21.1.172,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.mouthminigame]]
+[[dependencies.kingsrequiem]]
     modId="minecraft"
     type="required"
     versionRange="[1.21.1,1.22)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.mouthminigame]]
+[[dependencies.kingsrequiem]]
     modId="player_animation_library"
     type="required"
     versionRange="[1.1.6,)"

@@ -5,6 +5,12 @@ import com.zigythebird.playeranim.api.PlayerAnimationFactory;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import com.zigythebird.playeranimcore.enums.PlayState;
+import ladysnake.mouthminigame.client.drunk.DrunkClientEffects;
+import ladysnake.mouthminigame.client.gui.DialogueScreen;
+import ladysnake.mouthminigame.client.render.entity.DialogueNpcRenderer;
+import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
+import ladysnake.mouthminigame.client.drunk.DrunkShaderRenderer;
+import ladysnake.mouthminigame.client.render.entity.SlidingShotRenderer;
 import ladysnake.mouthminigame.client.network.PaperClientNetworking;
 import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
 import ladysnake.mouthminigame.client.render.MouthChaseClientEffects;
@@ -27,6 +33,7 @@ public final class MouthMinigameClient {
     private MouthMinigameClient() {}
 
     public static void init(IEventBus modEventBus) {
+        DialogueNetworking.setClientHandler(DialogueScreen::receive);
         VodkaShotNetworking.setClientHandler(VodkaShotClientNetworking::handle);
         modEventBus.addListener(MouthMinigameClient::onClientSetup);
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
@@ -37,6 +44,15 @@ public final class MouthMinigameClient {
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFov);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFogColor);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onRenderFog);
+        NeoForge.EVENT_BUS.addListener(DrunkClientEffects::onComputeCameraAngles);
+        NeoForge.EVENT_BUS.addListener(DrunkClientEffects::onMovementInput);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, DrunkClientEffects::onRenderPlayerPre);
+        NeoForge.EVENT_BUS.addListener(DrunkClientEffects::onRenderPlayerPost);
+        NeoForge.EVENT_BUS.addListener(DrunkShaderRenderer::onRenderGuiPre);
+        NeoForge.EVENT_BUS.addListener(DialogueScreen::hideHud);
+        modEventBus.addListener(DrunkClientEffects::registerGuiLayers);
+        modEventBus.addListener(DrunkShaderRenderer::registerReloadListener);
+        VodkaShotNetworking.setLeanClientHandler(DrunkClientEffects::handleRemoteLean);
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
@@ -68,7 +84,10 @@ public final class MouthMinigameClient {
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MouthEntities.MOUTH.get(), MouthRenderer::new);
         event.registerEntityRenderer(MouthEntities.PAPER.get(), PaperEntityRenderer::new);
+        event.registerEntityRenderer(MouthEntities.BELETH.get(), ctx -> new DialogueNpcRenderer(ctx, "makena"));
+        event.registerEntityRenderer(MouthEntities.PURSON.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
         event.registerEntityRenderer(MouthEntities.ASMODAY.get(), AsmodayRenderer::new);
+        event.registerEntityRenderer(MouthEntities.SLIDING_SHOT.get(), SlidingShotRenderer::new);
         event.registerEntityRenderer(
             MouthEntities.BULL_DEMON.get(),
             ctx -> new PvpPlayerRenderer(ctx, MouthMinigameMod.id("textures/entity/pvp/bull_demon.png"))
@@ -85,5 +104,6 @@ public final class MouthMinigameClient {
 
     private static void onClientTick(ClientTickEvent.Post event) {
         MouthChaseClientEffects.tick(Minecraft.getInstance());
+        DrunkClientEffects.tick(Minecraft.getInstance());
     }
 }

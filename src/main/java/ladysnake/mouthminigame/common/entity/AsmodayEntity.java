@@ -1,5 +1,7 @@
 package ladysnake.mouthminigame.common.entity;
 
+import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
+import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -23,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The Asmoday entity from the /asmodeus finale. It loops the squirm animation and
- * switches to hold_out when the player right clicks it.
+ * switches to hold_out when the player sneaks and right clicks it.
  */
 public class AsmodayEntity extends Entity implements GeoEntity {
     private static final Logger LOGGER = LoggerFactory.getLogger(AsmodayEntity.class);
@@ -78,11 +80,21 @@ public class AsmodayEntity extends Entity implements GeoEntity {
     }
 
     @Override
+    public boolean isPickable() {
+        return isAlive();
+    }
+
+    @Override
     public InteractionResult interactAt(Player player, Vec3 hitVec, InteractionHand hand) {
-        if (!this.level().isClientSide()) {
-            this.entityData.set(DATA_HOLD_OUT, !this.entityData.get(DATA_HOLD_OUT));
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer serverPlayer) {
+            if (player.isShiftKeyDown()) {
+                this.entityData.set(DATA_HOLD_OUT, !this.entityData.get(DATA_HOLD_OUT));
+            } else {
+                DialogueNetworking.open(serverPlayer, this);
+            }
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level().isClientSide());
     }
 
     @Override

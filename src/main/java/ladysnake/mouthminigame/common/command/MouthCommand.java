@@ -72,7 +72,7 @@ public final class MouthCommand {
                     .executes(context -> {
                         Entity target = EntityArgument.getEntity(context, "target");
                         if (!(target instanceof MouthEntity mouth)) {
-                            context.getSource().sendFailure(Component.literal("Target is not a mouthminigame:mouth entity"));
+                            context.getSource().sendFailure(Component.literal("Target is not a kingsrequiem:mouth entity"));
                             return 0;
                         }
                         String arg = StringArgumentType.getString(context, "open").trim().toLowerCase(java.util.Locale.ROOT);

@@ -16,5 +16,5 @@ jdk.naming.dns/com.sun.jndi.dns=java.naming
 "-DlegacyClassPath.file=C:\\Mods developer\\MouthMinigame\\build\\moddev\\gameTestServerLegacyClasspath.txt"
 -Dneoforge.enableGameTest=true
 -Dneoforge.gameTestServer=true
--Dneoforge.enabledGameTestNamespaces=mouthminigame
+-Dneoforge.enabledGameTestNamespaces=kingsrequiem
 -Dforge.logging.markers=REGISTRIES

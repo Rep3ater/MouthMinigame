@@ -63,5 +63,26 @@ public final class MouthEntities {
             .build(MouthMinigameMod.id("asmoday").toString())
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SlidingShotEntity>> SLIDING_SHOT = ENTITY_TYPES.register(
+        "sliding_shot",
+        () -> EntityType.Builder.<SlidingShotEntity>of(SlidingShotEntity::new, MobCategory.MISC)
+            .sized(0.4F, 0.6F)
+            .noSave()
+            .noSummon()
+            .clientTrackingRange(8)
+            .updateInterval(20)
+            .build(MouthMinigameMod.id("sliding_shot").toString())
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> BELETH = registerNpc("beleth");
+    public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> PURSON = registerNpc("purson");
+
+    private static DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> registerNpc(String name) {
+        return ENTITY_TYPES.register(name, () -> EntityType.Builder.of(DialogueNpc::new, MobCategory.MISC)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id(name).toString()));
+    }
+
     private MouthEntities() {}
 }

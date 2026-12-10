@@ -12,6 +12,8 @@ public final class UnknownIdentityEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> UNKNOWN_IDENTITY =
         MOB_EFFECTS.register("unknown_identity", UnknownIdentityStatusEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> DRUNK =
+        MOB_EFFECTS.register("drunk", DrunkStatusEffect::new);
 
     private UnknownIdentityEffects() {}
 }

@@ -200,5 +200,17 @@
     },
     "done": true
   },
+  "minecraft:recipes/redstone/trapped_chest": {
+    "criteria": {
+      "has_tripwire_hook": "2026-12-09 22:04:15 -0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/packed_ice": {
+    "criteria": {
+      "has_ice": "2026-12-10 00:33:59 -0300"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }

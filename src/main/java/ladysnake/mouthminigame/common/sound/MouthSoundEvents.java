@@ -18,6 +18,16 @@ public final class MouthSoundEvents {
         register("entity.mouth.tense_music");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_MOUTH_HEARTBEAT =
         register("entity.mouth.heartbeat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VODKA_SHOT_DRINK =
+        register("item.vodka_shot.drink");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VODKA_SHOT_GULP =
+        register("item.vodka_shot.gulp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VODKA_SHOT_SLIDE =
+        register("item.vodka_shot.slide");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PLAYER_HICCUP =
+        register("entity.player.hiccup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PLAYER_DRUNK_FALL =
+        register("entity.player.drunk_fall");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String path) {
         return SOUND_EVENTS.register(path, () -> SoundEvent.createVariableRangeEvent(MouthMinigameMod.id(path)));

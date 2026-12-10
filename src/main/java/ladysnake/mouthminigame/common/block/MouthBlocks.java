@@ -25,6 +25,10 @@ public final class MouthBlocks {
         "top_wall", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)));
     public static final DeferredBlock<Block> CEILING = BLOCKS.register(
         "ceiling", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)));
+    public static final DeferredBlock<Block> CRISTAL_BALL = BLOCKS.register(
+        "cristal_ball", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.GLASS)));
+    public static final DeferredBlock<Block> PARTY_CARPET = BLOCKS.register(
+        "party_carpet", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)));
     public static final DeferredBlock<UpsideDownIronDoorBlock> UPSIDE_DOWN_IRON_DOOR = BLOCKS.register(
         "upside_down_iron_door", () -> new UpsideDownIronDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR)));
 
@@ -44,10 +48,19 @@ public final class MouthBlocks {
         "top_wall", () -> new BlockItem(TOP_WALL.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> CEILING_ITEM = ITEMS.register(
         "ceiling", () -> new BlockItem(CEILING.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> CRISTAL_BALL_ITEM = ITEMS.register(
+        "cristal_ball", () -> new BlockItem(CRISTAL_BALL.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> PARTY_CARPET_ITEM = ITEMS.register(
+        "party_carpet", () -> new BlockItem(PARTY_CARPET.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> UPSIDE_DOWN_IRON_DOOR_ITEM = ITEMS.register(
         "upside_down_iron_door", () -> new BlockItem(UPSIDE_DOWN_IRON_DOOR.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> VODKA_SHOT_ITEM = ITEMS.register(
         "vodka_shot", () -> new BlockItem(VODKA_SHOT.get(), new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> BELETH_SPAWN_EGG = ITEMS.register(
+        "beleth_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.BELETH, 0x5E296E, 0xF3C75D, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> PURSON_SPAWN_EGG = ITEMS.register(
+        "purson_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.PURSON, 0x203C37, 0xA7BF79, new Item.Properties()));
 
     public static final DeferredItem<DeferredSpawnEggItem> BULL_DEMON_SPAWN_EGG = ITEMS.register(
         "bull_demon_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.BULL_DEMON, 0xD96B14, 0xF5D142, new Item.Properties()));

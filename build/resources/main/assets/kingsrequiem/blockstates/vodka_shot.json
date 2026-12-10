@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "empty=false,drinking=false": {
+      "model": "kingsrequiem:block/vodka_shot_full"
+    },
+    "empty=false,drinking=true": {
+      "model": "kingsrequiem:block/vodka_shot_full"
+    },
+    "empty=true,drinking=false": {
+      "model": "kingsrequiem:block/vodka_shot_empty"
+    },
+    "empty=true,drinking=true": {
+      "model": "kingsrequiem:block/vodka_shot_empty"
+    }
+  }
+}

@@ -21,7 +21,7 @@ C:\\Users\\gusta\\.gradle\\caches\\neoformruntime\\assets
 
 # User Supplied Program Arguments
 --mod
-mouthminigame
+kingsrequiem
 --all
 --output
 "C:\\Mods developer\\MouthMinigame\\src\\generated\\resources"

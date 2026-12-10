@@ -1,6 +1,7 @@
 package ladysnake.mouthminigame;
 
 import ladysnake.mouthminigame.common.block.MouthBlocks;
+import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
 import ladysnake.mouthminigame.common.command.MouthCommand;
 import ladysnake.mouthminigame.common.entity.MouthChaseMinigame;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
@@ -17,6 +18,8 @@ import ladysnake.mouthminigame.common.network.UnknownIdentitySync;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -28,15 +31,21 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @Mod(MouthMinigameMod.MOD_ID)
 public final class MouthMinigameMod {
-    public static final String MOD_ID = "mouthminigame";
+    public static final String MOD_ID = "kingsrequiem";
 
     public MouthMinigameMod(IEventBus modEventBus) {
+        aliasLegacyIds(MouthBlocks.BLOCKS, MouthBlocks.ITEMS, MouthItems.ITEMS, MouthEntities.ENTITY_TYPES,
+            MouthSoundEvents.SOUND_EVENTS, UnknownIdentityEffects.MOB_EFFECTS,
+            ladysnake.mouthminigame.common.effect.MouthPotions.POTIONS);
+        modEventBus.addListener(DialogueNetworking::register);
         MouthBlocks.BLOCKS.register(modEventBus);
         MouthBlocks.ITEMS.register(modEventBus);
         MouthItems.ITEMS.register(modEventBus);
         MouthEntities.ENTITY_TYPES.register(modEventBus);
         MouthSoundEvents.SOUND_EVENTS.register(modEventBus);
         UnknownIdentityEffects.MOB_EFFECTS.register(modEventBus);
+        ladysnake.mouthminigame.common.effect.MouthPotions.POTIONS.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.effect.MouthPotions::registerBrewing);
         modEventBus.addListener(UnknownIdentityNetworking::registerPayloadHandlers);
         // Register vodka-shot networking on integrated and dedicated servers.
         modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
@@ -50,10 +59,20 @@ public final class MouthMinigameMod {
 
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onServerTick);
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onRegisterCommands);
+        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.dialogue.LingoDictionary::onLogin);
         UnknownIdentitySync.register();
 
         if (FMLEnvironment.dist.isClient()) {
             MouthMinigameClient.init(modEventBus);
+        }
+    }
+
+    private static void aliasLegacyIds(DeferredRegister<?>... registers) {
+        for (DeferredRegister<?> register : registers) {
+            for (var entry : register.getEntries()) {
+                ResourceLocation current = entry.getId();
+                register.addAlias(ResourceLocation.fromNamespaceAndPath("mouthminigame", current.getPath()), current);
+            }
         }
     }
 
@@ -67,9 +86,17 @@ public final class MouthMinigameMod {
             event.accept(MouthBlocks.WALL_ITEM.get());
             event.accept(MouthBlocks.TOP_WALL_ITEM.get());
             event.accept(MouthBlocks.CEILING_ITEM.get());
+            event.accept(MouthBlocks.CRISTAL_BALL_ITEM.get());
+            event.accept(MouthBlocks.PARTY_CARPET_ITEM.get());
             event.accept(MouthBlocks.UPSIDE_DOWN_IRON_DOOR_ITEM.get());
             event.accept(MouthBlocks.VODKA_SHOT_ITEM.get());
+        } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(MouthItems.BAALS_MACE.get());
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(MouthItems.TRUMPET.get());
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(MouthBlocks.BELETH_SPAWN_EGG.get());
+            event.accept(MouthBlocks.PURSON_SPAWN_EGG.get());
             event.accept(MouthBlocks.BULL_DEMON_SPAWN_EGG.get());
             event.accept(MouthBlocks.SWORD_SHIELD_SPAWN_EGG.get());
             event.accept(MouthBlocks.MACE_PVPER_SPAWN_EGG.get());
@@ -77,19 +104,24 @@ public final class MouthMinigameMod {
     }
 
     private static void onEntityAttributes(EntityAttributeCreationEvent event) {
+        event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
+        event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BULL_DEMON.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.SWORD_SHIELD.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.MACE_PVPER.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
     }
 
     private static void onServerTick(ServerTickEvent.Post event) {
+        DialogueNetworking.tick(event.getServer());
         VodkaShotNetworking.tick(event.getServer());
+        ladysnake.mouthminigame.common.drunk.DrunkHandler.tick(event.getServer());
         Cutscene.tick(event.getServer());
         MouthChaseMinigame.tick(event.getServer());
         AsmodaySequence.tick(event.getServer());
     }
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(ladysnake.mouthminigame.common.command.LingoCommand.command());
         event.getDispatcher().register(MouthCommand.mouthCommand());
         event.getDispatcher().register(MouthCommand.asmodaeCommand());
     }
