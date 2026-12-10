@@ -61,6 +61,8 @@ public final class MouthBlocks {
         "beleth_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.BELETH, 0x5E296E, 0xF3C75D, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> PURSON_SPAWN_EGG = ITEMS.register(
         "purson_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.PURSON, 0x203C37, 0xA7BF79, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MAID_SPAWN_EGG = ITEMS.register(
+        "maid_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.MAID, 0xE8DCCB, 0x6B355A, new Item.Properties()));
 
     public static final DeferredItem<DeferredSpawnEggItem> BULL_DEMON_SPAWN_EGG = ITEMS.register(
         "bull_demon_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.BULL_DEMON, 0xD96B14, 0xF5D142, new Item.Properties()));
