@@ -170,6 +170,7 @@ public class DialogueNpc extends PathfinderMob {
     }
 
     private void rememberHome() {
+        if (getType() != MouthEntities.MAID.get() && getType() != MouthEntities.KNIGHT.get()) return;
         if (getPersistentData().contains(HOME_X)) return;
         BlockPos spawn = blockPosition();
         getPersistentData().putInt(HOME_X, spawn.getX());
