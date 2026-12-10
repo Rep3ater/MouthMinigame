@@ -86,6 +86,7 @@ public final class MouthMinigameClient {
         event.registerEntityRenderer(MouthEntities.PAPER.get(), PaperEntityRenderer::new);
         event.registerEntityRenderer(MouthEntities.BELETH.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/beleth.png")));
         event.registerEntityRenderer(MouthEntities.PURSON.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
+        event.registerEntityRenderer(MouthEntities.MAID.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
         event.registerEntityRenderer(MouthEntities.ASMODAY.get(), AsmodayRenderer::new);
         event.registerEntityRenderer(MouthEntities.SLIDING_SHOT.get(), SlidingShotRenderer::new);
         event.registerEntityRenderer(
