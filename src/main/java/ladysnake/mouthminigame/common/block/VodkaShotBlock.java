@@ -36,6 +36,8 @@ public class VodkaShotBlock extends Block {
                     InteractionHand.MAIN_HAND,
                     new ItemStack(MouthItems.VODKA_SHOT_IN_HAND.get())
             );
+            serverPlayer.inventoryMenu.broadcastChanges();
+            serverPlayer.containerMenu.broadcastChanges();
 
             VodkaShotNetworking.startDrink(serverPlayer);
         }
