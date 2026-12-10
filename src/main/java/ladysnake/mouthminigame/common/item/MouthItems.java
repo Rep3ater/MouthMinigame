@@ -49,9 +49,9 @@ public final class MouthItems {
             .component(DataComponents.TOOL, MaceItem.createToolProperties())
             .attributes(MaceItem.createAttributes()))
     );
-    public static final DeferredItem<Item> ASMODAYS_SPEAR = ITEMS.register(
+    public static final DeferredItem<AsmodaysSpearItem> ASMODAYS_SPEAR = ITEMS.register(
         "asmodays_spear",
-        () -> new Item(new Item.Properties()
+        () -> new AsmodaysSpearItem(new Item.Properties()
             .rarity(Rarity.EPIC)
             .durability(900)
             .attributes(ItemAttributeModifiers.builder()
