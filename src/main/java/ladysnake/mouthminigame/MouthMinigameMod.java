@@ -38,10 +38,11 @@ public final class MouthMinigameMod {
         MouthSoundEvents.SOUND_EVENTS.register(modEventBus);
         UnknownIdentityEffects.MOB_EFFECTS.register(modEventBus);
         modEventBus.addListener(UnknownIdentityNetworking::registerPayloadHandlers);
+        // Register vodka-shot networking on integrated and dedicated servers.
+        modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
         if (FMLEnvironment.dist.isDedicatedServer()) {
             modEventBus.addListener(PaperNetworking::registerPayloadHandlers);
             modEventBus.addListener(CutsceneNetworking::registerPayloadHandlers);
-            modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
         }
 
         modEventBus.addListener(MouthMinigameMod::onBuildCreativeTab);
