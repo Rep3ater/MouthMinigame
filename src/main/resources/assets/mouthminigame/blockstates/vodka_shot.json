@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "empty=false,drinking=false": {
       "model": "mouthminigame:block/vodka_shot_full"
+    },
+    "empty=false,drinking=true": {
+      "model": "mouthminigame:block/vodka_shot_full"
+    },
+    "empty=true,drinking=false": {
+      "model": "mouthminigame:block/vodka_shot_empty"
+    },
+    "empty=true,drinking=true": {
+      "model": "mouthminigame:block/vodka_shot_empty"
     }
   }
 }
