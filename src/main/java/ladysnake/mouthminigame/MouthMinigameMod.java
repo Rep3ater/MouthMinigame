@@ -17,6 +17,7 @@ import ladysnake.mouthminigame.common.effect.UnknownIdentityEffects;
 import ladysnake.mouthminigame.common.network.UnknownIdentityNetworking;
 import ladysnake.mouthminigame.common.network.UnknownIdentitySync;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
+import ladysnake.mouthminigame.common.world.CastleStructure;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.entity.Mob;
@@ -44,6 +45,7 @@ public final class MouthMinigameMod {
         MouthItems.ITEMS.register(modEventBus);
         MouthEntities.ENTITY_TYPES.register(modEventBus);
         MouthSoundEvents.SOUND_EVENTS.register(modEventBus);
+        CastleStructure.register(modEventBus);
         UnknownIdentityEffects.MOB_EFFECTS.register(modEventBus);
         ladysnake.mouthminigame.common.effect.MouthPotions.POTIONS.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.effect.MouthPotions::registerBrewing);
@@ -110,6 +112,7 @@ public final class MouthMinigameMod {
     }
 
     private static void onEntityAttributes(EntityAttributeCreationEvent event) {
+        event.put(MouthEntities.ASMODAY.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BULL_DEMON.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());

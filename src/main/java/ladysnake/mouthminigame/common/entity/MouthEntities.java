@@ -58,7 +58,7 @@ public final class MouthEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<AsmodayEntity>> ASMODAY = ENTITY_TYPES.register(
         "asmoday",
         () -> EntityType.Builder.of(AsmodayEntity::new, MobCategory.MISC)
-            .sized(3.0F, 4.0F)
+            .sized(0.65F, 1.9F)
             .clientTrackingRange(10)
             .build(MouthMinigameMod.id("asmoday").toString())
     );

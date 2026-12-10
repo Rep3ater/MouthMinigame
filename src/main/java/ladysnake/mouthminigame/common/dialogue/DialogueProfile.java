@@ -13,7 +13,8 @@ public enum DialogueProfile {
     PURSON;
 
     public static final String KEY = "dialogue.kingsrequiem.";
-    public static final int LINES_PER_TONE = 4;
+    public static final int GREETINGS_PER_STANDING = 6;
+    public static final int MAX_BOND = 40;
 
     public enum Tone {
         HOSTILE(-4),
@@ -46,12 +47,34 @@ public enum DialogueProfile {
     }
 
     public static String standing(int friendship) {
+        if (friendship >= MAX_BOND) return "devoted";
+        if (friendship >= 22) return "trusted";
+        return responseStanding(friendship);
+    }
+
+    public static String responseStanding(int friendship) {
         if (friendship <= -6) return "wary";
         if (friendship >= 8) return "close";
         return "neutral";
     }
 
-    public int influence(Tone tone, int option) {
+    public int loreFragments() {
+        return switch (this) {
+            case ASMODAY, BELETH -> 18;
+            case PURSON -> 10;
+        };
+    }
+
+    public int linesPerTone() {
+        return this == PURSON ? 11 : 14;
+    }
+
+    public boolean enjoysProvocation(int score) {
+        return this == ASMODAY && score >= 14 || this == PURSON && score >= 22;
+    }
+
+    public int influence(Tone tone, int option, int score) {
+        if (tone == Tone.HOSTILE && enjoysProvocation(score)) return 2;
         return switch (this) {
             case ASMODAY -> tone == Tone.QUESTION && option == 2 ? -1 : tone.influence;
             case BELETH -> tone == Tone.FRIENDLY && option == 1 ? 4 : tone.influence;

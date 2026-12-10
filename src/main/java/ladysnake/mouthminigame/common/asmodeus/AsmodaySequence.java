@@ -299,6 +299,7 @@ public final class AsmodaySequence {
         if (asmoday == null) {
             return;
         }
+        asmoday.setFinaleForm(true);
         double x = player.getX() + player.getLookAngle().x * 2.5D;
         double z = player.getZ() + player.getLookAngle().z * 2.5D;
         double y = player.getY();

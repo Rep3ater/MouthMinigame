@@ -83,6 +83,7 @@ public final class DialogueScreen extends Screen {
         this.view = view;
         String template = view.lingo().isEmpty() ? Component.translatable(view.reply()).getString()
             : Component.translatable(view.reply(), "\u0001").getString();
+        if (!view.aside().isEmpty()) template += " " + Component.translatable(view.aside()).getString();
         lingoStart = template.indexOf('\u0001');
         lingoEnd = lingoStart + view.lingo().length();
         reply = template.replace("\u0001", view.lingo());

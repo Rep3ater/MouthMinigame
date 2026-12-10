@@ -46,3 +46,5 @@
 /effect clear
 /time set day
 /summon kingsrequiem:asmoday
+/time set day
+/weather clear

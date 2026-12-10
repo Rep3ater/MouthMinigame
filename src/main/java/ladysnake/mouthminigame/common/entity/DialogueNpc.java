@@ -26,10 +26,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public final class DialogueNpc extends PathfinderMob {
+public class DialogueNpc extends PathfinderMob {
     private static final EntityDataAccessor<Integer> GESTURE =
         SynchedEntityData.defineId(DialogueNpc.class, EntityDataSerializers.INT);
     private static final String NEXT_OFFER = "kingsrequiem_next_toast";
+    private static final String DRUNK_UNTIL = "kingsrequiem_drunk_until";
+    private static final long SHOT_DURATION = 1800;
     private int gestureTicks;
     private int nextDrink = 600;
 
@@ -50,6 +52,10 @@ public final class DialogueNpc extends PathfinderMob {
 
     public Gesture gesture() {
         return Gesture.values()[entityData.get(GESTURE)];
+    }
+
+    public boolean isVeryDrunk() {
+        return getPersistentData().getLong(DRUNK_UNTIL) - level().getGameTime() >= SHOT_DURATION * 2;
     }
 
     public boolean offerShots(ServerPlayer player) {
@@ -101,6 +107,9 @@ public final class DialogueNpc extends PathfinderMob {
                 startGesture(Gesture.DRINK, 24);
             }
             case DRINK -> {
+                long now = server.getGameTime();
+                long remaining = Math.max(0, getPersistentData().getLong(DRUNK_UNTIL) - now);
+                getPersistentData().putLong(DRUNK_UNTIL, now + Math.min(SHOT_DURATION * 4, remaining + SHOT_DURATION));
                 server.playSound(null, blockPosition(), MouthSoundEvents.VODKA_SHOT_GULP.get(),
                     SoundSource.NEUTRAL, 0.7F, 1.15F);
                 setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);

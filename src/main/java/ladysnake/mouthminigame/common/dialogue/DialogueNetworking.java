@@ -36,7 +36,7 @@ public final class DialogueNetworking {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("3.0.0");
+        var registrar = event.registrar("4.0.0");
         registrar.playToClient(View.TYPE, View.CODEC, (view, context) -> clientHandler.accept(view));
         registrar.playToServer(Choice.TYPE, Choice.CODEC, (choice, context) -> {
             if (context.player() instanceof ServerPlayer player) choose(player, choice);
@@ -53,14 +53,14 @@ public final class DialogueNetworking {
         DialogueProfile profile = DialogueProfile.of(npc);
         if (profile == null || !canTalk(player, npc)) return;
         int score = friendship(player, npc);
-        int variation = npc.getRandom().nextInt(3);
+        int variation = npc.getRandom().nextInt(DialogueProfile.GREETINGS_PER_STANDING);
         int[] lastLines = new int[Tone.values().length];
         Arrays.fill(lastLines, -1);
         var lingo = npc.getRandom().nextInt(4) == 0
             ? LingoDictionary.get(player.getServer()).sample(npc.getRandom(), Category.PERSON) : null;
         String reply = lingo == null ? profile.key() + DialogueProfile.standing(score) + ".hello." + variation
             : lingoKey(profile, "daily", lingo);
-        send(player, npc, score, reply, "", lingo, 0, lastLines);
+        send(player, npc, score, reply, "", "", lingo, 0, lastLines);
     }
 
     private static void choose(ServerPlayer player, Choice choice) {
@@ -87,13 +87,15 @@ public final class DialogueNetworking {
         if (tone == Tone.TOAST && (profile != DialogueProfile.BELETH || score < 8)) return;
         int[] lastLines = session.lastLines();
         int last = lastLines[choice.tone()];
-        int count = DialogueProfile.LINES_PER_TONE;
+        int count = profile.linesPerTone();
         int option = npc.getRandom().nextInt(last == -1 ? count : count - 1);
         if (last != -1 && option >= last) option++;
         lastLines[choice.tone()] = option;
 
         String suffix = choice.tone() + "." + option;
-        String response = profile.key() + DialogueProfile.standing(score) + "." + suffix;
+        String response = profile.key() + DialogueProfile.responseStanding(score) + "." + suffix;
+        String aside = score >= 22 ? profile.key() + DialogueProfile.standing(score)
+            + ".aside." + tone.ordinal() + "." + option % 3 : "";
         String playerLine = profile.key() + "choice." + suffix;
         String context = switch (tone) {
             case HOSTILE -> "argument";
@@ -135,11 +137,45 @@ public final class DialogueNetworking {
             case FRIENDLY, PRAISE, TOAST -> "dialogue_greet";
             default -> "dialogue_explain";
         });
-        int updated = Mth.clamp(score + profile.influence(tone, option) + bonus, -20, 20);
+        var history = npc.getPersistentData().getCompound("kingsrequiem_bond_history");
+        var progress = history.getCompound(player.getStringUUID());
+        if (tone == Tone.HOSTILE && profile.enjoysProvocation(score)) {
+            response = profile.key() + "banter." + option;
+            lingo = null;
+        }
+        boolean revealsLore = tone == Tone.STORY && switch (profile) {
+            case ASMODAY -> score == DialogueProfile.MAX_BOND;
+            case BELETH -> npc instanceof DialogueNpc speaker && speaker.isVeryDrunk();
+            case PURSON -> score >= 22;
+        };
+        if (revealsLore) {
+            int fragments = profile.loreFragments();
+            int chapter = Mth.clamp(progress.getInt("chapter"), 0, fragments - 1);
+            response = profile.key() + "lore." + chapter;
+            playerLine = profile.key() + "lore.prompt." + (chapter == 0 ? 0 : 1 + (chapter - 1) % 3);
+            progress.putInt("chapter", (chapter + 1) % fragments);
+            lingo = null;
+            aside = "";
+        }
+        int change = profile.influence(tone, option, score) + bonus;
+        if (tone == Tone.TOAST && response.endsWith("toast_wait")) change = 0;
+        if (change > 0) {
+            long now = npc.level().getGameTime();
+            String cooldown = "tone_" + tone.name();
+            if (now < progress.getLong(cooldown)) {
+                change = 0;
+            } else {
+                progress.putLong(cooldown, now + (score >= 20 ? 2400 : 400));
+                if (score >= 20) change = Math.min(change, 1);
+            }
+        }
+        history.put(player.getStringUUID(), progress);
+        npc.getPersistentData().put("kingsrequiem_bond_history", history);
+        int updated = Mth.clamp(score + change, -20, DialogueProfile.MAX_BOND);
         CompoundTag friendships = npc.getPersistentData().getCompound(FRIENDSHIPS);
         friendships.putInt(player.getStringUUID(), updated);
         npc.getPersistentData().put(FRIENDSHIPS, friendships);
-        send(player, npc, updated, response, playerLine, lingo, choice.token(), lastLines);
+        send(player, npc, updated, response, playerLine, aside, lingo, choice.token(), lastLines);
     }
 
     private static String lingoKey(DialogueProfile profile, String context, LingoDictionary.Entry entry) {
@@ -150,12 +186,12 @@ public final class DialogueNetworking {
         return npc.getPersistentData().getCompound(FRIENDSHIPS).getInt(player.getStringUUID());
     }
 
-    private static void send(ServerPlayer player, Entity npc, int score, String reply, String playerLine,
+    private static void send(ServerPlayer player, Entity npc, int score, String reply, String playerLine, String aside,
                              LingoDictionary.Entry lingo, int previousToken, int[] lastLines) {
         int token = ++nextToken;
         if (token == 0) token = ++nextToken;
         SESSIONS.put(player, new Session(npc, token, previousToken, lastLines));
-        PacketDistributor.sendToPlayer(player, new View(npc.getId(), token, previousToken, score, reply, playerLine,
+        PacketDistributor.sendToPlayer(player, new View(npc.getId(), token, previousToken, score, reply, playerLine, aside,
             lingo == null ? "" : lingo.displayText(), lingo == null ? "" : lingo.spokenText()));
     }
 
@@ -171,16 +207,16 @@ public final class DialogueNetworking {
     private record Session(Entity npc, int token, int previousToken, int[] lastLines) {}
 
     public record View(int entityId, int token, int previousToken, int score, String reply,
-                       String playerLine, String lingo, String pronunciation) implements CustomPacketPayload {
+                       String playerLine, String aside, String lingo, String pronunciation) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(MouthMinigameMod.id("dialogue_view"));
         public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of(
             (buf, view) -> {
                 buf.writeVarInt(view.entityId()).writeVarInt(view.token()).writeVarInt(view.previousToken())
-                    .writeVarInt(view.score()).writeUtf(view.reply()).writeUtf(view.playerLine())
+                    .writeVarInt(view.score()).writeUtf(view.reply()).writeUtf(view.playerLine()).writeUtf(view.aside())
                     .writeUtf(view.lingo(), 64).writeUtf(view.pronunciation(), 64);
             },
             buf -> new View(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
-                buf.readUtf(), buf.readUtf(), buf.readUtf(64), buf.readUtf(64)));
+                buf.readUtf(), buf.readUtf(), buf.readUtf(), buf.readUtf(64), buf.readUtf(64)));
 
         @Override
         public Type<View> type() {

@@ -1,0 +1,61 @@
+// Development client only. The production mod and dedicated server have no dependency on these files.
+def freshMovesFiles = [
+    ['mods/entity_model_features-3.3.16-1.21-neoforge.jar',
+     'https://cdn.modrinth.com/data/4I1XuqiY/versions/aGnXZLgh/entity_model_features-3.3.16-1.21-neoforge.jar',
+     '5754078134f4dbcb3cc3eefaca206b43a7ebb0bd615c8cf9f40614354cca2151bdcb7a51431bf4017d3640d964b132ccc5e2a19c5260f49d75d27cd2af6d24a8'],
+    ['mods/entity_texture_features-7.2.9-1.21-neoforge.jar',
+     'https://cdn.modrinth.com/data/BVzZfTc1/versions/ds8cqZB1/entity_texture_features-7.2.9-1.21-neoforge.jar',
+     'c279c6e724f13d6a981d20aa46f3f5cc51a110db11d18e0f96e61f22b46c51916da1fc3c9d8b8fce38131978433f11f1e0bdb7c575e14599c3034410b408c0b6'],
+    ['resourcepacks/Expressive Fresh Moves.zip',
+     'https://cdn.modrinth.com/data/slufHzC2/versions/4uyHvhnf/-1.21.2%20Fresh%20Moves%20v3.1%20%28With%20Animated%20Eyes%29.zip',
+     '40daf2d7bbccd19d38637adc2d14df1e16685aacd6c00af22d686b547d8df675246170137b7372139d34dcb9ad4c3f8606222bc771a85a335242c760254c99b3']
+]
+
+def clientRun = neoForge.runs.named('client')
+tasks.named('runClient') {
+    doFirst {
+        def gameDir = clientRun.get().gameDirectory.get().asFile
+        def hash = { File file ->
+            java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString()
+        }
+        freshMovesFiles.each { path, url, checksum ->
+            def target = new File(gameDir, path)
+            if (!target.isFile() || hash(target) != checksum) {
+                target.parentFile.mkdirs()
+                def connection = URI.create(url).toURL().openConnection()
+                connection.connectTimeout = 10000
+                connection.readTimeout = 30000
+                def data = connection.inputStream.withCloseable { it.bytes }
+                if (java.security.MessageDigest.getInstance('SHA-512').digest(data).encodeHex().toString() != checksum) {
+                    throw new GradleException("Checksum mismatch for ${path}")
+                }
+                target.bytes = data
+            }
+        }
+
+        def packId = 'file/Expressive Fresh Moves.zip'
+        def options = new File(gameDir, 'options.txt')
+        def lines = options.isFile() ? options.readLines('UTF-8') : []
+        def index = lines.findIndexOf { it.startsWith('resourcePacks:') }
+        def packs = index < 0 ? [] : new groovy.json.JsonSlurper().parseText(lines[index].substring('resourcePacks:'.length()))
+        if (!packs.contains(packId)) {
+            packs.add(packId)
+            def setting = 'resourcePacks:' + groovy.json.JsonOutput.toJson(packs)
+            if (index < 0) lines.add(setting)
+            else lines[index] = setting
+            options.setText(lines.join(System.lineSeparator()) + System.lineSeparator(), 'UTF-8')
+        }
+
+        def configure = { String name, String key, value ->
+            def config = new File(gameDir, "config/${name}.json")
+            def preferences = config.isFile() ? new groovy.json.JsonSlurper().parse(config) : [:]
+            if (preferences[key] != value) {
+                preferences[key] = value
+                config.parentFile.mkdirs()
+                config.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(preferences)) + '\n', 'UTF-8')
+            }
+        }
+        configure('entity_texture_features', 'skinTransparencyMode', 'ALL')
+        configure('entity_model_features', 'preventFirstPersonHandAnimating', true)
+    }
+}

@@ -9,11 +9,19 @@ import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-public final class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<DialogueNpc>> {
+public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<DialogueNpc>> {
     private final ResourceLocation texture;
 
     public DialogueNpcRenderer(EntityRendererProvider.Context context, String skin) {
-        super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false) {
+        this(context, ResourceLocation.withDefaultNamespace("textures/entity/player/wide/" + skin + ".png"), false);
+    }
+
+    public DialogueNpcRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
+        this(context, texture, true);
+    }
+
+    private DialogueNpcRenderer(EntityRendererProvider.Context context, ResourceLocation texture, boolean slim) {
+        super(context, new PlayerModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim) {
             @Override
             public void setupAnim(DialogueNpc npc, float walk, float speed, float age, float yaw, float pitch) {
                 super.setupAnim(npc, walk, speed, age, yaw, pitch);
@@ -41,7 +49,7 @@ public final class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerMo
             }
         }, 0.5F);
         addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
-        texture = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/" + skin + ".png");
+        this.texture = texture;
     }
 
     @Override
