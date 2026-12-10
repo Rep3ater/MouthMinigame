@@ -53,7 +53,9 @@ public final class AsmodaysSpearMomentum {
 
         Vec3 velocity = player.getDeltaMovement();
         double horizontalSpeedSqr = velocity.x * velocity.x + velocity.z * velocity.z;
-        boolean buildingMomentum = player.isSprinting() && horizontalSpeedSqr > 0.0009D;
+        // Use actual horizontal movement rather than isSprinting(): sprint state can be
+        // suppressed by other combat mods or movement states even while the player runs.
+        boolean buildingMomentum = horizontalSpeedSqr > 1.0E-6D;
 
         double momentum = MOMENTUM.getOrDefault(playerId, 0.0D);
         if (buildingMomentum) {
@@ -147,7 +149,7 @@ public final class AsmodaysSpearMomentum {
         level.sendParticles(
             new DustParticleOptions(new Vector3f(0.52F, 0.12F, 0.95F), particleScale),
             x, y, z,
-            1,
+            2,
             0.10D, 0.12D, 0.10D,
             0.005D
         );
