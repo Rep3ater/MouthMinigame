@@ -2,6 +2,8 @@ package ladysnake.mouthminigame;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import com.zigythebird.playeranimcore.enums.PlayState;
 import ladysnake.mouthminigame.client.network.PaperClientNetworking;
 import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
@@ -41,10 +43,25 @@ public final class MouthMinigameClient {
         event.enqueueWork(() -> PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(
             MouthMinigameMod.id("vodka_shot_layer"),
             1500,
-            player -> new PlayerAnimationController(
-                player,
-                (controller, state, animationSetter) -> PlayState.STOP
-            )
+            player -> {
+                PlayerAnimationController controller = new PlayerAnimationController(
+                    player,
+                    (animationController, state, animationSetter) -> PlayState.STOP
+                );
+
+                // PAL defaults to NONE, which leaves the vanilla first-person hand untouched.
+                // Render the animated player arm in first person so the drinking motion is visible.
+                controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+                controller.setFirstPersonConfiguration(
+                    new FirstPersonConfiguration()
+                        .setShowRightArm(true)
+                        .setShowRightItem(true)
+                );
+                controller.setFirstPersonFollowsCamera(true);
+                controller.setFirstPersonTransitionLength(4);
+
+                return controller;
+            }
         ));
     }
 
