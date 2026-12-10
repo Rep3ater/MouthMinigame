@@ -72,7 +72,17 @@ configurations {
 
 dependencies {
     implementation files('libs/geckolib-neoforge-1.21.1-4.8.3.jar')
-    implementation "com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}"
+
+    // PAL Core publishes newer standalone versions of libraries that Minecraft 1.21.1
+    // strictly pins (Gson, SLF4J, Fastutil and Netty). Use the versions supplied by
+    // NeoForge/Minecraft instead of allowing PAL's transitive versions onto the runtime.
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
+        exclude group: 'com.google.code.gson', module: 'gson'
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'it.unimi.dsi', module: 'fastutil'
+        exclude group: 'io.netty'
+    }
+
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -89,8 +99,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             neo_version            : neo_version,
             mod_id                 : mod_id,
             mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
+            mod_license             : mod_license,
+            mod_version             : mod_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
