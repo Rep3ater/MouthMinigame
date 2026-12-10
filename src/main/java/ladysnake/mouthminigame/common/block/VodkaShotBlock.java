@@ -17,15 +17,16 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 public class VodkaShotBlock extends Block {
     public static final BooleanProperty EMPTY = BooleanProperty.create("empty");
+    public static final BooleanProperty DRINKING = BooleanProperty.create("drinking");
 
     public VodkaShotBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(EMPTY, false));
+        registerDefaultState(stateDefinition.any().setValue(EMPTY, false).setValue(DRINKING, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(EMPTY);
+        builder.add(EMPTY, DRINKING);
     }
 
     @Override
@@ -36,7 +37,7 @@ public class VodkaShotBlock extends Block {
             Player player,
             BlockHitResult hit
     ) {
-        if (state.getValue(EMPTY)) {
+        if (state.getValue(EMPTY) || state.getValue(DRINKING)) {
             return InteractionResult.SUCCESS;
         }
 
@@ -45,6 +46,7 @@ public class VodkaShotBlock extends Block {
                     serverPlayer,
                     new VodkaShotAnimationPayload(serverPlayer.getId())
             );
+            level.setBlockAndUpdate(pos, state.setValue(DRINKING, true));
             level.scheduleTick(pos, this, 20);
         }
 
@@ -54,7 +56,7 @@ public class VodkaShotBlock extends Block {
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(EMPTY)) {
-            level.setBlockAndUpdate(pos, state.setValue(EMPTY, true));
+            level.setBlockAndUpdate(pos, state.setValue(EMPTY, true).setValue(DRINKING, false));
         }
     }
 
