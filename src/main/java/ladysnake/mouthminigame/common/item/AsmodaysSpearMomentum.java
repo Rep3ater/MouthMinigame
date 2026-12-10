@@ -82,6 +82,7 @@ public final class AsmodaysSpearMomentum {
 
         Entity attacker = event.getSource().getEntity();
         if (!(attacker instanceof Player player)
+            || event.getSource().getDirectEntity() != player
             || !player.getMainHandItem().is(MouthItems.ASMODAYS_SPEAR.get())) {
             return;
         }
