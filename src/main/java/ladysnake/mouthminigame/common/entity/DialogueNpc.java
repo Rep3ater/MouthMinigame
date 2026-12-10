@@ -10,6 +10,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -29,6 +31,8 @@ import net.minecraft.world.level.Level;
 public class DialogueNpc extends PathfinderMob {
     private static final EntityDataAccessor<Integer> GESTURE =
         SynchedEntityData.defineId(DialogueNpc.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<String> SKIN =
+        SynchedEntityData.defineId(DialogueNpc.class, EntityDataSerializers.STRING);
     private static final String NEXT_OFFER = "kingsrequiem_next_toast";
     private static final String DRUNK_UNTIL = "kingsrequiem_drunk_until";
     private static final long SHOT_DURATION = 1800;
@@ -48,10 +52,39 @@ public class DialogueNpc extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(GESTURE, Gesture.IDLE.ordinal());
+        builder.define(SKIN, "");
     }
 
     public Gesture gesture() {
         return Gesture.values()[entityData.get(GESTURE)];
+    }
+
+    /** Sets a custom texture for this NPC. The texture path is synchronized to tracking clients. */
+    public void setSkin(ResourceLocation texture) {
+        entityData.set(SKIN, texture.toString());
+    }
+
+    /** Returns the custom texture, or null when this NPC should use its renderer default. */
+    public ResourceLocation getCustomSkin() {
+        String value = entityData.get(SKIN);
+        return value.isEmpty() ? null : ResourceLocation.tryParse(value);
+    }
+
+    public void clearSkin() {
+        entityData.set(SKIN, "");
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        String skin = entityData.get(SKIN);
+        if (!skin.isEmpty()) tag.putString("NpcSkin", skin);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("NpcSkin")) entityData.set(SKIN, tag.getString("NpcSkin"));
     }
 
     public boolean isVeryDrunk() {
