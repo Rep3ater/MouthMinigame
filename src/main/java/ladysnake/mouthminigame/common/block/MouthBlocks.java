@@ -6,6 +6,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -27,6 +28,14 @@ public final class MouthBlocks {
     public static final DeferredBlock<UpsideDownIronDoorBlock> UPSIDE_DOWN_IRON_DOOR = BLOCKS.register(
         "upside_down_iron_door", () -> new UpsideDownIronDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR)));
 
+    public static final DeferredBlock<VodkaShotBlock> VODKA_SHOT = BLOCKS.register(
+        "vodka_shot",
+        () -> new VodkaShotBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+            .strength(0.3F)
+            .sound(SoundType.GLASS)
+            .noOcclusion())
+    );
+
     public static final DeferredItem<BlockItem> FLOOR_ITEM = ITEMS.register(
         "floor", () -> new BlockItem(FLOOR.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> WALL_ITEM = ITEMS.register(
@@ -37,6 +46,8 @@ public final class MouthBlocks {
         "ceiling", () -> new BlockItem(CEILING.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> UPSIDE_DOWN_IRON_DOOR_ITEM = ITEMS.register(
         "upside_down_iron_door", () -> new BlockItem(UPSIDE_DOWN_IRON_DOOR.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> VODKA_SHOT_ITEM = ITEMS.register(
+        "vodka_shot", () -> new BlockItem(VODKA_SHOT.get(), new Item.Properties()));
 
     public static final DeferredItem<DeferredSpawnEggItem> BULL_DEMON_SPAWN_EGG = ITEMS.register(
         "bull_demon_spawn_egg", () -> new DeferredSpawnEggItem(MouthEntities.BULL_DEMON, 0xD96B14, 0xF5D142, new Item.Properties()));
