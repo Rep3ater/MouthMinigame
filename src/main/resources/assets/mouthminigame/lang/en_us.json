@@ -16,6 +16,8 @@
   "item.mouthminigame.purshottam_paper": "Purushottam's Paper",
   "item.mouthminigame.frederich_paper": "Frederich's Paper",
   "item.mouthminigame.gay_paper": "Paper",
+  "item.mouthminigame.vodka_shot_in_hand": "Filled Shot Glass",
+  "item.mouthminigame.empty_vodka_shot": "Empty Shot Glass",
   "effect.mouthminigame.unknown_identity": "Unknown Identity",
   "effect.mouthminigame.unknown_identity.description": "Your face is no longer your own."
 }
