@@ -54,6 +54,7 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
 
     @Override
     public ResourceLocation getTextureLocation(DialogueNpc npc) {
-        return texture;
+        ResourceLocation customSkin = npc.getCustomSkin();
+        return customSkin != null ? customSkin : texture;
     }
 }
