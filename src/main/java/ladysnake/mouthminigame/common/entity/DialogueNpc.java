@@ -7,6 +7,8 @@ import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -23,8 +25,15 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -38,6 +47,9 @@ public class DialogueNpc extends PathfinderMob {
     private static final long SHOT_DURATION = 1800;
     private int gestureTicks;
     private int nextDrink = 600;
+    private static final String HOME_X = "kingsrequiem_home_x";
+    private static final String HOME_Y = "kingsrequiem_home_y";
+    private static final String HOME_Z = "kingsrequiem_home_z";
 
     public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK }
 
@@ -116,6 +128,7 @@ public class DialogueNpc extends PathfinderMob {
     public void aiStep() {
         super.aiStep();
         if (!(level() instanceof ServerLevel server)) return;
+        rememberHome();
         if (getType() == MouthEntities.BELETH.get()) {
             if (getMainHandItem().isEmpty()) setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.TRUMPET.get()));
             if (--nextDrink <= 0 && gesture() == Gesture.IDLE
@@ -152,11 +165,153 @@ public class DialogueNpc extends PathfinderMob {
         }
     }
 
+    private void rememberHome() {
+        if (getPersistentData().contains(HOME_X)) return;
+        BlockPos spawn = blockPosition();
+        getPersistentData().putInt(HOME_X, spawn.getX());
+        getPersistentData().putInt(HOME_Y, spawn.getY());
+        getPersistentData().putInt(HOME_Z, spawn.getZ());
+        restrictTo(spawn, 32);
+    }
+
+    private BlockPos homePosition() {
+        var data = getPersistentData();
+        return data.contains(HOME_X)
+            ? new BlockPos(data.getInt(HOME_X), data.getInt(HOME_Y), data.getInt(HOME_Z))
+            : blockPosition();
+    }
+
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 8));
-        goalSelector.addGoal(2, new RandomLookAroundGoal(this));
+
+        if (getType() == MouthEntities.KNIGHT.get()) {
+            targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Monster.class, true));
+            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, true));
+            goalSelector.addGoal(3, new ReturnHomeGoal(this, false));
+        } else if (getType() == MouthEntities.MAID.get()) {
+            goalSelector.addGoal(2, new ReturnHomeGoal(this, true));
+            goalSelector.addGoal(3, new RandomStrollGoal(this, 0.9D, 80));
+            goalSelector.addGoal(4, new MaidBrushGoal(this));
+        }
+
+        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));
+        goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    }
+
+    private static final class ReturnHomeGoal extends Goal {
+        private final DialogueNpc npc;
+        private final boolean onlyAtNight;
+
+        private ReturnHomeGoal(DialogueNpc npc, boolean onlyAtNight) {
+            this.npc = npc;
+            this.onlyAtNight = onlyAtNight;
+        }
+
+        private boolean shouldReturn() {
+            if (!npc.getPersistentData().contains(HOME_X)) return false;
+            if (onlyAtNight && npc.level().isDay()) return false;
+            if (!onlyAtNight && npc.getTarget() != null && npc.getTarget().isAlive()) return false;
+            BlockPos home = npc.homePosition();
+            return npc.distanceToSqr(home.getX() + 0.5D, home.getY(), home.getZ() + 0.5D) > 4.0D;
+        }
+
+        @Override
+        public boolean canUse() {
+            return shouldReturn();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return shouldReturn() && !npc.getNavigation().isDone();
+        }
+
+        @Override
+        public void start() {
+            BlockPos home = npc.homePosition();
+            npc.getNavigation().moveTo(home.getX() + 0.5D, home.getY(), home.getZ() + 0.5D, 1.0D);
+        }
+
+        @Override
+        public void tick() {
+            if (npc.getNavigation().isDone()) {
+                BlockPos home = npc.homePosition();
+                npc.getNavigation().moveTo(home.getX() + 0.5D, home.getY(), home.getZ() + 0.5D, 1.0D);
+            }
+        }
+
+        @Override
+        public void stop() {
+            npc.getNavigation().stop();
+        }
+    }
+
+    private static final class MaidBrushGoal extends Goal {
+        private final DialogueNpc maid;
+        private BlockPos brushedBlock;
+        private int remaining;
+        private int particleCooldown;
+        private ItemStack previousItem = ItemStack.EMPTY;
+
+        private MaidBrushGoal(DialogueNpc maid) {
+            this.maid = maid;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!maid.level().isDay() || maid.getTarget() != null
+                || maid.getRandom().nextInt(100) != 0) return false;
+            Vec3 look = maid.getLookAngle();
+            for (int distance = 1; distance <= 3; distance++) {
+                BlockPos candidate = BlockPos.containing(
+                    maid.getX() + look.x * distance,
+                    maid.getEyeY() - 0.15D,
+                    maid.getZ() + look.z * distance);
+                var state = maid.level().getBlockState(candidate);
+                if (!state.isAir() && state.getFluidState().isEmpty()) {
+                    brushedBlock = candidate;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return remaining > 0 && maid.level().isDay() && maid.getTarget() == null;
+        }
+
+        @Override
+        public void start() {
+            previousItem = maid.getMainHandItem().copy();
+            maid.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BRUSH));
+            remaining = 50;
+            particleCooldown = 0;
+            maid.swing(InteractionHand.MAIN_HAND);
+        }
+
+        @Override
+        public void tick() {
+            remaining--;
+            if (--particleCooldown > 0) return;
+            particleCooldown = 8;
+            maid.swing(InteractionHand.MAIN_HAND);
+            if (maid.level() instanceof ServerLevel server && brushedBlock != null) {
+                var state = server.getBlockState(brushedBlock);
+                if (!state.isAir()) {
+                    server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
+                        brushedBlock.getX() + 0.5D, brushedBlock.getY() + 0.55D, brushedBlock.getZ() + 0.5D,
+                        5, 0.22D, 0.18D, 0.22D, 0.04D);
+                }
+            }
+        }
+
+        @Override
+        public void stop() {
+            maid.setItemSlot(EquipmentSlot.MAINHAND, previousItem);
+            brushedBlock = null;
+            remaining = 0;
+        }
     }
 
     @Override
