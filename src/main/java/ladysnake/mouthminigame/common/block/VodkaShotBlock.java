@@ -29,7 +29,7 @@ public class VodkaShotBlock extends Block {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state,
             Level level,
             BlockPos pos,
