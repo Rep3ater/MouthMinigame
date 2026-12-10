@@ -8,6 +8,7 @@ import ladysnake.mouthminigame.common.entity.MouthEntities;
 import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
 import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
 import ladysnake.mouthminigame.common.item.MouthItems;
+import ladysnake.mouthminigame.common.item.AsmodaysSpearMomentum;
 import ladysnake.mouthminigame.common.network.PaperNetworking;
 import ladysnake.mouthminigame.common.network.CutsceneNetworking;
 import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
@@ -58,6 +59,9 @@ public final class MouthMinigameMod {
         modEventBus.addListener(MouthMinigameMod::onEntityAttributes);
 
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onServerTick);
+        NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerLogout);
+        NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.dialogue.LingoDictionary::onLogin);
         UnknownIdentitySync.register();
@@ -92,6 +96,7 @@ public final class MouthMinigameMod {
             event.accept(MouthBlocks.VODKA_SHOT_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MouthItems.BAALS_MACE.get());
+            event.accept(MouthItems.ASMODAYS_SPEAR.get());
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(MouthItems.TRUMPET.get());
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
