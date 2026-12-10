@@ -83,6 +83,7 @@ public final class MouthMinigameMod {
     }
 
     private static void onServerTick(ServerTickEvent.Post event) {
+        VodkaShotNetworking.tick(event.getServer());
         Cutscene.tick(event.getServer());
         MouthChaseMinigame.tick(event.getServer());
         AsmodaySequence.tick(event.getServer());
