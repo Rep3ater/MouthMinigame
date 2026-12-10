@@ -3,9 +3,13 @@ package ladysnake.mouthminigame.common.item;
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -44,6 +48,28 @@ public final class MouthItems {
             .durability(500)
             .component(DataComponents.TOOL, MaceItem.createToolProperties())
             .attributes(MaceItem.createAttributes()))
+    );
+    public static final DeferredItem<Item> ASMODAYS_SPEAR = ITEMS.register(
+        "asmodays_spear",
+        () -> new Item(new Item.Properties()
+            .rarity(Rarity.EPIC)
+            .durability(900)
+            .attributes(ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE,
+                    new AttributeModifier(
+                        MouthMinigameMod.id("asmodays_spear_attack_damage"),
+                        6.0D,
+                        AttributeModifier.Operation.ADD_VALUE
+                    ),
+                    EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED,
+                    new AttributeModifier(
+                        MouthMinigameMod.id("asmodays_spear_attack_speed"),
+                        -2.8D,
+                        AttributeModifier.Operation.ADD_VALUE
+                    ),
+                    EquipmentSlotGroup.MAINHAND)
+                .build()))
     );
     public static final DeferredItem<TrumpetItem> TRUMPET = ITEMS.register(
         "trumpet",
