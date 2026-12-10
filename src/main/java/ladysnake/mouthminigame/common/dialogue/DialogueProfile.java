@@ -44,7 +44,8 @@ public enum DialogueProfile {
             if (entity.getType() == MouthEntities.BELETH.get()) return BELETH;
             if (entity.getType() == MouthEntities.MAID.get()) return MAID;
             if (entity.getType() == MouthEntities.KNIGHT.get()) return KNIGHT;
-            return PURSON;
+            if (entity.getType() == MouthEntities.PURSON.get()) return PURSON;
+            return null;
         }
         return null;
     }
