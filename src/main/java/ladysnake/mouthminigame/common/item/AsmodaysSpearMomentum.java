@@ -1,5 +1,6 @@
 package ladysnake.mouthminigame.common.item;
 
+import com.mojang.logging.LogUtils;
 import ladysnake.mouthminigame.MouthMinigameMod;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +20,9 @@ import org.joml.Vector3f;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.HashSet;
+import java.util.Set;
+import org.slf4j.Logger;
 
 /**
  * Server-authoritative momentum for Asmoday's Spear.
@@ -28,7 +32,9 @@ import java.util.UUID;
  * bleeds away when the player stops sprinting or puts the spear away.
  */
 public final class AsmodaysSpearMomentum {
+    private static final Logger LOGGER = LogUtils.getLogger();
     private static final Map<UUID, Double> MOMENTUM = new HashMap<>();
+    private static final Set<UUID> LOGGED_ACTIVE_PLAYERS = new HashSet<>();
 
     private static final double MOMENTUM_GAIN_PER_TICK = 0.02D;
     private static final double MOMENTUM_DECAY_PER_TICK = 0.025D;
@@ -72,6 +78,9 @@ public final class AsmodaysSpearMomentum {
 
         MOMENTUM.put(playerId, momentum);
         applySpeedModifier(player, momentum);
+        if (buildingMomentum && LOGGED_ACTIVE_PLAYERS.add(playerId)) {
+            LOGGER.info("Asmoday's Spear momentum activated for {}", player.getGameProfile().getName());
+        }
 
         if (buildingMomentum) {
             spawnMomentumParticles(player, momentum);
@@ -157,6 +166,7 @@ public final class AsmodaysSpearMomentum {
 
     private static void clear(Player player) {
         MOMENTUM.remove(player.getUUID());
+        LOGGED_ACTIVE_PLAYERS.remove(player.getUUID());
         removeSpeedModifier(player);
     }
 }
