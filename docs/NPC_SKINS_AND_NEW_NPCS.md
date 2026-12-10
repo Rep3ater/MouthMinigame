@@ -54,3 +54,14 @@ The Maid is a separate entity and dialogue profile. Spawn her with:
 Place a 64x64 player skin at `src/main/resources/assets/kingsrequiem/textures/entity/maid.png`. You can also use `/summon kingsrequiem:maid ~ ~ ~` and apply the skin later with Java using `maid.setSkin(MouthMinigameMod.id("textures/entity/maid.png"));`. The skin is stored on the entity and synchronized to tracking clients. The default appearance currently uses the fallback player skin until you provide a custom texture.
 
 Maid has her own dialogue profile, friendship progression, and lore lines in both `en_us.json` and `pt_br.json`; her conversations focus on maintaining the castle, her work, and finding time to rest. Spawn egg: `kingsrequiem:maid_spawn_egg`.
+
+
+## Knight NPC
+
+The Knight is a separate dialogue NPC with an honor-focused personality, independent friendship progression, and a ten-part backstory. Spawn with a custom 64x64 player skin:
+
+```mcfunction
+/summon kingsrequiem:knight ~ ~ ~ {NpcSkin:"kingsrequiem:textures/entity/knight.png"}
+```
+
+Place the texture at `src/main/resources/assets/kingsrequiem/textures/entity/knight.png`. You can omit `NpcSkin` to use the fallback player skin, or set it later with `knight.setSkin(MouthMinigameMod.id("textures/entity/knight.png"));`. Spawn egg: `kingsrequiem:knight_spawn_egg`.
