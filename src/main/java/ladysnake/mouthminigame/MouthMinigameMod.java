@@ -9,6 +9,7 @@ import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.network.PaperNetworking;
 import ladysnake.mouthminigame.common.network.CutsceneNetworking;
+import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.effect.UnknownIdentityEffects;
 import ladysnake.mouthminigame.common.network.UnknownIdentityNetworking;
@@ -38,9 +39,10 @@ public final class MouthMinigameMod {
         UnknownIdentityEffects.MOB_EFFECTS.register(modEventBus);
         modEventBus.addListener(UnknownIdentityNetworking::registerPayloadHandlers);
         if (FMLEnvironment.dist.isDedicatedServer()) {
-                    modEventBus.addListener(PaperNetworking::registerPayloadHandlers);
-                    modEventBus.addListener(CutsceneNetworking::registerPayloadHandlers);
-                }
+            modEventBus.addListener(PaperNetworking::registerPayloadHandlers);
+            modEventBus.addListener(CutsceneNetworking::registerPayloadHandlers);
+            modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
+        }
 
         modEventBus.addListener(MouthMinigameMod::onBuildCreativeTab);
         modEventBus.addListener(MouthMinigameMod::onEntityAttributes);
@@ -65,6 +67,7 @@ public final class MouthMinigameMod {
             event.accept(MouthBlocks.TOP_WALL_ITEM.get());
             event.accept(MouthBlocks.CEILING_ITEM.get());
             event.accept(MouthBlocks.UPSIDE_DOWN_IRON_DOOR_ITEM.get());
+            event.accept(MouthBlocks.VODKA_SHOT_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(MouthBlocks.BULL_DEMON_SPAWN_EGG.get());
             event.accept(MouthBlocks.SWORD_SHIELD_SPAWN_EGG.get());
@@ -79,10 +82,10 @@ public final class MouthMinigameMod {
     }
 
     private static void onServerTick(ServerTickEvent.Post event) {
-            Cutscene.tick(event.getServer());
-            MouthChaseMinigame.tick(event.getServer());
-            AsmodaySequence.tick(event.getServer());
-        }
+        Cutscene.tick(event.getServer());
+        MouthChaseMinigame.tick(event.getServer());
+        AsmodaySequence.tick(event.getServer());
+    }
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(MouthCommand.mouthCommand());

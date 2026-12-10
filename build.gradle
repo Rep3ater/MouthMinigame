@@ -19,6 +19,10 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        name = "RedlanceMinecraft"
+        url = uri("https://repo.redlance.org/public")
+    }
 }
 
 base {
@@ -68,6 +72,7 @@ configurations {
 
 dependencies {
     implementation files('libs/geckolib-neoforge-1.21.1-4.8.3.jar')
+    implementation "com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

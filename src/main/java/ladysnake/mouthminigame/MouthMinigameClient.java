@@ -1,7 +1,11 @@
 package ladysnake.mouthminigame;
 
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranim.api.PlayerAnimationFactory;
+import com.zigythebird.playeranimcore.enums.PlayState;
 import ladysnake.mouthminigame.client.network.PaperClientNetworking;
 import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
+import ladysnake.mouthminigame.client.network.VodkaShotClientNetworking;
 import ladysnake.mouthminigame.client.render.MouthChaseClientEffects;
 import ladysnake.mouthminigame.client.render.entity.MouthRenderer;
 import ladysnake.mouthminigame.client.render.entity.PaperEntityRenderer;
@@ -11,6 +15,7 @@ import ladysnake.mouthminigame.client.render.entity.AsmodayRenderer;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -19,6 +24,8 @@ public final class MouthMinigameClient {
     private MouthMinigameClient() {}
 
     public static void init(IEventBus modEventBus) {
+        modEventBus.addListener(VodkaShotClientNetworking::registerPayloadHandlers);
+        modEventBus.addListener(MouthMinigameClient::onClientSetup);
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(CutsceneClientNetworking::registerPayloadHandlers);
@@ -27,6 +34,17 @@ public final class MouthMinigameClient {
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFov);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFogColor);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onRenderFog);
+    }
+
+    private static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(
+            MouthMinigameMod.id("vodka_shot_layer"),
+            1500,
+            player -> new PlayerAnimationController(
+                player,
+                (controller, state, animationSetter) -> PlayState.STOP
+            )
+        ));
     }
 
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
