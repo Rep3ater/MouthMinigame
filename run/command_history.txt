@@ -38,3 +38,4 @@
 /asmodeus
 /give @s mouthminigame:barnabei_paper
 /give @s mouthminigame:gay_paper
+/asmodeus
