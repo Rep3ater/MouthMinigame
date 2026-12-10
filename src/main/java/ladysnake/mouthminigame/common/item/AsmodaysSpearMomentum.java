@@ -37,9 +37,6 @@ public final class AsmodaysSpearMomentum {
     private static final net.minecraft.resources.ResourceLocation SPEED_MODIFIER_ID =
         MouthMinigameMod.id("asmodays_spear_momentum_speed");
 
-    private static final DustParticleOptions PURPLE_MOMENTUM_PARTICLE =
-        new DustParticleOptions(new Vector3f(0.52F, 0.12F, 0.95F), 0.55F);
-
     private AsmodaysSpearMomentum() {}
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
