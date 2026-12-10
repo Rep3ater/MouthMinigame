@@ -41,3 +41,16 @@ For a new NPC that needs its own entity ID:
 5. Add a dedicated `DialogueProfile` and dialogue data for it. `DialogueProfile.of` currently knows Asmoday, Beleth, and Purson; simply registering an entity does not automatically create a new dialogue personality.
 
 Use a separate entity class only when the NPC needs unique logic, synchronized states, or animations. For ordinary humanoid characters, reusing `DialogueNpc` is enough.
+
+
+## Maid NPC
+
+The Maid is a separate entity and dialogue profile. Spawn her with:
+
+```mcfunction
+/summon kingsrequiem:maid ~ ~ ~ {NpcSkin:"kingsrequiem:textures/entity/maid.png"}
+```
+
+Place a 64x64 player skin at `src/main/resources/assets/kingsrequiem/textures/entity/maid.png`. You can also use `/summon kingsrequiem:maid ~ ~ ~` and apply the skin later with Java using `maid.setSkin(MouthMinigameMod.id("textures/entity/maid.png"));`. The skin is stored on the entity and synchronized to tracking clients. The default appearance currently uses the fallback player skin until you provide a custom texture.
+
+Maid has her own dialogue profile, friendship progression, and lore lines in both `en_us.json` and `pt_br.json`; her conversations focus on maintaining the castle, her work, and finding time to rest. Spawn egg: `kingsrequiem:maid_spawn_egg`.
