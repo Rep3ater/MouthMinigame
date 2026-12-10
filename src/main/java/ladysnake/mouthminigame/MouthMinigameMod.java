@@ -106,6 +106,7 @@ public final class MouthMinigameMod {
             event.accept(MouthBlocks.BELETH_SPAWN_EGG.get());
             event.accept(MouthBlocks.PURSON_SPAWN_EGG.get());
             event.accept(MouthBlocks.MAID_SPAWN_EGG.get());
+            event.accept(MouthBlocks.KNIGHT_SPAWN_EGG.get());
             event.accept(MouthBlocks.BULL_DEMON_SPAWN_EGG.get());
             event.accept(MouthBlocks.SWORD_SHIELD_SPAWN_EGG.get());
             event.accept(MouthBlocks.MACE_PVPER_SPAWN_EGG.get());
@@ -117,6 +118,7 @@ public final class MouthMinigameMod {
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.MAID.get(), Mob.createMobAttributes().build());
+        event.put(MouthEntities.KNIGHT.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BULL_DEMON.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.SWORD_SHIELD.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.MACE_PVPER.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
