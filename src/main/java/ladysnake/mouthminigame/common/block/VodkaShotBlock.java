@@ -58,6 +58,9 @@ public class VodkaShotBlock extends Block {
         }
     }
 
+    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE =
+            Block.box(5, 0, 5, 11, 10, 11);
+
     @Override
     public net.minecraft.world.phys.shapes.VoxelShape getShape(
             BlockState state,
@@ -65,6 +68,16 @@ public class VodkaShotBlock extends Block {
             BlockPos pos,
             net.minecraft.world.phys.shapes.CollisionContext context
     ) {
-        return Block.box(5, 0, 5, 11, 10, 11);
+        return SHAPE;
+    }
+
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(
+            BlockState state,
+            net.minecraft.world.level.BlockGetter level,
+            BlockPos pos,
+            net.minecraft.world.phys.shapes.CollisionContext context
+    ) {
+        return SHAPE;
     }
 }
