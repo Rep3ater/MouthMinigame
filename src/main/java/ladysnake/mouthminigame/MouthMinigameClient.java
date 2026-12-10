@@ -2,7 +2,7 @@ package ladysnake.mouthminigame;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
-import com.zigythebird.playeranimcore.animation.PlayState;
+import com.zigythebird.playeranimcore.enums.PlayState;
 import ladysnake.mouthminigame.client.network.PaperClientNetworking;
 import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
 import ladysnake.mouthminigame.client.network.VodkaShotClientNetworking;
