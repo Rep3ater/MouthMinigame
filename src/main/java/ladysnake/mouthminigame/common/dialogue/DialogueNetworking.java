@@ -146,7 +146,7 @@ public final class DialogueNetworking {
         boolean revealsLore = tone == Tone.STORY && switch (profile) {
             case ASMODAY -> score == DialogueProfile.MAX_BOND;
             case BELETH -> npc instanceof DialogueNpc speaker && speaker.isVeryDrunk();
-            case PURSON, MAID -> score >= 22;
+            case PURSON, MAID, KNIGHT -> score >= 22;
         };
         if (revealsLore) {
             int fragments = profile.loreFragments();
