@@ -1,21 +1,22 @@
 package ladysnake.mouthminigame.common.block;
 
-import ladysnake.mouthminigame.common.network.VodkaShotAnimationPayload;
+import ladysnake.mouthminigame.common.item.MouthItems;
+import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public class VodkaShotBlock extends Block {
+    // Retained so shot glasses placed by older versions keep their saved appearance.
     public static final BooleanProperty EMPTY = BooleanProperty.create("empty");
     public static final BooleanProperty DRINKING = BooleanProperty.create("drinking");
 
@@ -37,27 +38,33 @@ public class VodkaShotBlock extends Block {
             Player player,
             BlockHitResult hit
     ) {
-        if (state.getValue(EMPTY) || state.getValue(DRINKING)) {
-            return InteractionResult.SUCCESS;
-        }
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                && !VodkaShotNetworking.isDrinking(serverPlayer)) {
+            level.removeBlock(pos, false);
 
-        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            PacketDistributor.sendToPlayersTrackingEntityAndSelf(
-                    serverPlayer,
-                    new VodkaShotAnimationPayload(serverPlayer.getId())
-            );
-            level.setBlockAndUpdate(pos, state.setValue(DRINKING, true));
-            level.scheduleTick(pos, this, 20);
+            if (state.getValue(EMPTY)) {
+                // Pick up an already-empty glass left by an older version.
+                serverPlayer.setItemInHand(
+                        InteractionHand.MAIN_HAND,
+                        new ItemStack(MouthItems.EMPTY_VODKA_SHOT.get())
+                );
+            } else {
+                // This temporary item uses the filled-glass model while the player raises it.
+                serverPlayer.setItemInHand(
+                        InteractionHand.MAIN_HAND,
+                        new ItemStack(MouthItems.VODKA_SHOT_IN_HAND.get())
+                );
+            }
+
+            serverPlayer.inventoryMenu.broadcastChanges();
+            serverPlayer.containerMenu.broadcastChanges();
+
+            if (!state.getValue(EMPTY)) {
+                VodkaShotNetworking.startDrink(serverPlayer);
+            }
         }
 
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(EMPTY)) {
-            level.setBlockAndUpdate(pos, state.setValue(EMPTY, true).setValue(DRINKING, false));
-        }
     }
 
     private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE =

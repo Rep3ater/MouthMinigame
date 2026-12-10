@@ -9,6 +9,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class MouthItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MouthMinigameMod.MOD_ID);
 
+    // Temporary visual item held only while the drinking animation is playing.
+    public static final DeferredItem<Item> VODKA_SHOT_IN_HAND = ITEMS.register(
+        "vodka_shot_in_hand",
+        () -> new Item(new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<Item> EMPTY_VODKA_SHOT = ITEMS.register(
+        "empty_vodka_shot",
+        () -> new Item(new Item.Properties().stacksTo(16))
+    );
+
     public static final DeferredItem<Item> GAY_PAPER = ITEMS.register("gay_paper",
             () -> new Item(new Item.Properties())
     );
