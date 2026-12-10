@@ -5,7 +5,6 @@ import com.zigythebird.playeranim.api.PlayerAnimationFactory;
 import com.zigythebird.playeranimcore.enums.PlayState;
 import ladysnake.mouthminigame.client.network.PaperClientNetworking;
 import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
-import ladysnake.mouthminigame.client.network.VodkaShotClientNetworking;
 import ladysnake.mouthminigame.client.render.MouthChaseClientEffects;
 import ladysnake.mouthminigame.client.render.entity.MouthRenderer;
 import ladysnake.mouthminigame.client.render.entity.PaperEntityRenderer;
@@ -24,7 +23,6 @@ public final class MouthMinigameClient {
     private MouthMinigameClient() {}
 
     public static void init(IEventBus modEventBus) {
-        modEventBus.addListener(VodkaShotClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(MouthMinigameClient::onClientSetup);
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
