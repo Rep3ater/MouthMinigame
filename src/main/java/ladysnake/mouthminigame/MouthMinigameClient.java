@@ -12,6 +12,8 @@ import ladysnake.mouthminigame.client.render.entity.PvpPlayerRenderer;
 import ladysnake.mouthminigame.client.network.UnknownIdentityClientNetworking;
 import ladysnake.mouthminigame.client.render.entity.AsmodayRenderer;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
+import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
+import ladysnake.mouthminigame.client.network.VodkaShotClientNetworking;
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -23,6 +25,7 @@ public final class MouthMinigameClient {
     private MouthMinigameClient() {}
 
     public static void init(IEventBus modEventBus) {
+        VodkaShotNetworking.setClientHandler(VodkaShotClientNetworking::handle);
         modEventBus.addListener(MouthMinigameClient::onClientSetup);
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
