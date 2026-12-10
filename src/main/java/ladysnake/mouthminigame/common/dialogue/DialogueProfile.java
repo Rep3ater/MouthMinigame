@@ -11,7 +11,8 @@ public enum DialogueProfile {
     ASMODAY,
     BELETH,
     PURSON,
-    MAID;
+    MAID,
+    KNIGHT;
 
     public static final String KEY = "dialogue.kingsrequiem.";
     public static final int GREETINGS_PER_STANDING = 6;
@@ -42,6 +43,7 @@ public enum DialogueProfile {
         if (entity instanceof DialogueNpc) {
             if (entity.getType() == MouthEntities.BELETH.get()) return BELETH;
             if (entity.getType() == MouthEntities.MAID.get()) return MAID;
+            if (entity.getType() == MouthEntities.KNIGHT.get()) return KNIGHT;
             return PURSON;
         }
         return null;
@@ -66,12 +68,12 @@ public enum DialogueProfile {
     public int loreFragments() {
         return switch (this) {
             case ASMODAY, BELETH -> 18;
-            case PURSON, MAID -> 10;
+            case PURSON, MAID, KNIGHT -> 10;
         };
     }
 
     public int linesPerTone() {
-        return this == PURSON || this == MAID ? 11 : 14;
+        return this == PURSON || this == MAID || this == KNIGHT ? 11 : 14;
     }
 
     public boolean enjoysProvocation(int score) {
@@ -85,6 +87,7 @@ public enum DialogueProfile {
             case BELETH -> tone == Tone.FRIENDLY && option == 1 ? 4 : tone.influence;
             case PURSON -> tone == Tone.QUESTION && option == 1 ? -2 : tone.influence;
             case MAID -> tone == Tone.FRIENDLY && option == 0 ? 4 : tone.influence;
+            case KNIGHT -> tone == Tone.PRAISE && option == 0 ? 4 : tone.influence;
         };
     }
 }
