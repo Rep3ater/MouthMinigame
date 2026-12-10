@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -81,8 +82,16 @@ public final class AsmodaysSpearMomentum {
         }
 
         Entity attacker = event.getSource().getEntity();
-        if (!(attacker instanceof Player player)
-            || !player.getMainHandItem().is(MouthItems.ASMODAYS_SPEAR.get())) {
+        if (!(attacker instanceof Player player)) {
+            return;
+        }
+
+        Entity direct = event.getSource().getDirectEntity();
+        boolean spearMeleeHit = direct == player
+            && player.getMainHandItem().is(MouthItems.ASMODAYS_SPEAR.get());
+        boolean thrownSpearHit = direct instanceof ItemSupplier projectile
+            && projectile.getItem().is(MouthItems.ASMODAYS_SPEAR.get());
+        if (!spearMeleeHit && !thrownSpearHit) {
             return;
         }
 
