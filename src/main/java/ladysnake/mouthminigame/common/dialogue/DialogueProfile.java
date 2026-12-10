@@ -10,7 +10,8 @@ import java.util.Locale;
 public enum DialogueProfile {
     ASMODAY,
     BELETH,
-    PURSON;
+    PURSON,
+    MAID;
 
     public static final String KEY = "dialogue.kingsrequiem.";
     public static final int GREETINGS_PER_STANDING = 6;
@@ -38,7 +39,11 @@ public enum DialogueProfile {
 
     public static DialogueProfile of(Entity entity) {
         if (entity instanceof AsmodayEntity) return ASMODAY;
-        if (entity instanceof DialogueNpc) return entity.getType() == MouthEntities.BELETH.get() ? BELETH : PURSON;
+        if (entity instanceof DialogueNpc) {
+            if (entity.getType() == MouthEntities.BELETH.get()) return BELETH;
+            if (entity.getType() == MouthEntities.MAID.get()) return MAID;
+            return PURSON;
+        }
         return null;
     }
 
@@ -61,16 +66,16 @@ public enum DialogueProfile {
     public int loreFragments() {
         return switch (this) {
             case ASMODAY, BELETH -> 18;
-            case PURSON -> 10;
+            case PURSON, MAID -> 10;
         };
     }
 
     public int linesPerTone() {
-        return this == PURSON ? 11 : 14;
+        return this == PURSON || this == MAID ? 11 : 14;
     }
 
     public boolean enjoysProvocation(int score) {
-        return this == ASMODAY && score >= 14 || this == PURSON && score >= 22;
+        return this == ASMODAY && score >= 14 || (this == PURSON) && score >= 22;
     }
 
     public int influence(Tone tone, int option, int score) {
@@ -79,6 +84,7 @@ public enum DialogueProfile {
             case ASMODAY -> tone == Tone.QUESTION && option == 2 ? -1 : tone.influence;
             case BELETH -> tone == Tone.FRIENDLY && option == 1 ? 4 : tone.influence;
             case PURSON -> tone == Tone.QUESTION && option == 1 ? -2 : tone.influence;
+            case MAID -> tone == Tone.FRIENDLY && option == 0 ? 4 : tone.influence;
         };
     }
 }
