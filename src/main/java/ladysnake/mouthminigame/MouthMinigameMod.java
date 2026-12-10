@@ -118,7 +118,12 @@ public final class MouthMinigameMod {
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.MAID.get(), Mob.createMobAttributes().build());
-        event.put(MouthEntities.KNIGHT.get(), Mob.createMobAttributes().build());
+        event.put(MouthEntities.KNIGHT.get(), Mob.createMobAttributes()
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 28.0D)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.28D)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 6.0D)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 24.0D)
+            .build());
         event.put(MouthEntities.BULL_DEMON.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.SWORD_SHIELD.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.MACE_PVPER.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
