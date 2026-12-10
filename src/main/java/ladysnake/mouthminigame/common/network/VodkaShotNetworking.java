@@ -10,6 +10,7 @@ import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -90,8 +91,16 @@ public final class VodkaShotNetworking {
         Item filledGlass = MouthItems.VODKA_SHOT_IN_HAND.get();
         Item emptyGlass = MouthItems.EMPTY_VODKA_SHOT.get();
 
-        boolean replaced = replaceOne(inventory.items, filledGlass, emptyGlass)
-                || replaceOne(inventory.offhand, filledGlass, emptyGlass);
+        boolean replaced;
+        if (player.getMainHandItem().is(filledGlass)) {
+            // Use the equipment setter for the normal case so tracking clients
+            // are told that the visible held glass changed.
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(emptyGlass));
+            replaced = true;
+        } else {
+            replaced = replaceOne(inventory.items, filledGlass, emptyGlass)
+                    || replaceOne(inventory.offhand, filledGlass, emptyGlass);
+        }
 
         // If the player moved or dropped the temporary glass during the gesture,
         // still award the empty glass rather than silently consuming the table shot.
