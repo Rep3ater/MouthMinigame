@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "empty=false": {
+      "model": "mouthminigame:block/vodka_shot_full"
+    },
+    "empty=true": {
+      "model": "mouthminigame:block/vodka_shot_empty"
+    }
+  }
+}
