@@ -69,7 +69,7 @@ public final class VodkaShotNetworking {
             Map.Entry<UUID, Integer> entry = iterator.next();
             ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
             if (player == null) {
-                iterator.remove();
+                // Pause the short animation timer while the player is offline.
                 continue;
             }
 
