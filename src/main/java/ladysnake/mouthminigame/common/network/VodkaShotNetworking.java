@@ -1,25 +1,26 @@
 package ladysnake.mouthminigame.common.network;
 
-import ladysnake.mouthminigame.client.network.VodkaShotClientNetworking;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.DistExecutor;
+import java.util.Objects;
+import java.util.function.Consumer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class VodkaShotNetworking {
+    // The dedicated server has no client animation handler. The physical client
+    // installs it from MouthMinigameClient before payload registration runs.
+    private static volatile Consumer<VodkaShotAnimationPayload> clientHandler = payload -> {};
+
     private VodkaShotNetworking() {}
 
+    public static void setClientHandler(Consumer<VodkaShotAnimationPayload> handler) {
+        clientHandler = Objects.requireNonNull(handler, "handler");
+    }
+
     public static void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {
-        // Register this payload exactly once on each physical side. The client-only
-        // animation code is dispatched only when running on the physical client.
+        // This is the only registration for this payload on either physical side.
         event.registrar("1.0.0").playToClient(
                 VodkaShotAnimationPayload.TYPE,
                 VodkaShotAnimationPayload.STREAM_CODEC,
-                (payload, context) -> context.enqueueWork(() ->
-                        DistExecutor.unsafeRunWhenOn(
-                                Dist.CLIENT,
-                                () -> () -> VodkaShotClientNetworking.handle(payload)
-                        )
-                )
+                (payload, context) -> context.enqueueWork(() -> clientHandler.accept(payload))
         );
     }
 }
