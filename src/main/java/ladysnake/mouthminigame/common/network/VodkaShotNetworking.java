@@ -1,10 +1,26 @@
 package ladysnake.mouthminigame.common.network;
 
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Consumer;
+import ladysnake.mouthminigame.common.item.MouthItems;
+import net.minecraft.core.NonNullList;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class VodkaShotNetworking {
+    private static final int EMPTY_GLASS_TICK = 20;
+    private static final int ANIMATION_END_TICK = 40;
+    private static final Map<UUID, Integer> ACTIVE_DRINKS = new HashMap<>();
+
     // The dedicated server has no client animation handler. The physical client
     // installs it from MouthMinigameClient before payload registration runs.
     private static volatile Consumer<VodkaShotAnimationPayload> clientHandler = payload -> {};
@@ -22,5 +38,82 @@ public final class VodkaShotNetworking {
                 VodkaShotAnimationPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> clientHandler.accept(payload))
         );
+    }
+
+    public static boolean isDrinking(ServerPlayer player) {
+        return ACTIVE_DRINKS.containsKey(player.getUUID());
+    }
+
+    public static void startDrink(ServerPlayer player) {
+        UUID playerId = player.getUUID();
+        if (ACTIVE_DRINKS.containsKey(playerId)) {
+            return;
+        }
+
+        ACTIVE_DRINKS.put(playerId, ANIMATION_END_TICK);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(
+                player,
+                new VodkaShotAnimationPayload(player.getId())
+        );
+    }
+
+    /**
+     * Runs on the server thread. At one second the held filled shot becomes an
+     * empty glass; the empty glass stays in the player's inventory afterward.
+     */
+    public static void tick(MinecraftServer server) {
+        Iterator<Map.Entry<UUID, Integer>> iterator = ACTIVE_DRINKS.entrySet().iterator();
+
+        while (iterator.hasNext()) {
+            Map.Entry<UUID, Integer> entry = iterator.next();
+            ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+            if (player == null) {
+                iterator.remove();
+                continue;
+            }
+
+            int ticksRemaining = entry.getValue() - 1;
+            if (ticksRemaining == ANIMATION_END_TICK - EMPTY_GLASS_TICK) {
+                turnHeldShotEmpty(player);
+            }
+
+            if (ticksRemaining <= 0) {
+                iterator.remove();
+            } else {
+                entry.setValue(ticksRemaining);
+            }
+        }
+    }
+
+    private static void turnHeldShotEmpty(ServerPlayer player) {
+        Inventory inventory = player.getInventory();
+        Item filledGlass = MouthItems.VODKA_SHOT_IN_HAND.get();
+        Item emptyGlass = MouthItems.EMPTY_VODKA_SHOT.get();
+
+        boolean replaced = replaceOne(inventory.items, filledGlass, emptyGlass)
+                || replaceOne(inventory.offhand, filledGlass, emptyGlass);
+
+        // If the player moved or dropped the temporary glass during the gesture,
+        // still award the empty glass rather than silently consuming the table shot.
+        if (!replaced) {
+            ItemStack emptyStack = new ItemStack(emptyGlass);
+            if (!inventory.add(emptyStack)) {
+                player.drop(emptyStack, false);
+            }
+        }
+
+        player.inventoryMenu.broadcastChanges();
+        player.containerMenu.broadcastChanges();
+    }
+
+    private static boolean replaceOne(NonNullList<ItemStack> stacks, Item from, Item to) {
+        for (int slot = 0; slot < stacks.size(); slot++) {
+            ItemStack stack = stacks.get(slot);
+            if (stack.is(from)) {
+                stacks.set(slot, new ItemStack(to, stack.getCount()));
+                return true;
+            }
+        }
+        return false;
     }
 }
