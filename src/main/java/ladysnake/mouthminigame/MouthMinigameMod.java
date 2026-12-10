@@ -60,6 +60,7 @@ public final class MouthMinigameMod {
 
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onServerTick);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerLogout);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onRegisterCommands);
