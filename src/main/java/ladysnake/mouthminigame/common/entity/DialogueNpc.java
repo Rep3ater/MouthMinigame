@@ -129,6 +129,9 @@ public class DialogueNpc extends PathfinderMob {
         super.aiStep();
         if (!(level() instanceof ServerLevel server)) return;
         rememberHome();
+        if (getType() == MouthEntities.KNIGHT.get() && getMainHandItem().isEmpty()) {
+            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        }
         if (getType() == MouthEntities.BELETH.get()) {
             if (getMainHandItem().isEmpty()) setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.TRUMPET.get()));
             if (--nextDrink <= 0 && gesture() == Gesture.IDLE
