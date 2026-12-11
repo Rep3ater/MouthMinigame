@@ -55,7 +55,9 @@ public class CutsceneScreen extends Screen {
         return this.minecraft.getResourceManager().getResource(requested).isPresent()
             ? candidate : THREE_FRAME_FALLBACK[this.frame];
     }
-    private static final int DURATION_TICKS = Cutscene.DURATION_TICKS;
+    private int durationTicks() {
+        return Cutscene.durationTicks(this.type);
+    }
     private static final int IMAGE_WIDTH = 355;
     private static final int IMAGE_HEIGHT = 261;
     private ResourceLocation gifResource() {
@@ -154,7 +156,7 @@ public class CutsceneScreen extends Screen {
             }
         }
 
-        if (this.elapsed >= DURATION_TICKS) {
+        if (this.elapsed >= durationTicks()) {
             this.minecraft.setScreen(null);
         }
     }
