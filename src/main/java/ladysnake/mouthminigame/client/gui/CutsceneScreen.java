@@ -32,10 +32,10 @@ import java.util.List;
  */
 public class CutsceneScreen extends Screen {
     private static final Logger LOGGER = LoggerFactory.getLogger(CutsceneScreen.class);
-    // Five presentation beats from the three authored stills: forward, then reverse.
-    // This avoids inventing unavailable source artwork while giving the sheep and bull
-    // sequences a five-frame ping-pong cadence.
-    private static final int[] FIVE_FRAME_SOURCE = {0, 1, 2, 1, 0};
+    // The sheep and bull sequences support five authored frames. The repository currently
+    // supplies frames 0-2, so missing 3-4 fall back to a ping-pong pass until the art is added.
+    private static final int[] FIVE_FRAME_SOURCE = {0, 1, 2, 3, 4};
+    private static final int[] THREE_FRAME_FALLBACK = {0, 1, 2, 1, 0};
     private static final int FRAME_TICKS = 2;
 
     private int frameCount() {
@@ -44,8 +44,16 @@ public class CutsceneScreen extends Screen {
     }
 
     private int currentSourceFrame() {
-        return this.type == Cutscene.Type.SHEEP || this.type == Cutscene.Type.BULL
-            ? FIVE_FRAME_SOURCE[this.frame] : this.frame;
+        if (this.type != Cutscene.Type.SHEEP && this.type != Cutscene.Type.BULL) return this.frame;
+        int candidate = FIVE_FRAME_SOURCE[this.frame];
+        if (candidate <= 2) return candidate;
+
+        String folder = this.type.name().toLowerCase(java.util.Locale.ROOT);
+        ResourceLocation requested = MouthMinigameMod.id(
+            "textures/cutscene/" + folder + "/frame_" + candidate + ".png"
+        );
+        return this.minecraft.getResourceManager().getResource(requested).isPresent()
+            ? candidate : THREE_FRAME_FALLBACK[this.frame];
     }
     private static final int DURATION_TICKS = Cutscene.DURATION_TICKS;
     private static final int IMAGE_WIDTH = 355;
