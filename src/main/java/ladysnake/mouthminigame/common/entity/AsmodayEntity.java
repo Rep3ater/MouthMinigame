@@ -4,6 +4,7 @@ import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.item.MouthItems;
+import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -460,7 +461,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         if (sceneStage == ThroneSceneStage.STAB) {
             sceneTicks++;
             if (sceneTicks == 9 && found instanceof DialogueNpc demon && demon.isAlive()) {
-                demon.hurt(server.damageSources().mobAttack(this), demon.getMaxHealth() + 20.0F);
+                // Cut only a narrow spear channel through the PixelGore body. The lethal
+                // generic-kill source is classified as NONE by PixelGore, so it adds no second,
+                // damage-scaled crater or broad wound on top of the deliberate stab.
+                PixelGoreCompat.stabThroughPixels(demon, this);
+                demon.hurt(server.damageSources().genericKill(), demon.getMaxHealth() + 20.0F);
                 getMainHandItem().hurtAndBreak(1, this, EquipmentSlot.MAINHAND);
                 server.playSound(null, demon.getX(), demon.getEyeY(), demon.getZ(),
                     SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.1F, 0.72F);
