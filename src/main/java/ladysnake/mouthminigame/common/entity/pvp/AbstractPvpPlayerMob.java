@@ -434,6 +434,7 @@ public abstract class AbstractPvpPlayerMob extends Monster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("PvpBlocking", isBlocking());
+        tag.putBoolean("PvpFightStarted", fightStarted);
     }
 
     @Override
@@ -442,6 +443,7 @@ public abstract class AbstractPvpPlayerMob extends Monster {
         if (tag.contains("PvpBlocking")) {
             setBlocking(tag.getBoolean("PvpBlocking"));
         }
+        fightStarted = tag.getBoolean("PvpFightStarted");
         // Re-ensure invisible armor guarantee on chunk reload
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             if (!this.getItemBySlot(slot).isEmpty()) {
