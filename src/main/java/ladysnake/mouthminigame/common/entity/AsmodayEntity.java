@@ -175,7 +175,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     private InteractionResult tryStartWeakenedEncounter(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer serverPlayer)
-            || isSpared() || !isWeakened() || !AsmodayArtifacts.hasAll(serverPlayer)
+            || isFinaleForm() || isSpared() || !isWeakened() || !AsmodayArtifacts.hasAll(serverPlayer)
             || !(level() instanceof ServerLevel)) {
             return InteractionResult.PASS;
         }
