@@ -122,7 +122,11 @@ public final class MouthMinigameMod {
 
     private static void onEntityAttributes(EntityAttributeCreationEvent event) {
         event.put(MouthEntities.ASMODAY.get(), Mob.createMobAttributes()
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10D)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 666.0D)
+            // Asmoday's spear adds +6, for 40 damage per full-strength hit.
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 34.0D)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 48.0D)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.18D)
             .build());
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
