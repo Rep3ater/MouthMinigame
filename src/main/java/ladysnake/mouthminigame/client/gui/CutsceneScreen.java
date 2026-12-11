@@ -58,8 +58,14 @@ public class CutsceneScreen extends Screen {
     private static final int DURATION_TICKS = Cutscene.DURATION_TICKS;
     private static final int IMAGE_WIDTH = 355;
     private static final int IMAGE_HEIGHT = 261;
-    private static final ResourceLocation GIF_RESOURCE =
-        MouthMinigameMod.id("textures/cutscene/wigglypaint.gif");
+    private ResourceLocation gifResource() {
+        return switch (this.type) {
+            case WIGGLYPAINT -> MouthMinigameMod.id("textures/cutscene/wigglypaint.gif");
+            case SPARE -> MouthMinigameMod.id("textures/cutscene/spared.gif");
+            case KILL -> MouthMinigameMod.id("textures/cutscene/morto.gif");
+            default -> MouthMinigameMod.id("textures/cutscene/wigglypaint.gif");
+        };
+    }
     private static final ResourceLocation GIF_TEXTURE =
         MouthMinigameMod.id("cutscene/wigglypaint_dynamic");
 
@@ -78,7 +84,7 @@ public class CutsceneScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-        if (this.type == Cutscene.Type.WIGGLYPAINT) {
+        if (this.type.usesGif()) {
             loadGif();
         }
     }
@@ -87,7 +93,7 @@ public class CutsceneScreen extends Screen {
     public boolean isPauseScreen() {
         // Let the integrated server continue ticking while this cutscene is on screen.
         // Asmoday's scene waits for the same server-tick duration before returning to his throne.
-        return this.type != Cutscene.Type.WIGGLYPAINT;
+        return !this.type.usesGif();
     }
 
     @Override
@@ -170,7 +176,7 @@ public class CutsceneScreen extends Screen {
         try {
             this.gifFrames = readGifFrames();
             if (this.gifFrames.isEmpty()) {
-                LOGGER.warn("The Asmoday kill cutscene GIF contains no frames: {}", GIF_RESOURCE);
+                LOGGER.warn("The Asmoday cutscene GIF contains no frames: {}", gifResource());
                 return;
             }
 
@@ -179,14 +185,14 @@ public class CutsceneScreen extends Screen {
         } catch (Exception exception) {
             this.gifFrames = List.of();
             this.gifTexture = null;
-            LOGGER.error("Could not load Asmoday's kill cutscene GIF: {}", GIF_RESOURCE, exception);
+            LOGGER.error("Could not load Asmoday's cutscene GIF: {}", gifResource(), exception);
         }
     }
 
     private List<GifFrame> readGifFrames() throws IOException {
         List<GifFrame> frames = new ArrayList<>();
 
-        try (InputStream stream = this.minecraft.getResourceManager().open(GIF_RESOURCE);
+        try (InputStream stream = this.minecraft.getResourceManager().open(gifResource());
              ImageInputStream imageInput = ImageIO.createImageInputStream(stream)) {
             if (imageInput == null) {
                 throw new IOException("ImageIO could not create an input stream for " + GIF_RESOURCE);
