@@ -22,7 +22,7 @@ public final class AsmodayArtifactItem extends Item {
     public enum Artifact {
         LAMB_SKIN(1, "Lamb's skin"),
         BULL_EYES(2, "Bull's eyes"),
-        ASMODAY_EYES(4, "Asmoday's eyes");
+        ASMODAY_EYES(4, "Asmodeus's cracked horn");
 
         private final int bit;
         private final String displayName;
