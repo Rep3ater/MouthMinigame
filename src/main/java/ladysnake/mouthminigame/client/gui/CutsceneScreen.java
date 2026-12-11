@@ -36,8 +36,17 @@ public class CutsceneScreen extends Screen {
     // This avoids inventing unavailable source artwork while giving the sheep and bull
     // sequences a five-frame ping-pong cadence.
     private static final int[] FIVE_FRAME_SOURCE = {0, 1, 2, 1, 0};
-    private static final int FRAME_COUNT = FIVE_FRAME_SOURCE.length;
     private static final int FRAME_TICKS = 2;
+
+    private int frameCount() {
+        return this.type == Cutscene.Type.SHEEP || this.type == Cutscene.Type.BULL
+            ? FIVE_FRAME_SOURCE.length : 3;
+    }
+
+    private int currentSourceFrame() {
+        return this.type == Cutscene.Type.SHEEP || this.type == Cutscene.Type.BULL
+            ? FIVE_FRAME_SOURCE[this.frame] : this.frame;
+    }
     private static final int DURATION_TICKS = Cutscene.DURATION_TICKS;
     private static final int IMAGE_WIDTH = 355;
     private static final int IMAGE_HEIGHT = 261;
@@ -89,7 +98,7 @@ public class CutsceneScreen extends Screen {
 
         String folder = this.type.name().toLowerCase(java.util.Locale.ROOT);
         ResourceLocation texture = MouthMinigameMod.id(
-            "textures/cutscene/" + folder + "/frame_" + FIVE_FRAME_SOURCE[this.frame] + ".png");
+            "textures/cutscene/" + folder + "/frame_" + currentSourceFrame() + ".png");
 
         float scale = Math.min(this.width / (float) IMAGE_WIDTH, this.height / (float) IMAGE_HEIGHT);
         int width = Math.max(1, Math.round(IMAGE_WIDTH * scale));
@@ -127,7 +136,7 @@ public class CutsceneScreen extends Screen {
             this.frameTimer++;
             if (this.frameTimer >= FRAME_TICKS) {
                 this.frameTimer = 0;
-                this.frame = (this.frame + 1) % FRAME_COUNT;
+                this.frame = (this.frame + 1) % frameCount();
             }
         }
 
