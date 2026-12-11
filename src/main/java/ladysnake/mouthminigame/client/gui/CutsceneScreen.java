@@ -105,7 +105,7 @@ public class CutsceneScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, this.width, this.height, 0xFF000000);
 
-        if (this.type == Cutscene.Type.WIGGLYPAINT) {
+        if (this.type.usesGif()) {
             renderGif(graphics);
             return;
         }
@@ -144,7 +144,7 @@ public class CutsceneScreen extends Screen {
     public void tick() {
         this.elapsed++;
 
-        if (this.type == Cutscene.Type.WIGGLYPAINT) {
+        if (this.type.usesGif()) {
             tickGif();
         } else {
             this.frameTimer++;
