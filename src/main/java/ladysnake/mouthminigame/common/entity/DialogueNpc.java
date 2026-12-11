@@ -240,7 +240,7 @@ public class DialogueNpc extends PathfinderMob {
         getPersistentData().putInt(HOME_Y, home.getY());
         getPersistentData().putInt(HOME_Z, home.getZ());
         if (!getPersistentData().contains(HOME_YAW)) getPersistentData().putFloat(HOME_YAW, getYRot());
-        restrictTo(home, isKnight() ? GUARD_RADIUS : 10);
+        restrictTo(home, isKnight() ? (castlePursuit ? 96 : GUARD_RADIUS) : 10);
     }
 
     private boolean isMaid() {
@@ -256,7 +256,7 @@ public class DialogueNpc extends PathfinderMob {
         if (enemy instanceof Player player) {
             return isKnight() && CastleSecurity.isNight(level())
                 && !CastleSecurity.isHidden(player)
-                && homePosition().closerToCenterThan(enemy.position(), 48.0D);
+                && homePosition().closerToCenterThan(enemy.position(), 96.0D);
         }
         return !(enemy instanceof Creeper)
             && homePosition().closerToCenterThan(enemy.position(), GUARD_RADIUS);
@@ -266,7 +266,7 @@ public class DialogueNpc extends PathfinderMob {
     void receiveCastleAlarm(Player intruder) {
         if (!isKnight() || !shouldIntercept(intruder)) return;
         castlePursuit = true;
-        restrictTo(homePosition(), 64);
+        restrictTo(homePosition(), 96);
         setTarget(intruder);
         if (gesture() == Gesture.IDLE) startGesture(Gesture.GUARD, 0);
     }
