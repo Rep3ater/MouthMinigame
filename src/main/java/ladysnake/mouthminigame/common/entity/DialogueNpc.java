@@ -448,6 +448,14 @@ public class DialogueNpc extends PathfinderMob {
                 return;
             }
             ticks++;
+            if (!dissolving && ticks > 600) {
+                // Do not let an unreachable ragdoll keep the maid's movement goal locked forever.
+                remains = null;
+                nextScan = maid.tickCount + 60;
+                maid.getNavigation().stop();
+                return;
+            }
+
             Vec3 center = remains.getBoundingBox().getCenter();
             maid.getLookControl().setLookAt(center.x, center.y, center.z, 30.0F, 30.0F);
 
