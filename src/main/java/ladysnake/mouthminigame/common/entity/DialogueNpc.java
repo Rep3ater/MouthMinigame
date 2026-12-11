@@ -259,7 +259,8 @@ public class DialogueNpc extends PathfinderMob {
     private boolean shouldIntercept(LivingEntity enemy) {
         if (!enemy.isAlive()) return false;
         if (enemy instanceof Player player) {
-            if (!isKnight() || CastleSecurity.isHidden(player)) return false;
+            if (!isKnight() || CastleSecurity.isHidden(player)
+                || CastleSecurity.isTrustedByAsmoday(player)) return false;
             if (CastleSecurity.isNearAsmoday(player, 12.0D)) return true;
             return homePosition().closerToCenterThan(enemy.position(), 96.0D)
                 && (CastleSecurity.isNight(level()) || CastleSecurity.isArmed(player));
@@ -413,6 +414,7 @@ public class DialogueNpc extends PathfinderMob {
         public boolean canContinueToUse() {
             return !alerted && intruder != null && intruder.isAlive()
                 && !CastleSecurity.isHidden(intruder)
+                && !CastleSecurity.isTrustedByAsmoday(intruder)
                 && (CastleSecurity.isNight(maid.level())
                     || CastleSecurity.isArmed(intruder)
                     || CastleSecurity.isNearAsmoday(intruder, 12.0D))
