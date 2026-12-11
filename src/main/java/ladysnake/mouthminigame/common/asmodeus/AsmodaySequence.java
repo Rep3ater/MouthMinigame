@@ -143,7 +143,6 @@ public final class AsmodaySequence {
         }
 
         session.endingPending = true;
-        session.endingSpare = spare;
         asmoday.setTarget(null);
         asmoday.setNoAi(true);
         Cutscene.start(player, spare ? Cutscene.Type.SPARE : Cutscene.Type.KILL);
@@ -155,8 +154,8 @@ public final class AsmodaySequence {
         if (session == null) {
             return false;
         }
-        Cutscene.clear(player);
         Cutscene.close(player);
+        Cutscene.clear(player);
         ServerLevel level = player.serverLevel();
         for (UUID id : session.mobs) {
             Entity entity = level.getEntity(id);
@@ -552,7 +551,6 @@ public final class AsmodaySequence {
         boolean asmodaySpawned;
         UUID asmodayUuid;
         boolean endingPending;
-        boolean endingSpare;
         int lastEndingPromptTick = -20;
         Phase phase = Phase.CHAPTER1;
 
