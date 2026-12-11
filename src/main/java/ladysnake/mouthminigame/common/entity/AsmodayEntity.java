@@ -2,6 +2,7 @@ package ladysnake.mouthminigame.common.entity;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
+import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
