@@ -7,15 +7,24 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
+import java.util.Objects;
+import java.util.function.Consumer;
+
 /** Server-authoritative maid cleanup and client-side PixelGore visual cleanup signals. */
 public final class MaidCleanupNetworking {
+    private static volatile Consumer<MaidCleanupPayload> clientHandler = payload -> {};
+
     private MaidCleanupNetworking() {}
+
+    public static void setClientHandler(Consumer<MaidCleanupPayload> handler) {
+        clientHandler = Objects.requireNonNull(handler, "handler");
+    }
 
     public static void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {
         event.registrar("1.0.0").playToClient(
             MaidCleanupPayload.TYPE,
             MaidCleanupPayload.STREAM_CODEC,
-            (payload, context) -> {}
+            (payload, context) -> context.enqueueWork(() -> clientHandler.accept(payload))
         );
     }
 
