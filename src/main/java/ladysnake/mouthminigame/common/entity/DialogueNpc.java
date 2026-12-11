@@ -432,6 +432,7 @@ public class DialogueNpc extends PathfinderMob {
             dissolveRadius = Math.max(0.85D, Math.max(
                 bodyBounds.getXsize(), Math.max(bodyBounds.getYsize(), bodyBounds.getZsize())
             ) * 1.25D);
+            PixelGoreCompat.stopRemainsBleeding(remains);
             PixelGoreCompat.dropLoot(remains);
 
             maid.previousItem = maid.getMainHandItem().copy();
