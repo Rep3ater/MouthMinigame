@@ -13,7 +13,7 @@ import java.util.Comparator;
 
 /** Night-time castle intrusion checks shared by the guards and the maids. */
 public final class CastleSecurity {
-    private static final double ALERT_RADIUS = 48.0D;
+    private static final double ALERT_RADIUS = 96.0D;
     private static final double VIEW_DOT_MINIMUM = 0.34D; // Approximately a 140-degree forward field.
 
     private CastleSecurity() {}
