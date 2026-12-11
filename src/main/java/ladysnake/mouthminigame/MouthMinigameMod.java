@@ -11,6 +11,7 @@ import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.item.AsmodaysSpearMomentum;
 import ladysnake.mouthminigame.common.network.PaperNetworking;
 import ladysnake.mouthminigame.common.network.CutsceneNetworking;
+import ladysnake.mouthminigame.common.network.MaidCleanupNetworking;
 import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.effect.UnknownIdentityEffects;
@@ -53,6 +54,7 @@ public final class MouthMinigameMod {
         modEventBus.addListener(ladysnake.mouthminigame.common.network.AsmodayRevealNetworking::registerPayloadHandlers);
         // Register vodka-shot networking on integrated and dedicated servers.
         modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
+        modEventBus.addListener(MaidCleanupNetworking::registerPayloadHandlers);
         if (FMLEnvironment.dist.isDedicatedServer()) {
             modEventBus.addListener(PaperNetworking::registerPayloadHandlers);
             modEventBus.addListener(CutsceneNetworking::registerPayloadHandlers);
