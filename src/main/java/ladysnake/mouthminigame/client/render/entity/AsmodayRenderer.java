@@ -2,6 +2,7 @@ package ladysnake.mouthminigame.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.MouthMinigameClient;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
 import ladysnake.mouthminigame.common.entity.DialogueNpc;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -19,6 +20,7 @@ public final class AsmodayRenderer extends DialogueNpcRenderer {
     @Override
     public void render(DialogueNpc npc, float yaw, float partialTick, PoseStack poses,
                        MultiBufferSource buffers, int light) {
+        if (npc instanceof AsmodayEntity asmoday) MouthMinigameClient.onAsmodayRendered(asmoday);
         if (npc instanceof AsmodayEntity asmoday && asmoday.isFinaleForm()) {
             finale.render(asmoday, yaw, partialTick, poses, buffers, light);
         } else {

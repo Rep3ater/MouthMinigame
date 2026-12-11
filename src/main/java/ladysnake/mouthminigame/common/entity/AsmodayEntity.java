@@ -1,6 +1,5 @@
 package ladysnake.mouthminigame.common.entity;
 
-<<<<<<< Updated upstream
 import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -27,20 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.Mth;
-=======
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
->>>>>>> Stashed changes
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
@@ -48,13 +33,10 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 
-<<<<<<< Updated upstream
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-=======
->>>>>>> Stashed changes
 public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final EntityDataAccessor<Boolean> FINALE =
         SynchedEntityData.defineId(AsmodayEntity.class, EntityDataSerializers.BOOLEAN);
@@ -63,10 +45,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final RawAnimation SQUIRM = RawAnimation.begin().thenLoop("squirm");
     private static final RawAnimation EXTEND = RawAnimation.begin().thenPlayAndHold("hold_out");
     private final AnimatableInstanceCache animations = new SingletonAnimatableInstanceCache(this);
-<<<<<<< Updated upstream
 
     private static final String THRONE_SEATED_TAG = "ThroneSeated";
-    private static final String THRONE_SEEN_TAG = "ThroneSeenPlayers";
+    private static final String THRONE_SEEN_TAG = "ThroneSeenPlayersV2";
     private static final String THRONE_DEMON_TAG = "ThroneSceneDemon";
     private static final String THRONE_STAGE_TAG = "ThroneSceneStage";
     private static final String THRONE_TICKS_TAG = "ThroneSceneTicks";
@@ -78,20 +59,19 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     private enum ThroneSceneStage { IDLE, APPROACH, STAB, RETURN }
     private final Set<UUID> throneSeenPlayers = new HashSet<>();
+    private final java.util.ArrayDeque<UUID> pendingThroneViewers = new java.util.ArrayDeque<>();
     private boolean throneSeated;
     private UUID sceneDemonUuid;
+    private UUID activeSceneViewerUuid;
     private ThroneSceneStage sceneStage = ThroneSceneStage.IDLE;
     private int sceneTicks;
     private BlockPos thronePosition;
     private float throneYaw;
     private boolean restoreFinaleAfterThroneScene;
-=======
->>>>>>> Stashed changes
 
     public AsmodayEntity(EntityType<? extends AsmodayEntity> type, Level level) {
         super(type, level);
         refreshDimensions();
-<<<<<<< Updated upstream
     }
 
     public boolean isFinaleForm() {
@@ -134,46 +114,15 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     @Override
     public InteractionResult interactAt(Player player, Vec3 hit, InteractionHand hand) {
-        if (!isFinaleForm() && player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
+        if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
             if (!level().isClientSide()) setThroneSeated(!isThroneSeated());
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
-        if (!isFinaleForm() || !player.isShiftKeyDown() || hand != InteractionHand.MAIN_HAND) {
-            return super.interactAt(player, hit, hand);
+        if (isFinaleForm() && hand == InteractionHand.MAIN_HAND) {
+            if (!level().isClientSide()) entityData.set(HOLD_OUT, !entityData.get(HOLD_OUT));
+            return InteractionResult.sidedSuccess(level().isClientSide());
         }
-=======
-    }
-
-    public boolean isFinaleForm() {
-        return entityData != null && entityData.get(FINALE);
-    }
-
-    public void setFinaleForm(boolean value) {
-        entityData.set(FINALE, value);
-        setNoAi(value);
-        setNoGravity(value);
-    }
-
-    @Override
-    public EntityDimensions getDefaultDimensions(Pose pose) {
-        return isFinaleForm() ? EntityDimensions.fixed(3.0F, 4.0F).withEyeHeight(3.4F)
-            : super.getDefaultDimensions(pose);
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
-        super.onSyncedDataUpdated(accessor);
-        if (FINALE.equals(accessor)) refreshDimensions();
-    }
-
-    @Override
-    public InteractionResult interactAt(Player player, Vec3 hit, InteractionHand hand) {
-        if (!isFinaleForm() || !player.isShiftKeyDown() || hand != InteractionHand.MAIN_HAND) {
-            return super.interactAt(player, hit, hand);
-        }
->>>>>>> Stashed changes
-        if (!level().isClientSide()) entityData.set(HOLD_OUT, !entityData.get(HOLD_OUT));
-        return InteractionResult.sidedSuccess(level().isClientSide());
+        return super.interactAt(player, hit, hand);
     }
 
     @Override
@@ -188,11 +137,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("FinaleForm", isFinaleForm());
         tag.putBoolean("HoldOut", entityData.get(HOLD_OUT));
-<<<<<<< Updated upstream
         tag.putBoolean(THRONE_SEATED_TAG, throneSeated);
         tag.putBoolean(THRONE_RESTORE_FINALE_TAG, restoreFinaleAfterThroneScene);
         tag.putInt(THRONE_STAGE_TAG, sceneStage.ordinal());
         tag.putInt(THRONE_TICKS_TAG, sceneTicks);
+        if (activeSceneViewerUuid != null) tag.putUUID("ThroneSceneViewer", activeSceneViewerUuid);
         if (sceneDemonUuid != null) tag.putUUID(THRONE_DEMON_TAG, sceneDemonUuid);
         if (thronePosition != null) {
             tag.putInt(THRONE_X_TAG, thronePosition.getX());
@@ -203,8 +152,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         ListTag seen = new ListTag();
         for (UUID player : throneSeenPlayers) seen.add(StringTag.valueOf(player.toString()));
         tag.put(THRONE_SEEN_TAG, seen);
-=======
->>>>>>> Stashed changes
+        ListTag pending = new ListTag();
+        for (UUID player : pendingThroneViewers) pending.add(StringTag.valueOf(player.toString()));
+        tag.put("PendingThroneViewers", pending);
     }
 
     @Override
@@ -212,11 +162,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
-<<<<<<< Updated upstream
         throneSeated = tag.getBoolean(THRONE_SEATED_TAG);
         restoreFinaleAfterThroneScene = tag.getBoolean(THRONE_RESTORE_FINALE_TAG);
         sceneStage = ThroneSceneStage.values()[Mth.clamp(tag.getInt(THRONE_STAGE_TAG), 0, ThroneSceneStage.values().length - 1)];
         sceneTicks = Math.max(0, tag.getInt(THRONE_TICKS_TAG));
+        activeSceneViewerUuid = tag.hasUUID("ThroneSceneViewer") ? tag.getUUID("ThroneSceneViewer") : null;
         sceneDemonUuid = tag.hasUUID(THRONE_DEMON_TAG) ? tag.getUUID(THRONE_DEMON_TAG) : null;
         thronePosition = tag.contains(THRONE_X_TAG)
             ? new BlockPos(tag.getInt(THRONE_X_TAG), tag.getInt(THRONE_Y_TAG), tag.getInt(THRONE_Z_TAG))
@@ -231,6 +181,40 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 // Ignore malformed legacy data rather than preventing Asmoday from loading.
             }
         }
+        pendingThroneViewers.clear();
+        ListTag pending = tag.getList("PendingThroneViewers", Tag.TAG_STRING);
+        for (int i = 0; i < pending.size(); i++) {
+            try {
+                UUID player = UUID.fromString(pending.getString(i));
+                if (!throneSeenPlayers.contains(player)) pendingThroneViewers.add(player);
+            } catch (IllegalArgumentException ignored) {
+                // Ignore malformed queued viewer data.
+            }
+        }
+    }
+
+    /**
+     * Called only after the client has actually rendered this Asmoday in that player's view.
+     * The server validates the player, dimension, distance, throne state, and the viewer-to-
+     * Asmoday line of sight before queuing the scene.
+     */
+    public void onClientReveal(ServerPlayer viewer) {
+        if (!(level() instanceof ServerLevel server)
+            || viewer.serverLevel() != server
+            || !viewer.isAlive()
+            || viewer.isSpectator()
+            || !isThroneSeated()
+            || viewer.distanceToSqr(this) > 48.0D * 48.0D
+            || throneSeenPlayers.contains(viewer.getUUID())
+            || pendingThroneViewers.contains(viewer.getUUID())
+            || viewer.getUUID().equals(activeSceneViewerUuid)) {
+            return;
+        }
+
+        pendingThroneViewers.addLast(viewer.getUUID());
+        if (sceneStage == ThroneSceneStage.IDLE) {
+            startNextThroneScene(server);
+        }
     }
 
     @Override
@@ -240,22 +224,28 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         if (sceneStage != ThroneSceneStage.IDLE) {
             tickThroneScene(server);
-            return;
+        } else if (!pendingThroneViewers.isEmpty()) {
+            startNextThroneScene(server);
         }
-        if (!isThroneSeated()) return;
+    }
 
-        for (ServerPlayer player : server.players()) {
-            if (!player.isAlive() || player.isSpectator() || throneSeenPlayers.contains(player.getUUID())) continue;
-            if (distanceToSqr(player) > 48.0D * 48.0D || !hasLineOfSight(player)) continue;
-            startThroneScene(server, player);
-            break;
+    private void startNextThroneScene(ServerLevel server) {
+        if (sceneStage != ThroneSceneStage.IDLE) return;
+        while (!pendingThroneViewers.isEmpty()) {
+            UUID viewerId = pendingThroneViewers.removeFirst();
+            ServerPlayer viewer = server.getServer().getPlayerList().getPlayer(viewerId);
+            if (viewer == null || viewer.serverLevel() != server || !viewer.isAlive() || viewer.isSpectator()) continue;
+            if (throneSeenPlayers.contains(viewerId)) continue;
+            activeSceneViewerUuid = viewerId;
+            startThroneScene(server, viewer);
+            return;
         }
     }
 
     private void startThroneScene(ServerLevel server, ServerPlayer viewer) {
-        throneSeenPlayers.add(viewer.getUUID());
         restoreFinaleAfterThroneScene = isFinaleForm();
         if (restoreFinaleAfterThroneScene) setFinaleForm(false);
+        setPose(Pose.STANDING);
         if (thronePosition == null) {
             thronePosition = blockPosition();
             throneYaw = getYRot();
@@ -277,7 +267,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         demon.setNoAi(true);
         demon.setPersistenceRequired();
         demon.startGesture(Gesture.TREMBLE, 600);
-        server.addFreshEntity(demon);
+        if (!server.addFreshEntity(demon)) {
+            demon.discard();
+            beginReturnToThrone();
+            return;
+        }
         sceneDemonUuid = demon.getUUID();
 
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
@@ -291,15 +285,13 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         double x = getX() + forward.x * 10.0D;
         double z = getZ() + forward.z * 10.0D;
         int baseY = blockPosition().getY();
-        for (int dy = 1; dy >= -2; dy--) {
+        // Check the centre line first, then a tight ring around it. Use collision shapes rather
+        // than isSolid(): castle carpets, slabs and stairs are valid walking surfaces.
+        for (int dy = 3; dy >= -4; dy--) {
             BlockPos feet = BlockPos.containing(x, baseY + dy, z);
-            if (server.getBlockState(feet.below()).isSolid()
-                && server.getBlockState(feet).isAir()
-                && server.getBlockState(feet.above()).isAir()) return feet;
+            if (hasStandingSpace(server, feet)) return feet;
         }
 
-        // The exact ten-block point may be occupied by furniture; keep the spawn in the hall
-        // while searching a small ring around the centre line.
         for (int radius = 8; radius <= 12; radius++) {
             for (int direction = 0; direction < 8; direction++) {
                 double angle = direction * (Math.PI / 4.0D);
@@ -308,12 +300,30 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                     baseY,
                     getZ() + forward.z * 10.0D + Math.sin(angle) * (radius - 10)
                 );
-                if (server.getBlockState(feet.below()).isSolid()
-                    && server.getBlockState(feet).isAir()
-                    && server.getBlockState(feet.above()).isAir()) return feet;
+                for (int dy = 2; dy >= -3; dy--) {
+                    BlockPos candidate = feet.offset(0, dy, 0);
+                    if (hasStandingSpace(server, candidate)) return candidate;
+                }
+            }
+        }
+
+        // A last-resort fallback keeps the scene alive in cramped custom halls.
+        for (int radius = 6; radius >= 3; radius--) {
+            BlockPos feet = BlockPos.containing(
+                getX() + forward.x * radius, getY(), getZ() + forward.z * radius
+            );
+            for (int dy = 2; dy >= -3; dy--) {
+                BlockPos candidate = feet.offset(0, dy, 0);
+                if (hasStandingSpace(server, candidate)) return candidate;
             }
         }
         return null;
+    }
+
+    private boolean hasStandingSpace(ServerLevel server, BlockPos feet) {
+        return !server.getBlockState(feet.below()).getCollisionShape(server, feet.below()).isEmpty()
+            && server.getBlockState(feet).getCollisionShape(server, feet).isEmpty()
+            && server.getBlockState(feet.above()).getCollisionShape(server, feet.above()).isEmpty();
     }
 
     private void tickThroneScene(ServerLevel server) {
@@ -393,7 +403,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private void finishThroneScene() {
         sceneStage = ThroneSceneStage.IDLE;
         sceneTicks = 0;
+        if (activeSceneViewerUuid != null && sceneDemonUuid != null) throneSeenPlayers.add(activeSceneViewerUuid);
         sceneDemonUuid = null;
+        activeSceneViewerUuid = null;
         setThroneSeated(true);
         setSprinting(false);
         startGesture(Gesture.IDLE, 0);
@@ -401,8 +413,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             restoreFinaleAfterThroneScene = false;
             setFinaleForm(true);
         }
-=======
->>>>>>> Stashed changes
+        if (level() instanceof ServerLevel server) startNextThroneScene(server);
     }
 
     @Override

@@ -21,8 +21,17 @@ import ladysnake.mouthminigame.client.network.UnknownIdentityClientNetworking;
 import ladysnake.mouthminigame.client.render.entity.AsmodayRenderer;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
+import ladysnake.mouthminigame.common.network.AsmodayRevealPayload;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import ladysnake.mouthminigame.client.network.VodkaShotClientNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -30,6 +39,9 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 public final class MouthMinigameClient {
+    private static final Map<UUID, Long> LAST_ASMODAY_REVEAL = new HashMap<>();
+    private static net.minecraft.client.multiplayer.ClientLevel revealLevel;
+
     private MouthMinigameClient() {}
 
     public static void init(IEventBus modEventBus) {
@@ -41,6 +53,7 @@ public final class MouthMinigameClient {
         modEventBus.addListener(CutsceneClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(MouthMinigameClient::onRegisterRenderers);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onRenderLivingPre);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFov);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFogColor);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onRenderFog);
@@ -105,8 +118,57 @@ public final class MouthMinigameClient {
         );
     }
 
+    /**
+     * RenderLivingEvent fires only for entities the client renderer actually attempts to draw.
+     * The player's own line-of-sight ray excludes entities hidden behind solid blocks.
+     */
+    private static void onRenderLivingPre(RenderLivingEvent.Pre<?, ?> event) {
+        if (event.getEntity() instanceof ladysnake.mouthminigame.common.entity.AsmodayEntity asmoday) {
+            onAsmodayRendered(asmoday);
+        }
+    }
+
+    public static void onAsmodayRendered(ladysnake.mouthminigame.common.entity.AsmodayEntity asmoday) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || asmoday.level() != mc.level) return;
+
+        if (revealLevel != mc.level) {
+            revealLevel = mc.level;
+            LAST_ASMODAY_REVEAL.clear();
+        }
+
+        UUID id = asmoday.getUUID();
+        long now = mc.level.getGameTime();
+        long last = LAST_ASMODAY_REVEAL.getOrDefault(id, Long.MIN_VALUE / 2);
+        if (now - last < 20L) return;
+        LAST_ASMODAY_REVEAL.put(id, now);
+
+        // Use the active camera rather than the player's body position, so third-person views
+        // count too. Check more than one point so a visible head/torso edge still reveals him.
+        Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
+        Vec3[] targets = {
+            asmoday.getEyePosition(),
+            asmoday.position().add(0.0D, asmoday.getBbHeight() * 0.5D, 0.0D)
+        };
+        for (Vec3 target : targets) {
+            if (mc.level.clip(new ClipContext(
+                camera, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player
+            )).getType() == HitResult.Type.MISS) {
+                // Retry on a one-second heartbeat, but the server only runs the scene once
+                // for each player/entity pair after it has actually spawned the demon.
+                PacketDistributor.sendToServer(new AsmodayRevealPayload(asmoday.getId()));
+                return;
+            }
+        }
+    }
+
     private static void onClientTick(ClientTickEvent.Post event) {
-        MouthChaseClientEffects.tick(Minecraft.getInstance());
-        DrunkClientEffects.tick(Minecraft.getInstance());
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            LAST_ASMODAY_REVEAL.clear();
+            revealLevel = null;
+        }
+        MouthChaseClientEffects.tick(mc);
+        DrunkClientEffects.tick(mc);
     }
 }

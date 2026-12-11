@@ -383,7 +383,7 @@ public class DialogueNpc extends PathfinderMob {
             corpse = closest;
             viewer = closestPlayer;
             maid.rememberHome();
-            maid.restrictTo(maid.homePosition(), 24);
+            maid.restrictTo(maid.homePosition(), 48);
             hidePosition = findCoveredDestination(server, closestPlayer, closest);
             fallbackRoute = hidePosition == null;
             if (fallbackRoute) {
@@ -411,9 +411,9 @@ public class DialogueNpc extends PathfinderMob {
                             body.getY() + dy,
                             body.getZ() + Math.sin(angle) * radius
                         );
-                        if (!server.getBlockState(feet.below()).isSolid()
-                            || !server.getBlockState(feet).isAir()
-                            || !server.getBlockState(feet.above()).isAir()) continue;
+                        if (server.getBlockState(feet.below()).getCollisionShape(server, feet.below()).isEmpty()
+                            || !server.getBlockState(feet).getCollisionShape(server, feet).isEmpty()
+                            || !server.getBlockState(feet.above()).getCollisionShape(server, feet.above()).isEmpty()) continue;
 
                         Vec3 destination = new Vec3(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
                         HitResult sight = server.clip(new ClipContext(
@@ -507,9 +507,13 @@ public class DialogueNpc extends PathfinderMob {
                 );
             } else if (!fallbackRoute) {
                 // The first cover point was reached but the corpse is still visible. Continue
-                // deeper into the side passage instead of deleting a body that can still be seen.
-                hidePosition = hidePosition.add(0.0D, 0.0D, 3.5D);
+                // deeper away from the viewer instead of deleting a body that can still be seen.
+                Vec3 away = hidePosition.subtract(viewer.position());
+                away = new Vec3(away.x, 0.0D, away.z);
+                if (away.lengthSqr() < 1.0E-4D) away = new Vec3(0.0D, 0.0D, 1.0D);
+                hidePosition = hidePosition.add(away.normalize().scale(3.5D));
                 fallbackRoute = true;
+                lastPathRefresh = 0;
             } else {
                 // No cover was reachable. Keep pulling farther away from the viewer until the
                 // line-of-sight ray is finally blocked (the test above is authoritative).

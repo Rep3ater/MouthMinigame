@@ -50,6 +50,7 @@ public final class MouthMinigameMod {
         ladysnake.mouthminigame.common.effect.MouthPotions.POTIONS.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.effect.MouthPotions::registerBrewing);
         modEventBus.addListener(UnknownIdentityNetworking::registerPayloadHandlers);
+        modEventBus.addListener(ladysnake.mouthminigame.common.network.AsmodayRevealNetworking::registerPayloadHandlers);
         // Register vodka-shot networking on integrated and dedicated servers.
         modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
         if (FMLEnvironment.dist.isDedicatedServer()) {
