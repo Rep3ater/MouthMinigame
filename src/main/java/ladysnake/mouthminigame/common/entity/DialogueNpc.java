@@ -178,7 +178,7 @@ public class DialogueNpc extends PathfinderMob {
             if (!server.isDay() && tickCount >= nextCastleScan) {
                 nextCastleScan = tickCount + 5;
                 Player intruder = CastleSecurity.findVisibleIntruder(this, 18.0D);
-                if (intruder != null && shouldIntercept(intruder)) {
+                if (intruder != null && intruder != getTarget() && shouldIntercept(intruder)) {
                     CastleSecurity.alertNearbyGuards(this, intruder);
                 }
             }
@@ -358,6 +358,7 @@ public class DialogueNpc extends PathfinderMob {
         private final DialogueNpc maid;
         private final int scanInterval = 10;
         private int nextScan;
+        private int nextAlarm;
         private int ticks;
         private Player intruder;
         private DialogueNpc guard;
@@ -371,7 +372,8 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public boolean canUse() {
             if (!maid.isMaid() || !CastleSecurity.isNight(maid.level())
-                || DialogueNetworking.isSpeaking(maid) || maid.tickCount < nextScan) {
+                || DialogueNetworking.isSpeaking(maid) || maid.tickCount < nextScan
+                || maid.tickCount < nextAlarm) {
                 return false;
             }
             nextScan = maid.tickCount + scanInterval;
@@ -382,9 +384,10 @@ public class DialogueNpc extends PathfinderMob {
                 DialogueNpc.class, maid.getBoundingBox().inflate(40.0D),
                 candidate -> candidate.isAlive() && candidate.getType() == MouthEntities.KNIGHT.get()
             ).stream().min(java.util.Comparator.comparingDouble(maid::distanceToSqr)).orElse(null);
+            if (guard == null) return false;
             ticks = 0;
             alerted = false;
-            return guard != null;
+            return true;
         }
 
         @Override
@@ -399,6 +402,7 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public void start() {
             maid.setTarget(null);
+            nextAlarm = maid.tickCount + 200;
             maid.restrictTo(maid.homePosition(), 48);
             maid.getNavigation().moveTo(guard, 1.0D);
             maid.startGesture(Gesture.POINT, 12);
