@@ -1,6 +1,8 @@
 package ladysnake.mouthminigame.common.compat;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -38,6 +40,11 @@ public final class PixelGoreCompat {
     private static final Method HIT_FRAME_OF;
     private static final Method HIT_FRAME_TO_BODY;
     private static final Method CARVER_CAPSULE;
+    private static final Class<?> GOETIC_RANK_CLASS;
+    private static final Method GOETIC_RANK_BY_ID;
+    private static final Method GOETIC_RANK_GET;
+    private static final Method GOETIC_RANK_SET;
+    private static final Method GOETIC_RANK_TIER;
 
     static {
         Class<?> remains = null;
@@ -164,6 +171,64 @@ public final class PixelGoreCompat {
         HIT_FRAME_OF = hitFrameOf;
         HIT_FRAME_TO_BODY = hitFrameToBody;
         CARVER_CAPSULE = carverCapsule;
+    }
+
+    static {
+        Class<?> rankClass = null;
+        Method rankById = null;
+        Method rankGet = null;
+        Method rankSet = null;
+        Method rankTier = null;
+        try {
+            ClassLoader loader = PixelGoreCompat.class.getClassLoader();
+            rankClass = Class.forName("com.pixelg.gore.goetic.GoeticRank", false, loader);
+            Class<?> origins = Class.forName("com.pixelg.gore.goetic.GoeticOriginsSystem", false, loader);
+            rankById = rankClass.getMethod("byId", String.class);
+            rankGet = origins.getMethod("getRank", Player.class);
+            rankSet = origins.getMethod("setRank", ServerPlayer.class, rankClass);
+            rankTier = rankClass.getMethod("tier");
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+            rankClass = null;
+            rankById = null;
+            rankGet = null;
+            rankSet = null;
+            rankTier = null;
+        }
+        GOETIC_RANK_CLASS = rankClass;
+        GOETIC_RANK_BY_ID = rankById;
+        GOETIC_RANK_GET = rankGet;
+        GOETIC_RANK_SET = rankSet;
+        GOETIC_RANK_TIER = rankTier;
+    }
+
+    /**
+     * Gives the progressive rank associated with the number of unique Asmoday artifacts eaten.
+     * The bridge intentionally uses reflection so this mod still loads when PixelGore is absent.
+     * Artifact one grants Knight, two grants President, and all three grant Count.
+     */
+    public static boolean grantArtifactRank(ServerPlayer player, int artifactCount) {
+        if (player == null || artifactCount < 1 || artifactCount > 3
+            || GOETIC_RANK_CLASS == null || GOETIC_RANK_BY_ID == null
+            || GOETIC_RANK_GET == null || GOETIC_RANK_SET == null || GOETIC_RANK_TIER == null) {
+            return false;
+        }
+        String[] progression = {"knight", "president", "count"};
+        try {
+            Object requested = GOETIC_RANK_BY_ID.invoke(null, progression[artifactCount - 1]);
+            Object current = GOETIC_RANK_GET.invoke(null, player);
+            if (requested == null) return false;
+
+            int requestedTier = ((Number) GOETIC_RANK_TIER.invoke(requested)).intValue();
+            int currentTier = current == null ? 0
+                : ((Number) GOETIC_RANK_TIER.invoke(current)).intValue();
+            // Do not downgrade a rank the player already earned independently.
+            if (currentTier < requestedTier) {
+                GOETIC_RANK_SET.invoke(null, player, requested);
+            }
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            return false;
+        }
     }
 
     private PixelGoreCompat() {}

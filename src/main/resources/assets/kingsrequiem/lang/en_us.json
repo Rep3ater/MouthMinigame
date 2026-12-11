@@ -2356,5 +2356,8 @@
   "dialogue.kingsrequiem.beleth.lore.prompt": "Quer continuar o causo dos tempos de escola?",
   "dialogue.kingsrequiem.purson.lore.prompt": "Tu quer continuar aquela conversa de antes?",
   "entity.kingsrequiem.paper": "Paper",
-  "entity.kingsrequiem.throne_demon": "Asmoday's Court Demon"
+  "entity.kingsrequiem.throne_demon": "Asmoday's Court Demon",
+  "item.kingsrequiem.lambs_skin": "Lamb's Skin",
+  "item.kingsrequiem.bull_eyes": "Bull's Eyes",
+  "item.kingsrequiem.asmoday_eyes": "Asmoday's Eyes"
 }

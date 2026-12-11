@@ -16,6 +16,22 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class MouthItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MouthMinigameMod.MOD_ID);
 
+    public static final DeferredItem<AsmodayArtifactItem> LAMBS_SKIN = ITEMS.register(
+        "lambs_skin",
+        () -> new AsmodayArtifactItem(AsmodayArtifactItem.Artifact.LAMB_SKIN,
+            new Item.Properties().rarity(Rarity.EPIC))
+    );
+    public static final DeferredItem<AsmodayArtifactItem> BULL_EYES = ITEMS.register(
+        "bull_eyes",
+        () -> new AsmodayArtifactItem(AsmodayArtifactItem.Artifact.BULL_EYES,
+            new Item.Properties().rarity(Rarity.EPIC))
+    );
+    public static final DeferredItem<AsmodayArtifactItem> ASMODAY_EYES = ITEMS.register(
+        "asmoday_eyes",
+        () -> new AsmodayArtifactItem(AsmodayArtifactItem.Artifact.ASMODAY_EYES,
+            new Item.Properties().rarity(Rarity.EPIC))
+    );
+
     // Temporary visual item held only while the drinking animation is playing.
     public static final DeferredItem<Item> VODKA_SHOT_IN_HAND = ITEMS.register(
         "vodka_shot_in_hand",

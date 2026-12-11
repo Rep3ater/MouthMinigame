@@ -3,6 +3,7 @@ package ladysnake.mouthminigame.common.asmodeus;
 import ladysnake.mouthminigame.common.arena.MouthArena;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
+import ladysnake.mouthminigame.common.entity.AsmodayArtifacts;
 import ladysnake.mouthminigame.common.entity.MouthChaseMinigame;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
@@ -300,6 +301,9 @@ public final class AsmodaySequence {
             return;
         }
         asmoday.setFinaleForm(true);
+        // A player who earned all three artifacts carries the weakened state into the final
+        // Asmoday model that the sequence spawns, not just the sleeping castle instance.
+        if (AsmodayArtifacts.hasAll(player)) asmoday.setWeakened(true);
         double x = player.getX() + player.getLookAngle().x * 2.5D;
         double z = player.getZ() + player.getLookAngle().z * 2.5D;
         double y = player.getY();

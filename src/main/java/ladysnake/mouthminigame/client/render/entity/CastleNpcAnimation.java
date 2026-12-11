@@ -43,8 +43,10 @@ final class CastleNpcAnimation extends AnimationController {
             triggerAnimation(animation);
             clip = animation;
         }
+        float elapsed = Math.max(0.0F, npc.gestureAge() + (age - npc.tickCount));
         float phase = name.equals("knight_guard") ? Math.max(0, animation.length() - 0.001F)
-            : (npc.gestureAge() + (age - npc.tickCount)) % animation.length();
+            : name.equals("asmoday_sleep") ? Math.min(animation.length() - 0.001F, elapsed)
+            : elapsed % animation.length();
         setupAnim(new AnimationData(speed, phase));
         applyPart(model.head, poses[0]);
         applyPart(model.body, poses[1]);
