@@ -146,6 +146,15 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             pendingThroneViewers.clear();
             activeSceneViewerUuid = null;
             setTarget(null);
+            if (sceneStage != ThroneSceneStage.IDLE) {
+                getNavigation().stop();
+                sceneStage = ThroneSceneStage.IDLE;
+                sceneTicks = 0;
+                restoreFinaleAfterThroneScene = false;
+                setMovementSpeed(PLAYER_WALK_SPEED);
+                setThroneSeated(true);
+                setNoAi(true);
+            }
         }
     }
 
@@ -622,11 +631,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                     SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.1F, 0.72F);
                 server.sendParticles(ParticleTypes.CRIT, demon.getX(), demon.getEyeY(), demon.getZ(),
                     12, 0.18D, 0.16D, 0.18D, 0.05D);
-                if (startThroneKillCutscene(server)) return;
                 ServerPlayer viewer = sceneViewer(server);
                 if (viewer != null && viewer.gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SURVIVAL) {
                     viewer.getPersistentData().putLong(THRONE_COOLDOWN, server.getGameTime() + SURVIVAL_COOLDOWN);
                 }
+                if (startThroneKillCutscene(server)) return;
             }
             if (sceneTicks >= 24) beginReturnToThrone();
             return;
