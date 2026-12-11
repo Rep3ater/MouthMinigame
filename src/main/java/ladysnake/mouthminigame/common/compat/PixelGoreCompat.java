@@ -164,7 +164,8 @@ public final class PixelGoreCompat {
 
     /** Drops stored vanilla loot before the maid dissolves the remains. */
     public static void discardRemains(Entity remains) {
-        if (!isCleanableRemains(remains)) return;
+        if (!isAvailable() || remains == null || remains.isRemoved()
+            || !REMAINS_CLASS.isInstance(remains)) return;
         if (REMAINS_BLEED_TICKS != null) {
             try {
                 REMAINS_BLEED_TICKS.setInt(remains, 0);
