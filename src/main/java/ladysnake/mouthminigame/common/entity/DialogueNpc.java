@@ -357,6 +357,8 @@ public class DialogueNpc extends PathfinderMob {
         private int ticks;
         private int dissolveTicks;
         private boolean dissolving;
+        private Vec3 dissolveCenter;
+        private double dissolveRadius;
 
         private MaidCorpseCleanupGoal(DialogueNpc maid) {
             this.maid = maid;
@@ -397,6 +399,8 @@ public class DialogueNpc extends PathfinderMob {
             ticks = 0;
             dissolveTicks = 0;
             dissolving = false;
+            dissolveCenter = null;
+            dissolveRadius = 0.0D;
             return true;
         }
 
@@ -423,6 +427,12 @@ public class DialogueNpc extends PathfinderMob {
             dissolving = true;
             dissolveTicks = 0;
             maid.getNavigation().stop();
+            dissolveCenter = remains.getBoundingBox().getCenter();
+            var bodyBounds = remains.getBoundingBox();
+            dissolveRadius = Math.max(0.85D, Math.max(
+                bodyBounds.getXsize(), Math.max(bodyBounds.getYsize(), bodyBounds.getZsize())
+            ) * 1.25D);
+            PixelGoreCompat.dropLoot(remains);
 
             maid.previousItem = maid.getMainHandItem().copy();
             maid.workItem = new ItemStack(Items.BRUSH);
@@ -452,6 +462,17 @@ public class DialogueNpc extends PathfinderMob {
             }
 
             dissolveTicks++;
+            double dissolveProgress = Math.min(1.0D, dissolveTicks / (double) DISSOLVE_TICKS);
+            PixelGoreCompat.dissolveRemains(
+                remains, dissolveCenter, Math.max(0.1D, dissolveRadius * dissolveProgress)
+            );
+            if (remains.isRemoved()) {
+                remains = null;
+                maid.getNavigation().stop();
+                nextScan = maid.tickCount + 20;
+                return;
+            }
+
             if (dissolveTicks % 8 == 1) {
                 double radius = Math.max(3.5D, Math.min(6.0D, remains.getBbWidth() + 2.5D));
                 MaidCleanupNetworking.cleanAround(maid, center, radius);
@@ -504,6 +525,8 @@ public class DialogueNpc extends PathfinderMob {
             remains = null;
             dissolving = false;
             dissolveTicks = 0;
+            dissolveCenter = null;
+            dissolveRadius = 0.0D;
         }
 
         @Override
