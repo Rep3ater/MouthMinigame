@@ -30,6 +30,14 @@ public final class PixelGoreCompat {
     private static final Method BODY_ACCESSOR;
     private static final Field BODY_BLEEDS;
     private static final Method BODY_CHANGED;
+    private static final Method GORE_BODY_OF;
+    private static final Field BODY_PLAN;
+    private static final Field BODY_BITS;
+    private static final Field PLAN_HEIGHT_PX;
+    private static final Method PLAN_GEOMETRY;
+    private static final Method HIT_FRAME_OF;
+    private static final Method HIT_FRAME_TO_BODY;
+    private static final Method CARVER_CAPSULE;
 
     static {
         Class<?> remains = null;
@@ -92,6 +100,14 @@ public final class PixelGoreCompat {
         Method bodyAccessor = null;
         Field bodyBleeds = null;
         Method bodyChanged = null;
+        Method goreBodyOf = null;
+        Field bodyPlan = null;
+        Field bodyBits = null;
+        Field planHeightPx = null;
+        Method planGeometry = null;
+        Method hitFrameOf = null;
+        Method hitFrameToBody = null;
+        Method carverCapsule = null;
         try {
             ClassLoader loader = PixelGoreCompat.class.getClassLoader();
             goreEntity = Class.forName("com.pixelg.gore.body.GoreEntity", false, loader);
@@ -99,16 +115,55 @@ public final class PixelGoreCompat {
             Class<?> bodyState = Class.forName("com.pixelg.gore.body.BodyState", false, loader);
             bodyBleeds = bodyState.getField("bleeds");
             bodyChanged = bodyState.getMethod("changed");
+            bodyPlan = bodyState.getField("plan");
+            bodyBits = bodyState.getField("bits");
+
+            Class<?> goreServer = Class.forName("com.pixelg.gore.server.GoreServer", false, loader);
+            goreBodyOf = goreServer.getMethod("bodyOf", LivingEntity.class, boolean.class);
+
+            Class<?> bodyPlanClass = Class.forName("com.pixelg.gore.body.BodyPlan", false, loader);
+            planHeightPx = bodyPlanClass.getField("heightPx");
+            planGeometry = bodyPlanClass.getMethod("geometry");
+
+            Class<?> hitFrame = Class.forName("com.pixelg.gore.damage.HitLocator$Frame", false, loader);
+            hitFrameOf = hitFrame.getMethod("of", LivingEntity.class, float.class);
+            hitFrameToBody = hitFrame.getMethod("toBody", Vec3.class);
+
+            Class<?> geometry = Class.forName("com.pixelg.gore.body.PlanGeometry", false, loader);
+            Class<?> voxelBits = Class.forName("com.pixelg.gore.body.VoxelBits", false, loader);
+            Class<?> carver = Class.forName("com.pixelg.gore.body.Carver", false, loader);
+            carverCapsule = carver.getMethod("capsule",
+                geometry, voxelBits,
+                double.class, double.class, double.class,
+                double.class, double.class, double.class,
+                double.class, double.class, int.class,
+                java.util.function.IntConsumer.class, int.class);
         } catch (ReflectiveOperationException | LinkageError ignored) {
             goreEntity = null;
             bodyAccessor = null;
             bodyBleeds = null;
             bodyChanged = null;
+            goreBodyOf = null;
+            bodyPlan = null;
+            bodyBits = null;
+            planHeightPx = null;
+            planGeometry = null;
+            hitFrameOf = null;
+            hitFrameToBody = null;
+            carverCapsule = null;
         }
         GORE_ENTITY_CLASS = goreEntity;
         BODY_ACCESSOR = bodyAccessor;
         BODY_BLEEDS = bodyBleeds;
         BODY_CHANGED = bodyChanged;
+        GORE_BODY_OF = goreBodyOf;
+        BODY_PLAN = bodyPlan;
+        BODY_BITS = bodyBits;
+        PLAN_HEIGHT_PX = planHeightPx;
+        PLAN_GEOMETRY = planGeometry;
+        HIT_FRAME_OF = hitFrameOf;
+        HIT_FRAME_TO_BODY = hitFrameToBody;
+        CARVER_CAPSULE = carverCapsule;
     }
 
     private PixelGoreCompat() {}
@@ -137,6 +192,75 @@ public final class PixelGoreCompat {
                 && Boolean.TRUE.equals(IS_CORPSE.invoke(entity))
                 && RAGDOLL.invoke(entity) != null;
         } catch (ReflectiveOperationException | RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Removes one narrow, through-and-through spear channel from a living PixelGore body.
+     * This uses PixelGore's own body-space transform and voxel carver, avoiding its normal
+     * damage-scaled wound radius/depth. The channel is less than one pixel wide.
+     */
+    public static boolean stabThroughPixels(LivingEntity target, Entity attacker) {
+        if (target == null || attacker == null || target.isRemoved()
+            || GORE_ENTITY_CLASS == null || BODY_ACCESSOR == null || BODY_CHANGED == null
+            || BODY_PLAN == null || BODY_BITS == null || PLAN_HEIGHT_PX == null
+            || PLAN_GEOMETRY == null || HIT_FRAME_OF == null || HIT_FRAME_TO_BODY == null
+            || CARVER_CAPSULE == null) return false;
+
+        try {
+            Object body = GORE_BODY_OF != null
+                ? GORE_BODY_OF.invoke(null, target, true)
+                : BODY_ACCESSOR.invoke(target);
+            if (body == null) return false;
+
+            Object plan = BODY_PLAN.get(body);
+            Object bits = BODY_BITS.get(body);
+            if (plan == null || bits == null) return false;
+
+            int heightPx = PLAN_HEIGHT_PX.getInt(plan);
+            Object geometry = PLAN_GEOMETRY.invoke(plan);
+            if (geometry == null || heightPx <= 0) return false;
+
+            var bounds = target.getBoundingBox();
+            Vec3 center = bounds.getCenter();
+            Vec3 direction = new Vec3(center.x - attacker.getX(), 0.0D, center.z - attacker.getZ());
+            if (direction.lengthSqr() < 1.0E-6D) {
+                Vec3 look = attacker.getLookAngle();
+                direction = new Vec3(look.x, 0.0D, look.z);
+            }
+            if (direction.lengthSqr() < 1.0E-6D) return false;
+            direction = direction.normalize();
+
+            // Extend the shaft slightly past both sides of the hitbox so the channel is
+            // guaranteed to pass through the whole visible body, not stop at its centre.
+            double halfLength =
+                Math.abs(direction.x) * bounds.getXsize() * 0.5D
+                + Math.abs(direction.y) * bounds.getYsize() * 0.5D
+                + Math.abs(direction.z) * bounds.getZsize() * 0.5D
+                + 0.12D;
+            Vec3 entry = center.subtract(direction.scale(halfLength));
+            Vec3 exit = center.add(direction.scale(halfLength));
+
+            Object frame = HIT_FRAME_OF.invoke(null, target, (float) heightPx);
+            double[] a = (double[]) HIT_FRAME_TO_BODY.invoke(frame, entry);
+            double[] b = (double[]) HIT_FRAME_TO_BODY.invoke(frame, exit);
+            int seed = target.getRandom().nextInt();
+
+            // PixelGore stores body geometry in pixels. A 0.9px radius makes a fine
+            // one-voxel shaft; it avoids the broad crater caused by a large damage value.
+            Object removed = CARVER_CAPSULE.invoke(null,
+                geometry, bits,
+                a[0], a[1], a[2],
+                b[0], b[1], b[2],
+                0.90D, 0.025D, seed, null, -1
+            );
+            if (!(removed instanceof Number count) || count.intValue() <= 0) return false;
+
+            BODY_CHANGED.invoke(body);
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // Keep the cutscene functional when an optional PixelGore API changes.
             return false;
         }
     }
