@@ -61,6 +61,7 @@ public final class CastleStructure extends Structure {
     public static void register(IEventBus bus) {
         TYPES.register(bus);
         PIECES.register(bus);
+        CastleFurniture.register(bus);
     }
 
     @Override
@@ -154,7 +155,8 @@ public final class CastleStructure extends Structure {
         public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                                 RandomSource random, BoundingBox chunkBounds, ChunkPos chunk, BlockPos pivot) {
             StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation)
-                .setBoundingBox(chunkBounds).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setIgnoreEntities(false);
+                .setBoundingBox(chunkBounds).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING)
+                .setIgnoreEntities(false).addProcessor(CastleFurniture.INSTANCE);
             template.placeInWorld(level, origin, pivot, settings, random, 2);
         }
     }

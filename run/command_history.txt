@@ -1,50 +1,50 @@
-/mouth start
-/mouth arena start
+/place structure kingsrequiem:baal_castle
+/place structure kingsrequiem:beleth_castle
+/place structure kingsrequiem:purson_castle
+/tick rate 400
 /time set day
-/effect give @p mouthminigame:unknown_identity
-/effect give @p mouthminigame:unknown_identity infinite 1 true
-/kill 274d83a4-5761-4ee5-b267-38e9116ca417
-/mouth challenge 66
-/mouth challenge
-/mouth challenge 2
-/time set day
-/asmodeus
-/effect clear
-/mouth stop
-/asmodeus
-/effect give @s minecraft:strength 40 266
-/effect give @s minecraft:strength 40 25
-/summon mouthminigame:asmoday
-/effect clear
-/asmodeus
-/effect give @s minecraft:strength 40 25
-/summon mouthminigame:asmoday
-/asmodeus
-/effect give @s minecraft:strength 40 25
-/asmodeus
-/effect give @s minecraft:strength 40 25
-/summon mouthminigame:asmoday
-/asmodeus
-/effect give @s minecraft:strength infinite 25
-/asmodeus
-/effect give @s minecraft:strength infinite 25
-/summon mouthminigame:asmoday
-/asmodeus
-/summon mouthminigame:asmoday
-/asmodeus
-/effect give @s minecraft:strength infinite 25
-/asmodeus
-/effect give @s minecraft:strength infinite 25
-/asmodeus
-/give @s mouthminigame:barnabei_paper
-/give @s mouthminigame:gay_paper
-/asmodeus
-/give @s minecraft:short_grass
-/give @s mouthminigame:vodka_shot
-/effect clear
-/time set day
-/effect clear
+/tick rate 40
+/place structure kingsrequiem:asmoday_castle
+/tick rate 400
+/place structure kingsrequiem:beleth_castle
+/tick rate 200
+/tick rate 20
+/place structure kingsrequiem:baal_castle
+/place structure kingsrequiem:asmoday_castle
+/tick rate 200
+/place structure kingsrequiem:asmoday_castle
+/tick rate 20
 /time set day
 /summon kingsrequiem:asmoday
+/lingo add thing lanterna "lanterna lunar" "lanterna luná" uma
+/summon kingsrequiem:purson
+/data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
 /time set day
-/weather clear
+/data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
+/kill 6c1484a9-3e82-4f1f-8b05-2a4167ec43b5
+/kill 034b7044-640b-4d57-a32c-16c4de851868
+/kill 9229a40e-57bc-458c-8277-e64e0cc0ecc2
+/summon minecraft:husk
+/time set day
+/summon kingsrequiem:asmoday
+/asmodeus
+/kill a4ff1257-d8d6-49a9-9813-9af4b27435be
+/effect give @s minecraft:strength 255 255
+/summon kingsrequiem:mouth
+/mouth @e[limit=1,distance=1..50] 0
+/mouth @e[limit=1,distance=1..50] 1
+/mouth @e[limit=1,distance=1..20] 1
+/mouth @e[limit=1,distance=1..20] 0
+/mouth @e[limit=1,distance=1..20] 1
+/mouth @e[limit=1,distance=1..20] 0
+/mouth @e[limit=1,distance=1..20] 1
+/mouth @e[limit=1,distance=1..20] 0
+/kill @e[type=kingsrequiem:mouth]
+/data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
+/tick rate 200
+/time set day
+/tick rate 20
+/time set day
+/data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
+/summon kingsrequiem:asmoday
+/time set day

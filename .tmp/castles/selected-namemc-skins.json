@@ -1,0 +1,34 @@
+[
+  {
+    "court": "asmoday",
+    "file": "C:\\Users\\gusta\\Downloads\\19f0143ac6be2508.png",
+    "source": "https://namemc.com/skin/19f0143ac6be2508",
+    "slim": false,
+    "eye_row": 13,
+    "eye_height": 1
+  },
+  {
+    "court": "purson",
+    "file": "C:\\Users\\gusta\\Downloads\\a6aec007e76ae008.png",
+    "source": "https://namemc.com/skin/a6aec007e76ae008",
+    "slim": false,
+    "eye_row": 12,
+    "eye_height": 2
+  },
+  {
+    "court": "beleth",
+    "file": "C:\\Users\\gusta\\Downloads\\d349cc83e4c0d506.png",
+    "source": "https://namemc.com/skin/d349cc83e4c0d506",
+    "slim": true,
+    "eye_row": 12,
+    "eye_height": 1
+  },
+  {
+    "court": "baal",
+    "file": "C:\\Users\\gusta\\Downloads\\98cef8ec57aaac5d.png",
+    "source": "https://namemc.com/skin/98cef8ec57aaac5d",
+    "slim": true,
+    "eye_row": 12,
+    "eye_height": 1
+  }
+]

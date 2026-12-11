@@ -1,0 +1,26 @@
+{
+  "asmoday": [
+    {
+      "texture": "namemc/wide/asmoday_19f0143ac6be2508",
+      "source": "https://namemc.com/skin/19f0143ac6be2508"
+    }
+  ],
+  "purson": [
+    {
+      "texture": "namemc/wide/purson_a6aec007e76ae008",
+      "source": "https://namemc.com/skin/a6aec007e76ae008"
+    }
+  ],
+  "beleth": [
+    {
+      "texture": "namemc/slim/beleth_d349cc83e4c0d506",
+      "source": "https://namemc.com/skin/d349cc83e4c0d506"
+    }
+  ],
+  "baal": [
+    {
+      "texture": "namemc/slim/baal_98cef8ec57aaac5d",
+      "source": "https://namemc.com/skin/98cef8ec57aaac5d"
+    }
+  ]
+}

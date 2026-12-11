@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class UnknownIdentityClientState {
     private static final ResourceLocation SKIN_TEXTURE =
-        MouthMinigameMod.id("textures/entity/unknown_identity/skin.png");
+        MouthMinigameMod.id("textures/entity/fresh_moves/unknown_identity.png");
     private static final Map<Integer, Boolean> SYNCED_PLAYERS = new ConcurrentHashMap<>();
 
     private UnknownIdentityClientState() {}
@@ -38,7 +38,7 @@ public final class UnknownIdentityClientState {
             null,
             base.capeTexture(),
             base.elytraTexture(),
-            base.model(),
+            PlayerSkin.Model.SLIM,
             base.secure()
         );
     }

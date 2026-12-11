@@ -1,0 +1,13 @@
+{
+  "type": "kingsrequiem:castle",
+  "biomes": "#kingsrequiem:has_structure/asmoday_castle",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "template": "kingsrequiem:asmoday_castle",
+  "ground_offset": 12,
+  "entrance": [
+    31,
+    13,
+    0
+  ]
+}

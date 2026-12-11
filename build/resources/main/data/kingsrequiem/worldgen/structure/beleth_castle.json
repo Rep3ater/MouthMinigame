@@ -1,0 +1,13 @@
+{
+  "type": "kingsrequiem:castle",
+  "biomes": "#kingsrequiem:has_structure/beleth_castle",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "template": "kingsrequiem:beleth_castle",
+  "ground_offset": 12,
+  "entrance": [
+    34,
+    13,
+    2
+  ]
+}

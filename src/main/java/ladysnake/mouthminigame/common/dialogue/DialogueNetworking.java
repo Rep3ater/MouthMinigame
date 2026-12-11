@@ -45,8 +45,14 @@ public final class DialogueNetworking {
 
     public static boolean canTalk(Entity player, Entity npc) {
         if (!player.isAlive() || player.isSpectator() || !npc.isAlive() || player.level() != npc.level()) return false;
+        if (npc instanceof DialogueNpc speaker && speaker.getTarget() != null) return false;
         Vec3 eye = player.getEyePosition();
         return npc.getBoundingBox().distanceToSqr(eye) <= 25;
+    }
+
+    public static boolean isSpeaking(DialogueNpc npc) {
+        return SESSIONS.entrySet().stream()
+            .anyMatch(entry -> entry.getValue().npc() == npc && canTalk(entry.getKey(), npc));
     }
 
     public static void open(ServerPlayer player, Entity npc) {

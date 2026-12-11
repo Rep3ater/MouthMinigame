@@ -1,0 +1,64 @@
+package ladysnake.mouthminigame.client.render.entity;
+
+import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.entity.DialogueNpc;
+import ladysnake.mouthminigame.common.entity.MouthEntities;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.Map;
+
+final class NpcSkins {
+    private static final String DIRECTORY = "textures/entity/fresh_moves/";
+    private static final String OLD_DIRECTORY = "textures/entity/";
+    private static final Map<String, Appearance> STAFF = Map.ofEntries(
+        staff("asmoday_player", false), staff("beleth", true),
+        staff("guarda_asmoday", false), staff("guard_purson", false),
+        staff("maid", true), staff("maid_masculino", true),
+        staff("maid_bethany_fem", true), staff("maid_masc_beth", true),
+        staff("maid_female_purson", true), staff("maid_male_purson", true),
+        staff("guard_beleth", false), staff("guard_baal", false),
+        staff("maid_female_baal", true), staff("maid_male_baal", true)
+    );
+
+    private NpcSkins() {}
+
+    static Appearance resolve(DialogueNpc npc, ResourceLocation fallback, boolean fallbackSlim) {
+        ResourceLocation selected = npc.getCustomSkin();
+        if (selected == null) {
+            if (npc.getType() == MouthEntities.MAID.get()) return STAFF.get("maid.png");
+            if (npc.getType() == MouthEntities.KNIGHT.get()) return STAFF.get("guarda_asmoday.png");
+            selected = fallback;
+        }
+        String path = selected.getPath();
+        if (MouthMinigameMod.MOD_ID.equals(selected.getNamespace()) && path.startsWith(OLD_DIRECTORY)) {
+            String file = path.startsWith(DIRECTORY) ? path.substring(DIRECTORY.length())
+                : path.substring(OLD_DIRECTORY.length());
+            Appearance staff = STAFF.get(file);
+            if (staff != null) return staff;
+            if (path.startsWith(DIRECTORY)) {
+                return new Appearance(selected, file.startsWith("slim/") || file.contains("/slim/"), fresh("blink/" + file));
+            }
+        }
+        return new Appearance(selected, fallbackSlim, null);
+    }
+
+    private static Map.Entry<String, Appearance> staff(String name, boolean slim) {
+        String file = name + ".png";
+        return Map.entry(file, new Appearance(fresh(file), slim, fresh("blink/" + file)));
+    }
+
+    private static ResourceLocation fresh(String file) {
+        return MouthMinigameMod.id(DIRECTORY + file);
+    }
+
+    record Appearance(ResourceLocation texture, boolean slim, ResourceLocation blink) {
+        ResourceLocation textureFor(DialogueNpc npc) {
+            if (blink == null) return texture;
+            int seed = npc.getUUID().hashCode();
+            int phase = Math.floorMod(npc.tickCount + seed, 53 + Math.floorMod(seed, 31));
+            return phase < 2 && Minecraft.getInstance().getResourceManager().getResource(blink).isPresent()
+                ? blink : texture;
+        }
+    }
+}

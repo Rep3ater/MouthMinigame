@@ -1,0 +1,47 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"knight_guard": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.0833,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"vector": [-104.6405, 10.903, -195.7391],
+						"easing": "easeOutExpo"
+					},
+					"position": {
+						"vector": [-2, -1, -1],
+						"easing": "easeOutExpo"
+					}
+				},
+				"right_item": {
+					"rotation": {
+						"vector": [-12.7936, -12.1991, 77.7472],
+						"easing": "easeOutCirc"
+					},
+					"position": {
+						"vector": [-5, 0, -1],
+						"easing": "easeOutCirc"
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"vector": [-107.1261, -13.9656, -160],
+						"easing": "easeOutExpo"
+					},
+					"position": {
+						"vector": [2, -1, -1],
+						"easing": "easeOutExpo"
+					}
+				},
+				"left_item": {
+					"rotation": {
+						"vector": [15.6929, -16.8856, 110.3347],
+						"easing": "easeOutExpo"
+					}
+				}
+			}
+		}
+	}
+}

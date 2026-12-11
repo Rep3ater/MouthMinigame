@@ -8,10 +8,10 @@ DARK = 'polished_blackstone_bricks'
 FRAME = 'tuff_bricks'
 RIB = 'polished_tuff'
 ROOF = 'deepslate_tiles'
-COPPER = 'waxed_oxidized_copper'
-BRASS = 'waxed_cut_copper'
-GLASS = ('purple_stained_glass', 'magenta_stained_glass', 'red_stained_glass',
-         'orange_stained_glass')
+ROOF = 'polished_blackstone'
+CARVED_TRIM = 'chiseled_polished_blackstone'
+GLASS = ('purple_stained_glass', 'magenta_stained_glass', 'purple_stained_glass',
+         'gray_stained_glass')
 
 
 def masonry(b, x1, y1, z1, x2, y2, z2, block=BASE):
@@ -59,7 +59,7 @@ def rose(b, axis, center, plane, height, radius):
             if distance > radius - 0.7 or (distance > 2.5 and abs(sin(4 * angle)) < 0.23):
                 material = RIB
             elif distance < 1.65:
-                material = 'yellow_stained_glass'
+                material = 'light_gray_stained_glass'
             else:
                 material = GLASS[(round(angle * 4 / pi) + (distance < radius * 0.58)) % len(GLASS)]
             u = center + du
@@ -76,12 +76,12 @@ def column(b, x, z, bottom, top):
 def pinnacle(b, x, y, z, height):
     b.fill(x - 1, y, z - 1, x + 1, y, z + 1, FRAME)
     b.fill(x, y + 1, z, x, y + height - 2, z, DARK)
-    b.set(x, y + height - 1, z, COPPER)
+    b.set(x, y + height - 1, z, ROOF)
     b.set(x, y + height, z, 'lightning_rod')
 
 
 def waxing(y, x, z):
-    return COPPER if (x + 2 * z + y) % 6 else 'waxed_weathered_copper'
+    return ROOF if (x + 2 * z + y) % 6 else 'polished_deepslate'
 
 
 def spire(b, x, z, start, sizes):
@@ -92,7 +92,7 @@ def spire(b, x, z, start, sizes):
                 if abs(dx) + abs(dz) <= radius + (radius + 1) // 2:
                     ridge = dx == 0 or dz == 0 or abs(dx) + abs(dz) == radius + (radius + 1) // 2
                     b.set(x + dx, y, z + dz, waxing(y, dx, dz) if ridge else ROOF)
-    b.set(x, start + len(sizes), z, BRASS)
+    b.set(x, start + len(sizes), z, CARVED_TRIM)
     b.set(x, start + len(sizes) + 1, z, 'lightning_rod')
 
 
@@ -111,7 +111,7 @@ def forecourt(b):
     b.clear(-23, 1, 0, 23, 9, 12)
     b.fill(-5, 0, 0, 5, 0, 15, FRAME)
     for x in (-7, 7):
-        b.fill(x, 0, 0, x, 0, 12, BRASS)
+        b.fill(x, 0, 0, x, 0, 12, CARVED_TRIM)
     for side in (-1, 1):
         for x in (7, 23):
             masonry(b, side * x - 2, 1, 3, side * x + 2, 8, 7)
@@ -120,9 +120,9 @@ def forecourt(b):
         masonry(b, min(side * 9, side * 22), 1, 5, max(side * 9, side * 22), 5, 5)
         for x in (10, 14, 18, 22):
             b.fill(side * x, 6, 5, side * x, 7, 5, FRAME)
-        b.fill(min(side * 10, side * 20), 0, 8, max(side * 10, side * 20), 0, 10, 'moss_block')
+        b.fill(min(side * 10, side * 20), 0, 8, max(side * 10, side * 20), 0, 10, 'gray_concrete')
         for x in (11, 15, 19):
-            b.set(side * x, 1, 9, 'flowering_azalea')
+            b.set(side * x, 1, 9, 'potted_allium')
         b.lantern(side * 6, 2, 8)
         b.set(side * 6, 1, 8, 'tuff_brick_wall')
     b.sign(-7, 3, 2, 'north', 'Asmoday', 'Cathedral Keep')
@@ -267,8 +267,8 @@ def nave(b):
     # The roof section grows from a true crossing, not a second isolated tower.
     b.fill(-6, 43, 40, 6, 47, 52, DARK)
     for x in (-5, 0, 5):
-        b.fill(x, 45, 40, x, 47, 40, COPPER)
-        b.fill(x, 45, 52, x, 47, 52, COPPER)
+        b.fill(x, 45, 40, x, 47, 40, ROOF)
+        b.fill(x, 45, 52, x, 47, 52, ROOF)
     spire(b, 0, 46, 48, (7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0))
     for x in (-6, 6):
         for z in (40, 52):
@@ -289,7 +289,7 @@ def aisles(b):
             arch(b, 'x', (z1 + z2) // 2, side * 22, 3, 7, 4, 3, 'glass')
             for x in range(lower, upper + 1):
                 y = 13 + (22 - abs(x)) // 2
-                b.fill(x, y, z1, x, y, z2, ROOF if abs(x) < 22 else COPPER)
+                b.fill(x, y, z1, x, y, z2, ROOF if abs(x) < 22 else ROOF)
             for z in (z1, z2):
                 # Detach the flyers from the aisle roofs to expose the gap below them.
                 pier = side * 27
@@ -371,7 +371,7 @@ def furnishings(b):
     for z in range(14, 68):
         for x in range(-2, 3):
             if b.get(x, 1, z) == 'air' and (x > 0 or not 58 <= z <= 65):
-                b.set(x, 1, z, 'red_carpet')
+                b.set(x, 1, z, 'purple_carpet')
     for x in (-7, 7):
         b.fill(x, 1, 26, x, 1, 36, 'dark_oak_planks')
         for z in (27, 31, 35):
@@ -379,13 +379,14 @@ def furnishings(b):
             b.set(x, 2, z + 1, 'flower_pot')
         for z in range(27, 36):
             for dx, face in ((-1, 'east'), (1, 'west')):
-                b.set(x + dx, 1, z, f'dark_oak_stairs[facing={face}]')
+                b.furniture(x + dx, 1, z, f'handcrafted:dark_oak_chair[color=purple,facing={face}]',
+                            f'dark_oak_stairs[facing={face}]')
     for z in (28, 36, 45, 56):
         chandelier(b, 0, z, 18)
         b.fill(0, 19, z, 0, 27, z, 'chain')
     for z in (27, 38, 53, 62):
         for side in (-1, 1):
-            b.set(side * 11, 8, z, f'red_wall_banner[facing={"east" if side < 0 else "west"}]')
+            b.set(side * 11, 8, z, f'purple_wall_banner[facing={"east" if side < 0 else "west"}]')
             b.set(side * 10, 1, z, 'chiseled_tuff')
             b.lantern(side * 10, 2, z)
 
@@ -398,6 +399,9 @@ def furnishings(b):
     b.fill(-20, 1, 35, -18, 2, 35, 'bookshelf')
     b.set(-19, 1, 33, 'enchanting_table')
     b.set(-17, 1, 30, 'lectern[facing=south]')
+    b.furniture(-20, 1, 32, 'handcrafted:dark_oak_desk[color=gray,facing=east]', 'dark_oak_planks')
+    b.furniture(-21, 3, 34, 'handcrafted:dark_oak_shelf[facing=east,shape=single,type=3]',
+                'dark_oak_slab[type=top]')
     b.loot(-19, 1, 29, 'south', 'minecraft:chests/stronghold_library')
     b.lantern(-18, 3, 35)
     for block, z in (('anvil[facing=north]', 31), ('smithing_table', 33),
@@ -405,15 +409,15 @@ def furnishings(b):
         b.set(21, 1, z, block)
     b.loot(20, 1, 29, 'west', 'minecraft:chests/village/village_weaponsmith', block='barrel')
     b.set(21, 2, 35, 'soul_lantern')
-    b.set(21, 3, 30, 'red_wall_banner[facing=west]')
+    b.set(21, 3, 30, 'purple_wall_banner[facing=west]')
 
     # Crossing chapels and living quarters.
-    b.fill(-28, 1, 43, -27, 1, 49, BRASS)
+    b.fill(-28, 1, 43, -27, 1, 49, CARVED_TRIM)
     b.fill(-28, 2, 44, -28, 2, 48, 'polished_tuff_slab')
     b.loot(-27, 2, 46, 'east', 'kingsrequiem:chests/asmoday_castle')
     for z in (42, 50):
         b.set(-28, 1, z, 'chiseled_tuff')
-        b.set(-28, 2, z, 'red_candle[candles=4,lit=true]')
+        b.set(-28, 2, z, 'purple_candle[candles=4,lit=true]')
     for z in (44, 48):
         bench(b, -23, z, 4, 'east')
     b.set(-26, 1, 48, 'lectern[facing=east]')
@@ -421,17 +425,18 @@ def furnishings(b):
 
     b.fill(26, 1, 42, 28, 1, 50, FRAME)
     b.fill(28, 2, 44, 28, 2, 48, 'polished_tuff_slab')
-    b.set(28, 3, 46, 'gold_block')
+    b.set(28, 3, 46, 'amethyst_block')
     for z in (44, 48):
-        b.set(28, 3, z, 'red_candle[candles=4,lit=true]')
+        b.set(28, 3, z, 'purple_candle[candles=4,lit=true]')
         for x in (18, 22):
-            b.set(x, 1, z, 'dark_oak_stairs[facing=west]')
+            b.furniture(x, 1, z, 'handcrafted:dark_oak_bench[color=purple,facing=west]',
+                        'dark_oak_stairs[facing=west]')
     b.set(26, 1, 46, 'lectern[facing=west]')
     b.sign(29, 3, 44, 'west', 'Votive Chapel')
 
     for x in (-21, -18):
-        b.set(x, 1, 56, 'red_bed[facing=north,part=head]')
-        b.set(x, 1, 57, 'red_bed[facing=north,part=foot]')
+        b.set(x, 1, 56, 'gray_bed[facing=north,part=head]')
+        b.set(x, 1, 57, 'gray_bed[facing=north,part=foot]')
     b.set(-20, 1, 60, 'crafting_table')
     b.loot(-21, 1, 62, 'east', 'minecraft:chests/village/village_plains_house', block='barrel')
     b.lantern(-20, 2, 60)
@@ -450,7 +455,7 @@ def furnishings(b):
         z = max(z for z in range(67, 77) if width_at(z) >= abs(x))
         arch(b, 'z', x, z, 8, 18, 6, 2, 'glass')
         column(b, x, 69, 1, 7)
-        b.set(x, 8, 69, 'red_candle[candles=4,lit=true]')
+        b.set(x, 8, 69, 'purple_candle[candles=4,lit=true]')
     for x in range(-5, 6):
         b.set(x, 1, 68, 'tuff_brick_stairs[facing=south]')
         b.set(x, 2, 69, 'tuff_brick_stairs[facing=south]')
@@ -460,11 +465,11 @@ def furnishings(b):
     b.fill(-2, 3, 70, 2, 3, 72, DARK)
     b.set(0, 4, 72, 'polished_blackstone_brick_stairs[facing=south]')
     b.fill(-1, 4, 73, 1, 8, 73, DARK)
-    b.fill(0, 5, 72, 0, 8, 72, BRASS)
+    b.fill(0, 5, 72, 0, 8, 72, CARVED_TRIM)
     b.set(0, 9, 73, 'chiseled_tuff')
     for x in (-3, 3):
-        b.set(x, 3, 72, 'gold_block')
-        b.set(x, 4, 72, 'red_candle[candles=4,lit=true]')
+        b.set(x, 3, 72, 'amethyst_block')
+        b.set(x, 4, 72, 'purple_candle[candles=4,lit=true]')
     b.sign(0, 7, 71, 'north', 'The Spear Throne')
 
 
@@ -485,7 +490,7 @@ def build(b):
     b.route('Votive Chapel', 23, 1, 46)
     b.route('Watch Quarters', -18, 1, 59)
     b.route('Scullery', 18, 1, 59)
-    b.route('Spear Throne', 0, 3, 70)
+    b.route('Spear Throne', -4, 3, 71)
     b.route('Royal Crypt', -7, -8, 66)
     b.route('Choir Loft', 0, 17, 21)
     b.route('West Belfry', -16, 33, 14)

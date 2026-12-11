@@ -9,14 +9,15 @@ from pathlib import Path
 from struct import pack
 
 from voxel import Castle
+from staff import populate
 
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'src/main/resources/data/kingsrequiem'
 CASTLES = {
     'asmoday': ('deepslate_bricks', ['dark_forest', 'forest', 'old_growth_pine_taiga', 'taiga', 'meadow']),
-    'purson': ('andesite', ['plains', 'sunflower_plains', 'meadow', 'savanna', 'windswept_forest']),
-    'beleth': ('calcite', ['flower_forest', 'birch_forest', 'old_growth_birch_forest', 'plains', 'cherry_grove']),
+    'purson': ('gray_concrete', ['plains', 'sunflower_plains', 'meadow', 'savanna', 'windswept_forest']),
+    'beleth': ('green_terracotta', ['flower_forest', 'birch_forest', 'old_growth_birch_forest', 'plains', 'cherry_grove']),
     'baal': ('sandstone', ['desert', 'badlands', 'wooded_badlands', 'savanna', 'savanna_plateau']),
 }
 
@@ -116,6 +117,7 @@ def build_castle(name):
 def generate(name, output):
     foundation, biomes = CASTLES[name]
     castle = build_castle(name)
+    populate(castle, name)
     entrance = castle.routes['Entrance']
     attach_to_terrain(castle, foundation)
     origin, end = castle.bounds()

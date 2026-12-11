@@ -48,6 +48,10 @@ class Castle:
         name = 'soul_lantern' if soul else 'lantern'
         self.set(x, y, z, f'{name}[hanging={str(hanging).lower()}]')
 
+    def furniture(self, x, y, z, modded, fallback):
+        self.set(x, y, z, fallback)
+        self.block_entities[x, y, z] = {'KingsRequiemFurniture': modded}
+
     def entity(self, x, y, z, entity_id, yaw=180, **nbt):
         self.entities.append(((x, y, z), {'id': entity_id, 'Rotation': [float(yaw), 0.0], **nbt}))
 

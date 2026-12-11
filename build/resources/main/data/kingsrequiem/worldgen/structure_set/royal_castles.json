@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "kingsrequiem:asmoday_castle",
+      "weight": 1
+    },
+    {
+      "structure": "kingsrequiem:purson_castle",
+      "weight": 1
+    },
+    {
+      "structure": "kingsrequiem:beleth_castle",
+      "weight": 1
+    },
+    {
+      "structure": "kingsrequiem:baal_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 461214793,
+    "spacing": 34,
+    "separation": 15
+  }
+}

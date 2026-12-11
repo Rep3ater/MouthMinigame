@@ -1,8 +1,11 @@
 package ladysnake.mouthminigame.client.render.entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import ladysnake.mouthminigame.common.entity.DialogueNpc;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
@@ -11,6 +14,9 @@ import net.minecraft.util.Mth;
 
 public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<DialogueNpc>> {
     private final ResourceLocation texture;
+    private final boolean fallbackSlim;
+    private final PlayerModel<DialogueNpc> wideModel;
+    private final PlayerModel<DialogueNpc> slimModel;
 
     public DialogueNpcRenderer(EntityRendererProvider.Context context, String skin) {
         this(context, ResourceLocation.withDefaultNamespace("textures/entity/player/wide/" + skin + ".png"), false);
@@ -21,9 +27,28 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
     }
 
     private DialogueNpcRenderer(EntityRendererProvider.Context context, ResourceLocation texture, boolean slim) {
-        super(context, new PlayerModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim) {
+        this(context, texture, slim, createModel(context, false), createModel(context, true));
+    }
+
+    private DialogueNpcRenderer(EntityRendererProvider.Context context, ResourceLocation texture, boolean slim,
+                                PlayerModel<DialogueNpc> wideModel, PlayerModel<DialogueNpc> slimModel) {
+        super(context, slim ? slimModel : wideModel, 0.5F);
+        addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
+        this.texture = texture;
+        this.fallbackSlim = slim;
+        this.wideModel = wideModel;
+        this.slimModel = slimModel;
+    }
+
+    private static PlayerModel<DialogueNpc> createModel(EntityRendererProvider.Context context, boolean slim) {
+        return new PlayerModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim) {
+            private final ModelPart[] animatedParts = {head, body, rightArm, leftArm, rightLeg, leftLeg};
+            private CastleNpcAnimation animation;
+
             @Override
             public void setupAnim(DialogueNpc npc, float walk, float speed, float age, float yaw, float pitch) {
+                // These models are reused for every NPC of the same arm width.
+                for (ModelPart part : animatedParts) part.resetPose();
                 super.setupAnim(npc, walk, speed, age, yaw, pitch);
                 switch (npc.gesture()) {
                     case NOD -> head.xRot += Mth.sin(age * 0.55F) * 0.16F;
@@ -41,20 +66,59 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
                         leftArm.yRot = 0.48F;
                         head.xRot -= 0.25F;
                     }
+                    case SWEEP -> play(npc, "maid_sweep", age, speed);
+                    case LAUNDRY -> play(npc, "cleaning_clothes", age, speed);
+                    case GUARD -> play(npc, "knight_guard", age, speed);
+                    case SERVE -> {
+                        float tick = npc.gestureAge() + age - npc.tickCount;
+                        float raise = Mth.clamp(tick / 10.0F, 0, 1) * Mth.clamp((DialogueNpc.SERVE_TICKS - tick) / 12.0F, 0, 1);
+                        float pour = Mth.clamp((tick - 13) / 8.0F, 0, 1) * Mth.clamp((46 - tick) / 8.0F, 0, 1);
+                        rightArm.xRot -= raise * (1.07F + pour * 0.28F);
+                        rightArm.yRot -= raise * 0.26F;
+                        rightArm.zRot -= pour * 0.72F;
+                        leftArm.xRot -= pour * 0.78F;
+                        head.xRot += pour * 0.19F;
+                    }
+                    case STRIKE -> {
+                        float progress = Mth.clamp((npc.gestureAge() + age - npc.tickCount) / 10.0F, 0, 1);
+                        float arc = Mth.sin(progress * Mth.PI);
+                        rightArm.xRot = Mth.lerp(progress, -1.9F, -0.45F);
+                        rightArm.yRot = Mth.lerp(progress, -0.75F, 0.36F);
+                        rightArm.zRot -= 0.32F * arc;
+                        body.yRot = (0.5F - progress) * arc;
+                        leftArm.xRot -= 0.52F * arc;
+                    }
                     default -> { }
                 }
                 hat.copyFrom(head);
+                jacket.copyFrom(body);
                 rightSleeve.copyFrom(rightArm);
                 leftSleeve.copyFrom(leftArm);
+                rightPants.copyFrom(rightLeg);
+                leftPants.copyFrom(leftLeg);
             }
-        }, 0.5F);
-        addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
-        this.texture = texture;
+
+            private void play(DialogueNpc npc, String clip, float age, float speed) {
+                if (animation == null) animation = new CastleNpcAnimation();
+                animation.apply(this, npc, clip, age, speed);
+            }
+        };
+    }
+
+    @Override
+    public void render(DialogueNpc npc, float yaw, float partialTick, PoseStack pose,
+                       MultiBufferSource buffers, int light) {
+        var previous = model;
+        model = NpcSkins.resolve(npc, texture, fallbackSlim).slim() ? slimModel : wideModel;
+        try {
+            super.render(npc, yaw, partialTick, pose, buffers, light);
+        } finally {
+            model = previous;
+        }
     }
 
     @Override
     public ResourceLocation getTextureLocation(DialogueNpc npc) {
-        ResourceLocation customSkin = npc.getCustomSkin();
-        return customSkin != null ? customSkin : texture;
+        return NpcSkins.resolve(npc, texture, fallbackSlim).textureFor(npc);
     }
 }
