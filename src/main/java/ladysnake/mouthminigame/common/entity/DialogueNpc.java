@@ -414,7 +414,7 @@ public class DialogueNpc extends PathfinderMob {
             maid.setTarget(null);
             if (remains != null) {
                 maid.getLookControl().setLookAt(remains, 30.0F, 30.0F);
-                maid.getNavigation().moveTo(remains, 1.0D);
+                maid.getNavigation().moveTo(remains.getX(), remains.getY(), remains.getZ(), 1.0D);
             }
         }
 
@@ -443,7 +443,7 @@ public class DialogueNpc extends PathfinderMob {
             if (!dissolving) {
                 if (maid.distanceToSqr(center) > 3.5D) {
                     if (maid.getNavigation().isDone() || ticks % 20 == 0) {
-                        maid.getNavigation().moveTo(remains, 1.0D);
+                        maid.getNavigation().moveTo(remains.getX(), remains.getY(), remains.getZ(), 1.0D);
                     }
                     return;
                 }
