@@ -27,8 +27,8 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Full-screen cutscene viewer. The older cutscenes use PNG frame sequences; WIGGLYPAINT
- * decodes and plays the supplied animated GIF as a full-screen texture.
+ * Full-screen cutscene viewer. The older cutscenes use PNG frame sequences; WIGGLYPAINT,
+ * SPARE, and KILL decode their authored animated GIFs as full-screen textures.
  */
 public class CutsceneScreen extends Screen {
     private static final Logger LOGGER = LoggerFactory.getLogger(CutsceneScreen.class);
