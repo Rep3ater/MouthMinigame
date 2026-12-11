@@ -1,5 +1,3 @@
-/data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
-/kill 6c1484a9-3e82-4f1f-8b05-2a4167ec43b5
 /kill 034b7044-640b-4d57-a32c-16c4de851868
 /kill 9229a40e-57bc-458c-8277-e64e0cc0ecc2
 /summon minecraft:husk
@@ -100,4 +98,6 @@
 /tp 6993eb0a-6108-40d9-a720-3e6b9b6db4a8 @s
 /time set day
 /kill 6993eb0a-6108-40d9-a720-3e6b9b6db4a8
+/summon kingsrequiem:asmoday
+/kill 7d38c350-3a75-4bb5-b180-55653eb5328e
 /summon kingsrequiem:asmoday
