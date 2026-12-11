@@ -87,6 +87,18 @@ public final class CastleSecurity {
         )).getType() == HitResult.Type.MISS;
     }
 
+    /** Finds any visible-to-the-world guest who has entered the king's immediate personal space. */
+    public static Player findPlayerNearAsmoday(AsmodayEntity king, double range) {
+        if (king == null || range <= 0.0D) return null;
+        AABB bounds = king.getBoundingBox().inflate(range);
+        return king.level().getEntitiesOfClass(Player.class, bounds,
+                player -> player.isAlive() && !player.isSpectator() && !isHidden(player)
+                    && king.distanceToSqr(player) <= range * range)
+            .stream()
+            .min(Comparator.comparingDouble(king::distanceToSqr))
+            .orElse(null);
+    }
+
     /** Used by every staff member's combat target goal: armed players only. */
     public static boolean canSeeArmedIntruder(DialogueNpc observer, Player player, double range) {
         return isArmed(player) && canSeeIntruder(observer, player, range);
