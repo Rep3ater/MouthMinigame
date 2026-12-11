@@ -250,11 +250,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
         setWeakened(tag.getBoolean("Weakened"));
-        setSleeping(tag.getBoolean("Sleeping"));
         throneSeated = tag.getBoolean(THRONE_SEATED_TAG);
         restoreFinaleAfterThroneScene = tag.getBoolean(THRONE_RESTORE_FINALE_TAG);
         sceneStage = ThroneSceneStage.values()[Mth.clamp(tag.getInt(THRONE_STAGE_TAG), 0, ThroneSceneStage.values().length - 1)];
         sceneTicks = Math.max(0, tag.getInt(THRONE_TICKS_TAG));
+        setSleeping(tag.getBoolean("Sleeping"));
         activeSceneViewerUuid = tag.hasUUID("ThroneSceneViewer") ? tag.getUUID("ThroneSceneViewer") : null;
         sceneDemonUuid = tag.hasUUID(THRONE_DEMON_TAG) ? tag.getUUID(THRONE_DEMON_TAG) : null;
         thronePosition = tag.contains(THRONE_X_TAG)
