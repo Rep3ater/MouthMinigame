@@ -2,6 +2,7 @@ package ladysnake.mouthminigame.common.entity;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
+import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -64,7 +65,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final String THRONE_YAW_TAG = "ThroneYaw";
     private static final String THRONE_RESTORE_FINALE_TAG = "ThroneRestoreFinale";
 
-    private enum ThroneSceneStage { IDLE, APPROACH, STAB, RETURN }
+    private enum ThroneSceneStage { IDLE, APPROACH, STAB, RETURN, CUTSCENE }
     private final Set<UUID> throneSeenPlayers = new HashSet<>();
     private final java.util.ArrayDeque<UUID> pendingThroneViewers = new java.util.ArrayDeque<>();
     private boolean throneSeated;
@@ -465,8 +466,15 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                     SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.1F, 0.72F);
                 server.sendParticles(ParticleTypes.CRIT, demon.getX(), demon.getEyeY(), demon.getZ(),
                     12, 0.18D, 0.16D, 0.18D, 0.05D);
+                if (startThroneKillCutscene(server)) return;
             }
             if (sceneTicks >= 24) beginReturnToThrone();
+            return;
+        }
+
+        if (sceneStage == ThroneSceneStage.CUTSCENE) {
+            sceneTicks++;
+            if (sceneTicks >= Cutscene.DURATION_TICKS) beginReturnToThrone();
             return;
         }
 
@@ -487,6 +495,19 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 getNavigation().moveTo(destination.x, destination.y, destination.z, CUTSCENE_NAV_SPEED);
             }
         }
+    }
+
+    private boolean startThroneKillCutscene(ServerLevel server) {
+        if (activeSceneViewerUuid == null) return false;
+        ServerPlayer viewer = server.getServer().getPlayerList().getPlayer(activeSceneViewerUuid);
+        if (viewer == null || viewer.serverLevel() != server || !viewer.isAlive() || viewer.isSpectator()) {
+            return false;
+        }
+
+        Cutscene.start(viewer, Cutscene.Type.WIGGLYPAINT);
+        sceneStage = ThroneSceneStage.CUTSCENE;
+        sceneTicks = 0;
+        return true;
     }
 
     private void faceEntity(Entity target) {
