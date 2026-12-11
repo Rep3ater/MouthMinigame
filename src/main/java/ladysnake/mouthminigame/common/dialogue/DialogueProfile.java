@@ -69,28 +69,16 @@ public enum DialogueProfile {
     public int loreFragments() {
         return switch (this) {
             case ASMODAY, BELETH -> 18;
-<<<<<<< Updated upstream
             case PURSON, MAID, KNIGHT -> 10;
-=======
-            case PURSON -> 10;
->>>>>>> Stashed changes
         };
     }
 
     public int linesPerTone() {
-<<<<<<< Updated upstream
         return this == PURSON || this == MAID || this == KNIGHT ? 11 : 14;
     }
 
     public boolean enjoysProvocation(int score) {
         return this == ASMODAY && score >= 14 || (this == PURSON) && score >= 22;
-=======
-        return this == PURSON ? 11 : 14;
-    }
-
-    public boolean enjoysProvocation(int score) {
-        return this == ASMODAY && score >= 14 || this == PURSON && score >= 22;
->>>>>>> Stashed changes
     }
 
     public int influence(Tone tone, int option, int score) {
