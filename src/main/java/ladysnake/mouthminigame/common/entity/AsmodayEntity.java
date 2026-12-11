@@ -143,6 +143,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     public void setSpared(boolean value) {
         spared = value;
         if (value) {
+            BlockPos savedThronePosition = thronePosition;
+            float savedThroneYaw = throneYaw;
             pendingThroneViewers.clear();
             activeSceneViewerUuid = null;
             setTarget(null);
@@ -152,7 +154,17 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 sceneTicks = 0;
                 restoreFinaleAfterThroneScene = false;
                 setMovementSpeed(PLAYER_WALK_SPEED);
-                setThroneSeated(true);
+                if (savedThronePosition != null) {
+                    thronePosition = savedThronePosition;
+                    throneYaw = savedThroneYaw;
+                    throneSeated = true;
+                    Vec3 throne = Vec3.atBottomCenterOf(savedThronePosition);
+                    setPos(throne.x, throne.y, throne.z);
+                    lockThroneFacing();
+                    setPose(Pose.SITTING);
+                } else {
+                    setThroneSeated(true);
+                }
                 setNoAi(true);
             }
         }
