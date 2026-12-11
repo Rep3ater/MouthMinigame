@@ -280,6 +280,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        // Upgrade older saved kings that predate the spear equipment.
+        if (!level().isClientSide() && getMainHandItem().isEmpty()) {
+            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
+        }
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
         powerStatsInitialized = tag.getBoolean("AsmodayPowerStatsInitialized");
