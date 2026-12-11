@@ -197,12 +197,12 @@ public class CutsceneScreen extends Screen {
         try (InputStream stream = this.minecraft.getResourceManager().open(gifResource());
              ImageInputStream imageInput = ImageIO.createImageInputStream(stream)) {
             if (imageInput == null) {
-                throw new IOException("ImageIO could not create an input stream for " + GIF_RESOURCE);
+                throw new IOException("ImageIO could not create an input stream for " + gifResource());
             }
 
             Iterator<ImageReader> readers = ImageIO.getImageReaders(imageInput);
             if (!readers.hasNext()) {
-                throw new IOException("No GIF image reader is available for " + GIF_RESOURCE);
+                throw new IOException("No GIF image reader is available for " + gifResource());
             }
 
             ImageReader reader = readers.next();
