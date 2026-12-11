@@ -362,7 +362,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         }
         if (tickCount >= nextGuardAlarmScan) {
             nextGuardAlarmScan = tickCount + 10;
-            Player intruder = CastleSecurity.findVisibleIntruder(this, 14.0D);
+            Player intruder = CastleSecurity.findPlayerNearAsmoday(this, 12.0D);
+            if (intruder == null) intruder = CastleSecurity.findVisibleIntruder(this, 14.0D);
             if (intruder != null) CastleSecurity.alertNearbyGuards(this, intruder);
         }
 
