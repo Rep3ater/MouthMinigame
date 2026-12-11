@@ -12,6 +12,7 @@ GUARDS = {
     'purson': ('guard_purson', [(31, 1, 7), (43, 1, 7), (11, 1, 12), (63, 1, 12), (57, 1, 17)]),
     'beleth': ('guard_beleth', [(-4, 1, 10), (4, 1, 10), (-4, 1, 14), (4, 1, 14), (2, 1, 60)]),
     'baal': ('guard_baal', [(-9, 5, 15), (9, 5, 15), (-3, 5, 19), (3, 5, 19), (-20, 5, 32)]),
+    'gothic': ('guard_beleth', [(30, 1, 15), (42, 1, 15), (14, 1, 22), (58, 1, 22)]),
 }
 
 MAIDS = {
@@ -23,6 +24,8 @@ MAIDS = {
                ('maid_bethany_fem', (21, 1, 22), 'laundry')],
     'baal': [('maid_female_baal', (22, 11, 54), 'cleaning'), ('maid_male_baal', (19, 5, 32), 'cleaning'),
              ('maid_female_baal', (-22, 11, 55), 'laundry')],
+    'gothic': [('maid', (17, 1, 16), 'cleaning'), ('maid_masculino', (55, 1, 16), 'laundry'),
+               ('maid_bethany_fem', (39, 1, 17), 'cleaning')],
 }
 
 
@@ -45,7 +48,10 @@ def populate(castle, name):
     for index, pos in enumerate(posts):
         guard_skin = skin
         if index:
-            guard_skin = imported[index - 1]['texture'] if index <= len(imported) else f'demons/{name}_{index}'
+            if index <= len(imported):
+                guard_skin = imported[index - 1]['texture']
+            elif name != 'gothic':
+                guard_skin = f'demons/{name}_{index}'
         spawn('knight', guard_skin, pos, 'guard')
     for skin, pos, duty in MAIDS[name]:
         spawn('maid', skin, pos, duty)

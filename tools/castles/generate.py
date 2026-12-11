@@ -19,6 +19,7 @@ CASTLES = {
     'purson': ('gray_concrete', ['plains', 'sunflower_plains', 'meadow', 'savanna', 'windswept_forest']),
     'beleth': ('green_terracotta', ['flower_forest', 'birch_forest', 'old_growth_birch_forest', 'plains', 'cherry_grove']),
     'baal': ('sandstone', ['desert', 'badlands', 'wooded_badlands', 'savanna', 'savanna_plateau']),
+    'gothic': ('deepslate_bricks', ['dark_forest', 'old_growth_birch_forest', 'old_growth_pine_taiga', 'taiga']),
 }
 
 
@@ -149,11 +150,10 @@ def main():
         if name not in CASTLES:
             parser.error(f'unknown castle: {name}')
         generate(name, args.output)
-    if not args.castles:
-        write_json(args.output / 'worldgen' / 'structure_set' / 'royal_castles.json', {
-            'structures': [{'structure': f'kingsrequiem:{name}_castle', 'weight': 1} for name in CASTLES],
-            'placement': {'type': 'minecraft:random_spread', 'salt': 461214793, 'spacing': 34, 'separation': 15},
-        })
+    write_json(args.output / 'worldgen' / 'structure_set' / 'royal_castles.json', {
+        'structures': [{'structure': f'kingsrequiem:{name}_castle', 'weight': 1} for name in CASTLES],
+        'placement': {'type': 'minecraft:random_spread', 'salt': 461214793, 'spacing': 34, 'separation': 15},
+    })
 
 
 if __name__ == '__main__':
