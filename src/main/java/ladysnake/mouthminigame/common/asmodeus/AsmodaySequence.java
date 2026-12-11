@@ -4,6 +4,7 @@ import ladysnake.mouthminigame.common.arena.MouthArena;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
 import ladysnake.mouthminigame.common.entity.AsmodayArtifacts;
+import ladysnake.mouthminigame.common.entity.CastleSecurity;
 import ladysnake.mouthminigame.common.entity.MouthChaseMinigame;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
@@ -22,8 +23,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -45,18 +48,105 @@ public final class AsmodaySequence {
     private AsmodaySequence() {}
 
     public static boolean start(CommandSourceStack source, ServerPlayer player) {
+        return startInternal(player, null);
+    }
+
+    /** Starts the earned challenge while retaining the actual castle throne as the return point. */
+    public static boolean startFromAsmoday(ServerPlayer player, AsmodayEntity throneAsmoday) {
+        if (player == null || throneAsmoday == null || throneAsmoday.isSpared()
+            || player.serverLevel() != throneAsmoday.level()) {
+            return false;
+        }
+        return startInternal(player, throneAsmoday);
+    }
+
+    private static boolean startInternal(ServerPlayer player, AsmodayEntity throneAsmoday) {
         stop(player, false);
-        ServerLevel level = player.serverLevel();
+
+        ServerLevel returnLevel = player.serverLevel();
+        Vec3 returnPosition = player.position();
+        float returnYaw = player.getYRot();
+        float returnPitch = player.getXRot();
+        UUID throneUuid = throneAsmoday == null ? null : throneAsmoday.getUUID();
+        BlockPos thronePosition = throneAsmoday == null ? null : throneAsmoday.blockPosition();
+        float throneYaw = throneAsmoday == null ? returnYaw : throneAsmoday.getYRot();
+
+        // The arena template is intentionally placed near the bottom of the world. Save the
+        // castle checkpoint first, then move the player down before asking MouthArena to place it.
+        player.teleportTo(returnLevel, player.getX(), -60.0D, player.getZ(), returnYaw, returnPitch);
         if (!MouthArena.start(player)) {
+            player.teleportTo(returnLevel, returnPosition.x, returnPosition.y, returnPosition.z,
+                returnYaw, returnPitch);
             return false;
         }
 
-        Session session = new Session(player.getUUID(), level.dimension(), player.blockPosition());
+        ServerLevel arenaLevel = player.serverLevel();
+        Session session = new Session(
+            player.getUUID(), arenaLevel.dimension(), player.blockPosition(),
+            returnLevel.dimension(), returnPosition, returnYaw, returnPitch,
+            throneUuid, thronePosition, throneYaw
+        );
         SESSIONS.put(player.getUUID(), session);
 
         session.nextMobIndex = 0;
         session.nextSpawnTick = 0;
         Cutscene.start(player, Cutscene.Type.BULL);
+        return true;
+    }
+
+    /** Opens the two ending choices when the player right-clicks their own finale Asmoday. */
+    public static boolean offerEndingChoice(ServerPlayer player, AsmodayEntity asmoday) {
+        Session session = player == null ? null : SESSIONS.get(player.getUUID());
+        if (session == null || session.phase != Phase.FINAL || !session.asmodaySpawned
+            || session.asmodayUuid == null || !session.asmodayUuid.equals(asmoday.getUUID())
+            || asmoday.level() != player.level() || !asmoday.isAlive()
+            || player.distanceToSqr(asmoday) > 7.0D * 7.0D) {
+            return false;
+        }
+
+        if (session.endingPending) {
+            player.sendSystemMessage(Component.literal("Your decision is already being carried out."));
+            return true;
+        }
+        if (session.ticks - session.lastEndingPromptTick < 20) return true;
+        session.lastEndingPromptTick = session.ticks;
+
+        Component spare = Component.literal("[Extend your hand]")
+            .withStyle(style -> style.withColor(net.minecraft.ChatFormatting.GREEN)
+                .withUnderlined(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(
+                    net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/asmodaydecision spare")));
+        Component kill = Component.literal("[Finish his tyranny]")
+            .withStyle(style -> style.withColor(net.minecraft.ChatFormatting.RED)
+                .withUnderlined(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(
+                    net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/asmodaydecision kill")));
+
+        player.sendSystemMessage(Component.literal("Asmoday awaits your decision."));
+        player.sendSystemMessage(Component.empty().append(spare).append(Component.literal("   ")).append(kill));
+        return true;
+    }
+
+    /** Called by the two clickable chat choices; validation remains server-side. */
+    public static boolean chooseEnding(ServerPlayer player, boolean spare) {
+        Session session = player == null ? null : SESSIONS.get(player.getUUID());
+        if (session == null || session.phase != Phase.FINAL || !session.asmodaySpawned
+            || session.endingPending || session.asmodayUuid == null
+            || player.serverLevel().dimension() != session.dimension) {
+            return false;
+        }
+
+        Entity found = player.serverLevel().getEntity(session.asmodayUuid);
+        if (!(found instanceof AsmodayEntity asmoday) || !asmoday.isAlive()
+            || player.distanceToSqr(asmoday) > 7.0D * 7.0D) {
+            return false;
+        }
+
+        session.endingPending = true;
+        session.endingSpare = spare;
+        asmoday.setTarget(null);
+        asmoday.setNoAi(true);
+        Cutscene.start(player, spare ? Cutscene.Type.SPARE : Cutscene.Type.KILL);
         return true;
     }
 
@@ -138,6 +228,10 @@ public final class AsmodaySequence {
                     beginChapter1(player, session);
                 } else if (completed == Cutscene.Type.SHEEP) {
                     beginChase(player, session);
+                } else if (completed == Cutscene.Type.SPARE) {
+                    completeEnding(player, server, session, true);
+                } else if (completed == Cutscene.Type.KILL) {
+                    completeEnding(player, server, session, false);
                 }
                 continue;
             }
@@ -319,7 +413,107 @@ public final class AsmodaySequence {
         session.asmodayUuid = asmoday.getUUID();
         session.asmodaySpawned = true;
         player.sendSystemMessage(Component.literal("Asmoday has arrived"));
-        showTitle(player, Component.literal("Asmoday"), 10, 100, 20);
+        showTitle(player, Component.literal("Chapter 3: Asmoday"), 10, 100, 20);
+    }
+
+    private static void completeEnding(
+        ServerPlayer player,
+        MinecraftServer server,
+        Session session,
+        boolean spare
+    ) {
+        ServerLevel returnLevel = server.getLevel(session.returnDimension);
+        if (returnLevel == null) returnLevel = player.serverLevel();
+
+        AsmodayEntity throneAsmoday = findThroneAsmoday(returnLevel, session);
+        if (spare) {
+            CastleSecurity.trustPlayer(player);
+            if (throneAsmoday != null) throneAsmoday.setSpared(true);
+            player.sendSystemMessage(Component.literal(
+                "You extended your hand. Asmoday will spare others, and you are trusted in his castle."
+            ));
+        } else {
+            spawnThroneMacePvper(returnLevel, player, session);
+            if (throneAsmoday != null) throneAsmoday.discard();
+            player.sendSystemMessage(Component.literal(
+                "You ended Asmoday's tyranny. A challenger now guards the throne."
+            ));
+        }
+
+        // Remove the temporary arena copy and its mobs before returning to the saved castle
+        // checkpoint. This also clears the unknown-identity effect and challenge music state.
+        stop(player, false);
+        player.teleportTo(returnLevel,
+            session.returnPosition.x, session.returnPosition.y, session.returnPosition.z,
+            session.returnYaw, session.returnPitch);
+        player.setDeltaMovement(Vec3.ZERO);
+    }
+
+    private static AsmodayEntity findThroneAsmoday(ServerLevel level, Session session) {
+        if (session.throneAsmodayUuid == null) return null;
+        Entity entity = level.getEntity(session.throneAsmodayUuid);
+        if (entity instanceof AsmodayEntity asmoday) return asmoday;
+
+        // The player may have spent long enough in the hidden arena for the throne chunk to unload.
+        if (session.thronePosition != null) {
+            level.getChunkAt(session.thronePosition);
+            entity = level.getEntity(session.throneAsmodayUuid);
+            if (entity instanceof AsmodayEntity asmoday) return asmoday;
+        }
+        return null;
+    }
+
+    private static void spawnThroneMacePvper(ServerLevel level, ServerPlayer target, Session session) {
+        AbstractPvpPlayerMob challenger = MouthEntities.MACE_PVPER.get().create(level);
+        if (challenger == null) return;
+
+        Vec3 origin = session.thronePosition == null
+            ? session.returnPosition
+            : Vec3.atBottomCenterOf(session.thronePosition);
+        float yaw = session.throneAsmodayUuid == null ? session.returnYaw : session.throneYaw;
+        Vec3 forward = Vec3.directionFromRotation(0.0F, yaw);
+        Vec3 side = new Vec3(-forward.z, 0.0D, forward.x);
+
+        double chosenX = origin.x + forward.x * 3.0D;
+        double chosenY = origin.y;
+        double chosenZ = origin.z + forward.z * 3.0D;
+        boolean foundSpot = false;
+        double[] distances = {3.0D, 4.0D, 2.0D, 5.0D};
+        double[] lateral = {0.0D, 1.0D, -1.0D, 2.0D, -2.0D};
+        for (double distance : distances) {
+            for (double offset : lateral) {
+                double x = origin.x + forward.x * distance + side.x * offset;
+                double z = origin.z + forward.z * distance + side.z * offset;
+                BlockPos feet = BlockPos.containing(x, origin.y, z);
+                if (!level.getBlockState(feet).isAir()
+                    || !level.getBlockState(feet.above()).isAir()
+                    || !level.getBlockState(feet.below()).isSolid()) {
+                    continue;
+                }
+                double spawnX = feet.getX() + 0.5D;
+                double spawnY = feet.getY();
+                double spawnZ = feet.getZ() + 0.5D;
+                AABB bounds = AABB.ofSize(
+                    new Vec3(spawnX, spawnY + challenger.getBbHeight() * 0.5D, spawnZ),
+                    challenger.getBbWidth(), challenger.getBbHeight(), challenger.getBbWidth()
+                );
+                if (!level.noCollision(challenger, bounds)) continue;
+                chosenX = spawnX;
+                chosenY = spawnY;
+                chosenZ = spawnZ;
+                foundSpot = true;
+                break;
+            }
+            if (foundSpot) break;
+        }
+
+        challenger.moveTo(chosenX, chosenY, chosenZ, yaw + 180.0F, 0.0F);
+        if (!level.addFreshEntity(challenger)) {
+            challenger.discard();
+            return;
+        }
+        challenger.prepareSpawn();
+        challenger.startFight(target);
     }
 
     private static void playDisc(ServerPlayer player, SoundEvent sound) {
@@ -340,7 +534,14 @@ public final class AsmodaySequence {
     private static final class Session {
         final UUID playerUuid;
         final net.minecraft.resources.ResourceKey<Level> dimension;
-        final net.minecraft.core.BlockPos center;
+        final BlockPos center;
+        final net.minecraft.resources.ResourceKey<Level> returnDimension;
+        final Vec3 returnPosition;
+        final float returnYaw;
+        final float returnPitch;
+        final UUID throneAsmodayUuid;
+        final BlockPos thronePosition;
+        final float throneYaw;
         final UUID[] mobs = new UUID[3];
         int nextMobIndex;
         int ticks;
@@ -350,12 +551,33 @@ public final class AsmodaySequence {
         boolean chaseStarted;
         boolean asmodaySpawned;
         UUID asmodayUuid;
+        boolean endingPending;
+        boolean endingSpare;
+        int lastEndingPromptTick = -20;
         Phase phase = Phase.CHAPTER1;
 
-        Session(UUID playerUuid, net.minecraft.resources.ResourceKey<Level> dimension, net.minecraft.core.BlockPos center) {
+        Session(
+            UUID playerUuid,
+            net.minecraft.resources.ResourceKey<Level> dimension,
+            BlockPos center,
+            net.minecraft.resources.ResourceKey<Level> returnDimension,
+            Vec3 returnPosition,
+            float returnYaw,
+            float returnPitch,
+            UUID throneAsmodayUuid,
+            BlockPos thronePosition,
+            float throneYaw
+        ) {
             this.playerUuid = playerUuid;
             this.dimension = dimension;
             this.center = center;
+            this.returnDimension = returnDimension;
+            this.returnPosition = returnPosition;
+            this.returnYaw = returnYaw;
+            this.returnPitch = returnPitch;
+            this.throneAsmodayUuid = throneAsmodayUuid;
+            this.thronePosition = thronePosition;
+            this.throneYaw = throneYaw;
         }
     }
 }
