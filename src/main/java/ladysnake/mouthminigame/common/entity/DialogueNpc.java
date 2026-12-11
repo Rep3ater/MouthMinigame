@@ -6,9 +6,11 @@ import ladysnake.mouthminigame.common.block.MouthBlocks;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
 import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
+import ladysnake.mouthminigame.common.network.MaidCleanupNetworking;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -47,6 +49,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.ClipContext;
 import java.util.EnumSet;
+import org.joml.Vector3f;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -338,15 +341,22 @@ public class DialogueNpc extends PathfinderMob {
      * maid moves the real ragdoll corpse behind nearby cover and removes it once the viewer
      * cannot see it anymore.
      */
+    /**
+     * Finds any nearby PixelGore remains, walks over, then dissolves the body with a slow
+     * brush-and-acid visual. Cleanup pulses also remove ground stains and active blood on nearby
+     * players, mobs and NPCs.
+     */
     private static final class MaidCorpseCleanupGoal extends Goal {
+        private static final int DISSOLVE_TICKS = 64;
+        private static final DustParticleOptions ACID_DUST =
+            new DustParticleOptions(new Vector3f(0.42F, 0.92F, 0.16F), 1.0F);
+
         private final DialogueNpc maid;
-        private Entity corpse;
-        private ServerPlayer viewer;
-        private Vec3 hidePosition;
-        private boolean dragging;
-        private boolean fallbackRoute;
+        private Entity remains;
+        private int nextScan;
         private int ticks;
-        private int lastPathRefresh;
+        private int dissolveTicks;
+        private boolean dissolving;
 
         private MaidCorpseCleanupGoal(DialogueNpc maid) {
             this.maid = maid;
@@ -356,176 +366,124 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public boolean canUse() {
             if (!maid.isMaid() || !(maid.level() instanceof ServerLevel server)
-                || DialogueNetworking.isSpeaking(maid) || !PixelGoreCompat.isAvailable()) {
+                || DialogueNetworking.isSpeaking(maid)
+                || !maid.level().isDay()
+                || maid.duty.equals("bar")
+                || maid.tickCount < nextScan
+                || !PixelGoreCompat.isAvailable()) {
                 return false;
             }
 
-            AABB search = maid.getBoundingBox().inflate(28.0D, 8.0D, 28.0D);
+            // Re-scan a modest area regularly instead of tying cleanup to a single scripted corpse.
+            AABB search = maid.getBoundingBox().inflate(32.0D, 12.0D, 32.0D);
             Entity closest = null;
             double closestDistance = Double.MAX_VALUE;
-            for (Entity candidate : server.getEntitiesOfClass(Entity.class, search, PixelGoreCompat::isThroneDemonCorpse)) {
+            for (Entity candidate : server.getEntitiesOfClass(
+                Entity.class, search, PixelGoreCompat::isCleanableRemains
+            )) {
                 double distance = maid.distanceToSqr(candidate);
                 if (distance < closestDistance) {
                     closest = candidate;
                     closestDistance = distance;
                 }
             }
+
+            nextScan = maid.tickCount + 20;
             if (closest == null) return false;
 
-            ServerPlayer closestPlayer = null;
-            double playerDistance = Double.MAX_VALUE;
-            for (ServerPlayer player : server.players()) {
-                if (!player.isAlive() || player.isSpectator()) continue;
-                double distance = player.distanceToSqr(closest);
-                if (distance < playerDistance) {
-                    closestPlayer = player;
-                    playerDistance = distance;
-                }
-            }
-            if (closestPlayer == null || playerDistance > 64.0D * 64.0D) return false;
-
-            corpse = closest;
-            viewer = closestPlayer;
+            remains = closest;
             maid.rememberHome();
             maid.restrictTo(maid.homePosition(), 48);
-            hidePosition = findCoveredDestination(server, closestPlayer, closest);
-            fallbackRoute = hidePosition == null;
-            if (fallbackRoute) {
-                Vec3 away = closest.position().subtract(closestPlayer.position());
-                away = new Vec3(away.x, 0.0D, away.z);
-                if (away.lengthSqr() < 1.0E-4D) away = new Vec3(0.0D, 0.0D, 1.0D);
-                hidePosition = closest.position().add(away.normalize().scale(14.0D));
-            }
-            dragging = false;
             ticks = 0;
-            lastPathRefresh = 0;
+            dissolveTicks = 0;
+            dissolving = false;
             return true;
-        }
-
-        private Vec3 findCoveredDestination(ServerLevel server, ServerPlayer player, Entity body) {
-            Vec3 eye = player.getEyePosition();
-            Vec3 best = null;
-            double bestDistance = Double.MAX_VALUE;
-            for (int radius = 4; radius <= 10; radius += 2) {
-                for (int direction = 0; direction < 8; direction++) {
-                    double angle = direction * (Math.PI / 4.0D);
-                    for (int dy = -1; dy <= 1; dy++) {
-                        BlockPos feet = BlockPos.containing(
-                            body.getX() + Math.cos(angle) * radius,
-                            body.getY() + dy,
-                            body.getZ() + Math.sin(angle) * radius
-                        );
-                        if (server.getBlockState(feet.below()).getCollisionShape(server, feet.below()).isEmpty()
-                            || !server.getBlockState(feet).getCollisionShape(server, feet).isEmpty()
-                            || !server.getBlockState(feet.above()).getCollisionShape(server, feet.above()).isEmpty()) continue;
-
-                        Vec3 destination = new Vec3(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
-                        HitResult sight = server.clip(new ClipContext(
-                            eye, destination.add(0.0D, 0.8D, 0.0D),
-                            ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, maid
-                        ));
-                        if (sight.getType() == HitResult.Type.MISS) continue;
-                        if (maid.getNavigation().createPath(feet, 0) == null) continue;
-
-                        double distance = maid.distanceToSqr(destination);
-                        if (distance < bestDistance) {
-                            best = destination;
-                            bestDistance = distance;
-                        }
-                    }
-                }
-                if (best != null) break;
-            }
-            return best;
-        }
-
-        private boolean viewerCanSeeCorpse() {
-            if (viewer == null || !viewer.isAlive() || viewer.serverLevel() != maid.level()) return false;
-            Vec3 from = viewer.getEyePosition();
-            Vec3 to = corpse.position().add(0.0D, Math.max(0.35D, corpse.getBbHeight() * 0.65D), 0.0D);
-            if (from.distanceToSqr(to) > 64.0D * 64.0D) return false;
-            HitResult hit = maid.level().clip(new ClipContext(
-                from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, viewer
-            ));
-            return hit.getType() == HitResult.Type.MISS;
         }
 
         @Override
         public boolean canContinueToUse() {
-            return corpse != null && !corpse.isRemoved() && !DialogueNetworking.isSpeaking(maid);
+            return remains != null
+                && !remains.isRemoved()
+                && !DialogueNetworking.isSpeaking(maid)
+                && maid.level().isDay()
+                && maid.isAlive();
         }
 
         @Override
         public void start() {
             maid.setTarget(null);
-            maid.getNavigation().moveTo(corpse.getX(), corpse.getY(), corpse.getZ(), 1.0D);
+            if (remains != null) {
+                maid.getLookControl().setLookAt(remains, 30.0F, 30.0F);
+                maid.getNavigation().moveTo(remains, 1.0D);
+            }
+        }
+
+        private void beginDissolving() {
+            if (dissolving) return;
+            dissolving = true;
+            dissolveTicks = 0;
+            maid.getNavigation().stop();
+
+            maid.previousItem = maid.getMainHandItem().copy();
+            maid.workItem = new ItemStack(Items.BRUSH);
+            maid.setItemSlot(EquipmentSlot.MAINHAND, maid.workItem);
+            maid.startGesture(Gesture.SWEEP, DISSOLVE_TICKS);
         }
 
         @Override
         public void tick() {
-            if (corpse == null || corpse.isRemoved()) {
+            if (remains == null || remains.isRemoved()) {
                 stop();
                 return;
             }
             ticks++;
+            Vec3 center = remains.getBoundingBox().getCenter();
+            maid.getLookControl().setLookAt(center.x, center.y, center.z, 30.0F, 30.0F);
 
-            if (!dragging) {
-                maid.getLookControl().setLookAt(corpse, 30.0F, 30.0F);
-                if (maid.distanceToSqr(corpse) > 3.0D) {
-                    if (maid.getNavigation().isDone() || ticks - lastPathRefresh >= 20) {
-                        maid.getNavigation().moveTo(corpse.getX(), corpse.getY(), corpse.getZ(), 1.0D);
-                        lastPathRefresh = ticks;
+            if (!dissolving) {
+                if (maid.distanceToSqr(center) > 3.5D) {
+                    if (maid.getNavigation().isDone() || ticks % 20 == 0) {
+                        maid.getNavigation().moveTo(remains, 1.0D);
                     }
                     return;
                 }
-                maid.getNavigation().stop();
-                dragging = true;
-                maid.startGesture(Gesture.DRAG, 700);
-                lastPathRefresh = 0;
-            }
-
-            if (!viewerCanSeeCorpse()) {
-                corpse.discard();
-                maid.getNavigation().stop();
-                maid.startGesture(Gesture.IDLE, 0);
-                corpse = null;
+                beginDissolving();
                 return;
             }
 
-            Vec3 travel = hidePosition.subtract(maid.position());
-            Vec3 flat = new Vec3(travel.x, 0.0D, travel.z);
-            if (flat.lengthSqr() > 1.0E-4D) {
-                flat = flat.normalize();
-                maid.getLookControl().setLookAt(
-                    hidePosition.x, hidePosition.y + 0.7D, hidePosition.z, 30.0F, 30.0F
-                );
-                if (maid.getNavigation().isDone() || ticks - lastPathRefresh >= 20) {
-                    maid.getNavigation().moveTo(hidePosition.x, hidePosition.y, hidePosition.z, 1.0D);
-                    lastPathRefresh = ticks;
+            dissolveTicks++;
+            if (dissolveTicks % 8 == 1) {
+                double radius = Math.max(3.5D, Math.min(6.0D, remains.getBbWidth() + 2.5D));
+                MaidCleanupNetworking.cleanAround(maid, center, radius);
+            }
+
+            if (maid.level() instanceof ServerLevel server) {
+                var bounds = remains.getBoundingBox();
+                if (dissolveTicks % 4 == 0) {
+                    server.sendParticles(ACID_DUST,
+                        center.x, center.y, center.z,
+                        7, bounds.getXsize() * 0.45D, bounds.getYsize() * 0.35D,
+                        bounds.getZsize() * 0.45D, 0.015D);
+                    server.sendParticles(ParticleTypes.BUBBLE,
+                        center.x, bounds.minY + 0.15D, center.z,
+                        3, bounds.getXsize() * 0.35D, 0.08D,
+                        bounds.getZsize() * 0.35D, 0.025D);
                 }
-                PixelGoreCompat.moveRagdoll(corpse,
-                    maid.getX() - flat.x * 0.95D,
-                    maid.getY() - 0.15D,
-                    maid.getZ() - flat.z * 0.95D,
-                    maid.getYRot()
-                );
-            } else if (!fallbackRoute) {
-                // The first cover point was reached but the corpse is still visible. Continue
-                // deeper away from the viewer instead of deleting a body that can still be seen.
-                Vec3 away = hidePosition.subtract(viewer.position());
-                away = new Vec3(away.x, 0.0D, away.z);
-                if (away.lengthSqr() < 1.0E-4D) away = new Vec3(0.0D, 0.0D, 1.0D);
-                hidePosition = hidePosition.add(away.normalize().scale(3.5D));
-                fallbackRoute = true;
-                lastPathRefresh = 0;
-            } else {
-                // No cover was reachable. Keep pulling farther away from the viewer until the
-                // line-of-sight ray is finally blocked (the test above is authoritative).
-                Vec3 away = corpse.position().subtract(viewer.position());
-                away = new Vec3(away.x, 0.0D, away.z);
-                if (away.lengthSqr() < 1.0E-4D) away = new Vec3(0.0D, 0.0D, 1.0D);
-                hidePosition = hidePosition.add(away.normalize().scale(5.0D));
-                lastPathRefresh = 0;
+
+                if (dissolveTicks >= DISSOLVE_TICKS) {
+                    server.sendParticles(ParticleTypes.POOF,
+                        center.x, center.y, center.z,
+                        18, bounds.getXsize() * 0.45D, bounds.getYsize() * 0.35D,
+                        bounds.getZsize() * 0.45D, 0.025D);
+                    server.sendParticles(ACID_DUST,
+                        center.x, center.y, center.z,
+                        28, bounds.getXsize() * 0.55D, bounds.getYsize() * 0.45D,
+                        bounds.getZsize() * 0.55D, 0.04D);
+                    PixelGoreCompat.discardRemains(remains);
+                    remains = null;
+                    maid.getNavigation().stop();
+                    nextScan = maid.tickCount + 20;
+                }
             }
         }
 
@@ -533,12 +491,19 @@ public class DialogueNpc extends PathfinderMob {
         public void stop() {
             maid.getNavigation().stop();
             if (maid.isMaid()) maid.restrictTo(maid.homePosition(), 10);
-            if (maid.gesture() == Gesture.DRAG) maid.startGesture(Gesture.IDLE, 0);
-            dragging = false;
-            if (corpse != null && corpse.isRemoved()) corpse = null;
-            viewer = null;
-            hidePosition = null;
-            fallbackRoute = false;
+
+            if (maid.workItem != ItemStack.EMPTY) {
+                if (maid.getMainHandItem() == maid.workItem) {
+                    maid.setItemSlot(EquipmentSlot.MAINHAND, maid.previousItem);
+                }
+                maid.workItem = ItemStack.EMPTY;
+                maid.previousItem = ItemStack.EMPTY;
+            }
+            if (maid.gesture() == Gesture.SWEEP) maid.startGesture(Gesture.IDLE, 0);
+
+            remains = null;
+            dissolving = false;
+            dissolveTicks = 0;
         }
 
         @Override
@@ -623,6 +588,9 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public void tick() {
             remaining--;
+            if (!laundry && maid.level() instanceof ServerLevel && maid.tickCount % 16 == 0) {
+                MaidCleanupNetworking.cleanAround(maid, maid.position(), 3.5D);
+            }
             if (--particleCooldown > 0) return;
             particleCooldown = 8;
             if (maid.level() instanceof ServerLevel server && brushedBlock != null) {
