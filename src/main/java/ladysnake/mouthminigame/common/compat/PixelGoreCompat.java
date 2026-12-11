@@ -23,6 +23,7 @@ public final class PixelGoreCompat {
     private static final Method IS_CORPSE;
     private static final Method RAGDOLL;
     private static final Method MOVE_TO;
+    private static final Method BITE;
     private static final Method DROP_LOOT;
 
     private static final Class<?> GORE_ENTITY_CLASS;
@@ -38,6 +39,7 @@ public final class PixelGoreCompat {
         Method isCorpse = null;
         Method ragdoll = null;
         Method moveTo = null;
+        Method bite = null;
         Method dropLoot = null;
         try {
             remains = Class.forName(REMAINS_CLASS_NAME, false, PixelGoreCompat.class.getClassLoader());
@@ -46,6 +48,11 @@ public final class PixelGoreCompat {
             ragdoll = remains.getMethod("ragdoll");
             moveTo = remains.getMethod("moveTo",
                 double.class, double.class, double.class, float.class, float.class);
+            try {
+                bite = remains.getMethod("bite", Vec3.class, double.class, boolean.class);
+            } catch (ReflectiveOperationException ignored) {
+                bite = null;
+            }
             try {
                 remainsLoot = remains.getField("loot");
                 Class<?> butchery = Class.forName(
@@ -68,6 +75,7 @@ public final class PixelGoreCompat {
             isCorpse = null;
             ragdoll = null;
             moveTo = null;
+            bite = null;
             dropLoot = null;
         }
         REMAINS_CLASS = remains;
@@ -77,6 +85,7 @@ public final class PixelGoreCompat {
         IS_CORPSE = isCorpse;
         RAGDOLL = ragdoll;
         MOVE_TO = moveTo;
+        BITE = bite;
         DROP_LOOT = dropLoot;
 
         Class<?> goreEntity = null;
@@ -162,7 +171,32 @@ public final class PixelGoreCompat {
         return cleaned;
     }
 
-    /** Drops stored vanilla loot before the maid dissolves the remains. */
+    /** Drops the remains' stored vanilla loot before its voxel structure starts dissolving. */
+    public static void dropLoot(Entity remains) {
+        if (!isAvailable() || remains == null || remains.isRemoved()
+            || !REMAINS_CLASS.isInstance(remains) || DROP_LOOT == null || REMAINS_LOOT == null) return;
+        try {
+            if (REMAINS_LOOT.get(remains) != null) DROP_LOOT.invoke(null, remains);
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // Keep cleanup safe even when PixelGore changes its optional loot API.
+        }
+    }
+
+    /**
+     * Progressively erodes PixelGore's actual voxel body, including its bones, using the public
+     * remains bite operation. Each increasing radius removes another outer shell and syncs it.
+     */
+    public static int dissolveRemains(Entity remains, Vec3 center, double radius) {
+        if (BITE == null || !isCleanableRemains(remains)) return 0;
+        try {
+            Object result = BITE.invoke(remains, center, radius, true);
+            return result instanceof Number number ? number.intValue() : 0;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            return 0;
+        }
+    }
+
+    /** Final cleanup for any voxels left after the progressive dissolve. */
     public static void discardRemains(Entity remains) {
         if (!isAvailable() || remains == null || remains.isRemoved()
             || !REMAINS_CLASS.isInstance(remains)) return;
@@ -173,13 +207,7 @@ public final class PixelGoreCompat {
                 // Not every PixelGore build exposes the drip timer.
             }
         }
-        if (DROP_LOOT != null && REMAINS_LOOT != null) {
-            try {
-                if (REMAINS_LOOT.get(remains) != null) DROP_LOOT.invoke(null, remains);
-            } catch (ReflectiveOperationException | RuntimeException ignored) {
-                // Keep cleanup safe even when PixelGore changes its optional loot API.
-            }
-        }
+        dropLoot(remains);
         remains.discard();
     }
 
