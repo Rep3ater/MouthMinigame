@@ -145,6 +145,29 @@ public final class MouthCommand {
             );
     }
 
+    /** Click targets used by Asmoday's final right-click choice prompt. */
+    public static LiteralArgumentBuilder<CommandSourceStack> asmodayDecisionCommand() {
+        return literal("asmodaydecision")
+            .then(literal("spare").executes(context -> decideAsmodayEnding(context.getSource(), true)))
+            .then(literal("kill").executes(context -> decideAsmodayEnding(context.getSource(), false)));
+    }
+
+    private static int decideAsmodayEnding(CommandSourceStack source, boolean spare) {
+        try {
+            ServerPlayer player = source.getPlayerOrException();
+            if (!AsmodaySequence.chooseEnding(player, spare)) {
+                source.sendFailure(Component.literal(
+                    "You cannot make that choice right now. Right-click the final Asmoday during Chapter 3."
+                ));
+                return 0;
+            }
+            return 1;
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException exception) {
+            source.sendFailure(Component.literal("You must be a player to choose Asmoday's ending."));
+            return 0;
+        }
+    }
+
     private static int startAsmodae(CommandSourceStack source) {
         try {
             ServerPlayer player = source.getPlayerOrException();
