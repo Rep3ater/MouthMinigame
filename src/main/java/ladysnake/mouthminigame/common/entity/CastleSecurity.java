@@ -23,8 +23,21 @@ public final class CastleSecurity {
     private static final double ALERT_RADIUS = 96.0D;
     private static final double VIEW_DOT_MINIMUM = 0.34D; // Approximately a 140-degree forward field.
     private static final double ASMODAY_PERSONAL_SPACE = 12.0D;
+    private static final String TRUSTED_PLAYER_TAG = "kingsrequiem_asmoday_trusted";
 
     private CastleSecurity() {}
+
+    public static boolean isTrustedByAsmoday(Player player) {
+        return player != null && player.getPersistentData().getBoolean(TRUSTED_PLAYER_TAG);
+    }
+
+    public static void trustPlayer(Player player) {
+        if (player != null) player.getPersistentData().putBoolean(TRUSTED_PLAYER_TAG, true);
+    }
+
+    public static void copyTrust(Player original, Player replacement) {
+        if (isTrustedByAsmoday(original)) trustPlayer(replacement);
+    }
 
     public static boolean isNight(Level level) {
         return level != null && !level.isDay();
@@ -62,7 +75,7 @@ public final class CastleSecurity {
 
     /** True only when the living player is in view and the observer has a reason to raise an alarm. */
     public static boolean canSeeIntruder(DialogueNpc observer, Player player, double range) {
-        if (observer == null || player == null
+        if (observer == null || player == null || isTrustedByAsmoday(player)
             || !player.isAlive() || player.isSpectator() || isHidden(player)
             || observer.level() != player.level()) {
             return false;
@@ -93,6 +106,7 @@ public final class CastleSecurity {
         AABB bounds = king.getBoundingBox().inflate(range);
         return king.level().getEntitiesOfClass(Player.class, bounds,
                 player -> player.isAlive() && !player.isSpectator() && !isHidden(player)
+                    && !isTrustedByAsmoday(player)
                     && king.distanceToSqr(player) <= range * range)
             .stream()
             .min(Comparator.comparingDouble(king::distanceToSqr))
@@ -101,6 +115,7 @@ public final class CastleSecurity {
 
     /** Used by every staff member's combat target goal: armed players only. */
     public static boolean canSeeArmedIntruder(DialogueNpc observer, Player player, double range) {
+        if (observer instanceof AsmodayEntity king && king.isSpared()) return false;
         return isArmed(player) && canSeeIntruder(observer, player, range);
     }
 
