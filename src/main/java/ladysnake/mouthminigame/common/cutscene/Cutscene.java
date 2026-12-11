@@ -13,9 +13,9 @@ import java.util.UUID;
 /**
  * Server-side sequencer for the full-screen client cutscenes.
  *
- * <p>A cutscene lasts {@link #DURATION_TICKS} server ticks. While one is active the caller is
- * responsible for freezing gameplay; the sequence/chause code simply skips its per-player updates.
- * The client is told to open a full-screen screen which closes itself after the same duration.</p>
+ * <p>Each cutscene lasts {@link #durationTicks(Type)} server ticks. While one is active the caller is
+ * responsible for freezing gameplay; the sequence/chase code skips its per-player updates. The client
+ * opens the corresponding full-screen image or GIF and closes it after the same duration.</p>
  */
 public final class Cutscene {
     public static final int DURATION_TICKS = 80;
