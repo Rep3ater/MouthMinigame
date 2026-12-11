@@ -298,7 +298,8 @@ public class DialogueNpc extends PathfinderMob {
         // Any castle NPC who actually sees a drawn weapon joins the defence.
         targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(
             this, Player.class, 10, true, true,
-            player -> CastleSecurity.canSeeArmedIntruder(this, player, 32.0D)
+            entity -> entity instanceof Player player
+                && CastleSecurity.canSeeArmedIntruder(this, player, 32.0D)
         ));
         if (!isKnight()) {
             goalSelector.addGoal(1, new MeleeAttackGoal(
