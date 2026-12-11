@@ -162,5 +162,6 @@ public final class MouthMinigameMod {
         event.getDispatcher().register(ladysnake.mouthminigame.common.command.LingoCommand.command());
         event.getDispatcher().register(MouthCommand.mouthCommand());
         event.getDispatcher().register(MouthCommand.asmodaeCommand());
+        event.getDispatcher().register(MouthCommand.asmodayDecisionCommand());
     }
 }
