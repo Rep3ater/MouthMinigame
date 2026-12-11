@@ -41,6 +41,7 @@
   "entity.kingsrequiem.beleth": "Beleth",
   "item.kingsrequiem.beleth_spawn_egg": "Beleth Spawn Egg",
   "entity.kingsrequiem.purson": "Purson",
+  "entity.kingsrequiem.baal": "Baal",
   "item.kingsrequiem.purson_spawn_egg": "Purson Spawn Egg",
   "dialogue.kingsrequiem.tone.hostile": "Provoke",
   "dialogue.kingsrequiem.tone.neutral": "Chat",
@@ -2356,5 +2357,8 @@
   "dialogue.kingsrequiem.beleth.lore.prompt": "Quer continuar o causo dos tempos de escola?",
   "dialogue.kingsrequiem.purson.lore.prompt": "Tu quer continuar aquela conversa de antes?",
   "entity.kingsrequiem.paper": "Paper",
-  "entity.kingsrequiem.throne_demon": "Asmoday's Court Demon"
+  "entity.kingsrequiem.throne_demon": "Asmoday's Court Demon",
+  "item.kingsrequiem.lambs_skin": "Lamb's Skin",
+  "item.kingsrequiem.bull_eyes": "Bull's Eyes",
+  "item.kingsrequiem.asmoday_eyes": "Asmodeus's Cracked Horn"
 }

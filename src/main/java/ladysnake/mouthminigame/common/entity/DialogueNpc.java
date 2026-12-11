@@ -77,7 +77,7 @@ public class DialogueNpc extends PathfinderMob {
     private int nextCastleScan;
     private boolean castlePursuit;
 
-    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG, SLEEP }
+    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG, SLEEP, INVENTORY, TEND }
     public static final int SERVE_TICKS = 64;
 
     public DialogueNpc(EntityType<? extends DialogueNpc> type, Level level) {
@@ -135,6 +135,10 @@ public class DialogueNpc extends PathfinderMob {
         super.readAdditionalSaveData(tag);
         if (tag.contains("NpcSkin")) entityData.set(SKIN, tag.getString("NpcSkin"));
         duty = tag.getString("NpcDuty");
+        if (duty.equals("throne") && !(this instanceof AsmodayEntity)) {
+            setNoAi(true);
+            setPose(Pose.SITTING);
+        }
     }
 
     public boolean isVeryDrunk() {
@@ -727,7 +731,8 @@ public class DialogueNpc extends PathfinderMob {
         private int remaining;
         private int particleCooldown;
         private int nextWork;
-        private boolean laundry;
+        private Gesture task;
+        private boolean alternate;
 
         private MaidBrushGoal(DialogueNpc maid) {
             this.maid = maid;
@@ -737,18 +742,15 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public boolean canUse() {
             if (maid.tickCount < nextWork || !canWork()) return false;
-            laundry = switch (maid.duty) {
-                case "laundry" -> true;
-                case "bar", "cleaning" -> false;
-                default -> maid.getRandom().nextBoolean();
+            task = maid.duty.equals("bar") ? Gesture.SERVE : alternate ? Gesture.INVENTORY : switch (maid.duty) {
+                case "laundry" -> Gesture.LAUNDRY;
+                case "garden" -> Gesture.TEND;
+                case "archive" -> Gesture.INVENTORY;
+                default -> Gesture.SWEEP;
             };
             BlockPos feet = maid.blockPosition();
-            if (maid.duty.equals("bar")) {
-                brushedBlock = null;
-                return true;
-            }
-            brushedBlock = laundry ? null : feet.below();
-            if (!laundry) {
+            brushedBlock = task == Gesture.SWEEP ? feet.below() : null;
+            if (task == Gesture.SWEEP) {
                 for (Direction direction : Direction.Plane.HORIZONTAL) {
                     BlockPos candidate = feet.relative(direction);
                     var state = maid.level().getBlockState(candidate);
@@ -768,7 +770,7 @@ public class DialogueNpc extends PathfinderMob {
 
         private boolean canWork() {
             if (DialogueNetworking.isSpeaking(maid)) return false;
-            if (!maid.duty.equals("bar")) return maid.level().isDay();
+            if (!maid.duty.equals("bar")) return maid.level().isDay() || maid.isAtPost();
             return maid.isAtPost()
                 && maid.level().hasNearbyAlivePlayer(maid.getX(), maid.getY(), maid.getZ(), 8);
         }
@@ -777,7 +779,12 @@ public class DialogueNpc extends PathfinderMob {
         public void start() {
             maid.previousItem = maid.getMainHandItem().copy();
             boolean bartender = maid.duty.equals("bar");
-            maid.workItem = new ItemStack(bartender ? Items.GLASS_BOTTLE : laundry ? Items.WHITE_CARPET : Items.BRUSH);
+            maid.workItem = new ItemStack(switch (task) {
+                case SERVE, TEND -> Items.GLASS_BOTTLE;
+                case LAUNDRY -> Items.WHITE_CARPET;
+                case INVENTORY -> Items.WRITABLE_BOOK;
+                default -> Items.BRUSH;
+            });
             maid.getNavigation().stop();
             maid.setItemSlot(EquipmentSlot.MAINHAND, maid.workItem);
             if (bartender) {
@@ -789,16 +796,16 @@ public class DialogueNpc extends PathfinderMob {
                 maid.startGesture(Gesture.SERVE, 0);
                 return;
             }
-            remaining = laundry ? 92 : 60;
+            remaining = task == Gesture.LAUNDRY ? 92 : 60;
             particleCooldown = 0;
-            maid.setPose(laundry ? Pose.STANDING : Pose.CROUCHING);
-            maid.startGesture(laundry ? Gesture.LAUNDRY : Gesture.SWEEP, 0);
+            maid.setPose(task == Gesture.SWEEP ? Pose.CROUCHING : Pose.STANDING);
+            maid.startGesture(task, 0);
         }
 
         @Override
         public void tick() {
             remaining--;
-            if (!laundry && maid.level() instanceof ServerLevel && maid.tickCount % 16 == 0) {
+            if (task == Gesture.SWEEP && maid.level() instanceof ServerLevel && maid.tickCount % 16 == 0) {
                 MaidCleanupNetworking.cleanAround(maid, maid.position(), 3.5D);
             }
             if (--particleCooldown > 0) return;
@@ -822,10 +829,11 @@ public class DialogueNpc extends PathfinderMob {
             maid.previousItem = ItemStack.EMPTY;
             maid.setPose(Pose.STANDING);
             switch (maid.gesture()) {
-                case SWEEP, LAUNDRY, SERVE -> maid.startGesture(Gesture.IDLE, 0);
+                case SWEEP, LAUNDRY, SERVE, INVENTORY, TEND -> maid.startGesture(Gesture.IDLE, 0);
                 default -> { }
             }
-            nextWork = maid.tickCount + 100 + maid.getRandom().nextInt(160);
+            alternate = !alternate;
+            nextWork = maid.tickCount + 22 + maid.getRandom().nextInt(30);
             brushedBlock = null;
             remaining = 0;
         }

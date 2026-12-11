@@ -159,10 +159,11 @@ def main():
         'structures': [{'structure': f'kingsrequiem:{STRUCTURE_IDS[name]}', 'weight': 1} for name in legacy],
         'placement': {'type': 'minecraft:random_spread', 'salt': 461214793, 'spacing': 34, 'separation': 15},
     })
-    write_json(args.output / 'worldgen' / 'structure_set' / 'renaissance_palace.json', {
-        'structures': [{'structure': 'kingsrequiem:renaissance_palace', 'weight': 1}],
-        'placement': {'type': 'minecraft:random_spread', 'salt': 172345883, 'spacing': 48, 'separation': 20},
-    })
+    if (args.output / 'worldgen' / 'structure' / 'renaissance_palace.json').is_file():
+        write_json(args.output / 'worldgen' / 'structure_set' / 'renaissance_palace.json', {
+            'structures': [{'structure': 'kingsrequiem:renaissance_palace', 'weight': 1}],
+            'placement': {'type': 'minecraft:random_spread', 'salt': 172345883, 'spacing': 48, 'separation': 20},
+        })
 
 
 if __name__ == '__main__':

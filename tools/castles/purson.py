@@ -250,7 +250,11 @@ def listening_hall(b):
         b.fill(x1, 6, 59, x2, 6, 59, "polished_andesite_slab[type=top]")
         for x in range(x1, x2 + 1, 2):
             b.set(x, 7, 59, "polished_basalt[axis=y]")
-    b.entity(37.5, 8, 64.5, "kingsrequiem:purson", yaw=180, PersistenceRequired=True)
+    b.set(37, 8, 65, SHADOW)
+    b.fill(36, 8, 66, 38, 11, 66, DARK_BAND)
+    b.set(36, 9, 65, PAVERS)
+    b.set(38, 9, 65, PAVERS)
+    b.entity(37.5, 9, 65.5, "kingsrequiem:purson", yaw=180, PersistenceRequired=True, NpcDuty="throne")
 
     # Sunken joints and recessed light in the cast coffered ceiling.
     for x in (26, 32, 37, 42, 48):

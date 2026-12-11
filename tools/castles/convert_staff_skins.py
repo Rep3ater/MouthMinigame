@@ -65,10 +65,12 @@ def convert_staff():
     (destination / "blink").mkdir(parents=True, exist_ok=True)
 
     for name, (face_y, height, sclera, pupil) in STAFF.items():
-        source = LIVERIES[name][0] if name in LIVERIES else name
+        named_source = ENTITY_TEXTURES / f"{name}.png"
+        authored_livery = name in ("guard_beleth", "guard_baal") and named_source.is_file()
+        source = LIVERIES[name][0] if name in LIVERIES and not authored_livery else name
         with Image.open(ENTITY_TEXTURES / f"{source}.png") as png:
             image = png.convert("RGBA")
-        if name in LIVERIES:
+        if name in LIVERIES and not authored_livery:
             recolor_livery(image, LIVERIES[name][1])
         if name.endswith("_purson"):
             grayscale_head(image)

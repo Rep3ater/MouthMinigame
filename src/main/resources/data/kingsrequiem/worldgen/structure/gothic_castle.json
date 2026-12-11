@@ -4,6 +4,10 @@
   "step": "surface_structures",
   "spawn_overrides": {},
   "template": "kingsrequiem:gothic_castle",
-  "ground_offset": 12,
-  "entrance": [30, 13, 0]
+  "ground_offset": 0,
+  "entrance": [
+    30,
+    1,
+    0
+  ]
 }

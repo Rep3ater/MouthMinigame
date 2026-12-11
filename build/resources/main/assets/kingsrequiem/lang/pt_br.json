@@ -41,6 +41,7 @@
   "entity.kingsrequiem.beleth": "Beleth",
   "item.kingsrequiem.beleth_spawn_egg": "Ovo Gerador de Beleth",
   "entity.kingsrequiem.purson": "Purson",
+  "entity.kingsrequiem.baal": "Baal",
   "item.kingsrequiem.purson_spawn_egg": "Ovo Gerador de Purson",
   "dialogue.kingsrequiem.tone.hostile": "Provocar",
   "dialogue.kingsrequiem.tone.neutral": "Conversar",
@@ -2356,5 +2357,8 @@
   "dialogue.kingsrequiem.beleth.lore.prompt": "Quer continuar o causo dos tempos de escola?",
   "dialogue.kingsrequiem.purson.lore.prompt": "Tu quer continuar aquela conversa de antes?",
   "entity.kingsrequiem.paper": "Papel",
-  "entity.kingsrequiem.throne_demon": "Demônio da Corte de Asmoday"
+  "entity.kingsrequiem.throne_demon": "Demônio da Corte de Asmoday",
+  "item.kingsrequiem.lambs_skin": "Pele de Cordeiro",
+  "item.kingsrequiem.bull_eyes": "Olhos de Touro",
+  "item.kingsrequiem.asmoday_eyes": "Chifre Rachado de Asmodeus"
 }

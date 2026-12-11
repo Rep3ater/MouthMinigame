@@ -470,6 +470,8 @@ def furnishings(b):
     for x in (-3, 3):
         b.set(x, 3, 72, 'amethyst_block')
         b.set(x, 4, 72, 'purple_candle[candles=4,lit=true]')
+    b.set(-1, 4, 71, DARK)
+    b.set(1, 4, 71, DARK)
     b.sign(0, 7, 71, 'north', 'The Spear Throne')
 
 

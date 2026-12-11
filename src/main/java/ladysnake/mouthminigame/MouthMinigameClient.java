@@ -104,6 +104,7 @@ public final class MouthMinigameClient {
         event.registerEntityRenderer(MouthEntities.PURSON.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
         event.registerEntityRenderer(MouthEntities.MAID.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
         event.registerEntityRenderer(MouthEntities.KNIGHT.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
+        event.registerEntityRenderer(MouthEntities.BAAL.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/fresh_moves/guard_baal.png")));
         event.registerEntityRenderer(MouthEntities.THRONE_DEMON.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/fresh_moves/demons/asmoday_1.png")));
         event.registerEntityRenderer(MouthEntities.ASMODAY.get(), AsmodayRenderer::new);
         event.registerEntityRenderer(MouthEntities.SLIDING_SHOT.get(), SlidingShotRenderer::new);
@@ -143,8 +144,6 @@ public final class MouthMinigameClient {
         UUID id = asmoday.getUUID();
         long now = mc.level.getGameTime();
         long last = LAST_ASMODAY_REVEAL.getOrDefault(id, Long.MIN_VALUE / 2);
-        if (now - last < 20L) return;
-        LAST_ASMODAY_REVEAL.put(id, now);
 
         // Use the active camera rather than the player's body position, so third-person views
         // count too. Check more than one point so a visible head/torso edge still reveals him.
@@ -154,12 +153,14 @@ public final class MouthMinigameClient {
             asmoday.position().add(0.0D, asmoday.getBbHeight() * 0.5D, 0.0D)
         };
         for (Vec3 target : targets) {
+            if (target.subtract(camera).normalize().dot(new Vec3(mc.gameRenderer.getMainCamera().getLookVector())) < 0.35D) continue;
             if (mc.level.clip(new ClipContext(
                 camera, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player
             )).getType() == HitResult.Type.MISS) {
-                // Retry on a one-second heartbeat, but the server only runs the scene once
-                // for each player/entity pair after it has actually spawned the demon.
-                PacketDistributor.sendToServer(new AsmodayRevealPayload(asmoday.getId()));
+                LAST_ASMODAY_REVEAL.put(id, now);
+                if (now - last >= 8L) {
+                    PacketDistributor.sendToServer(new AsmodayRevealPayload(asmoday.getId()));
+                }
                 return;
             }
         }

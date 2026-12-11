@@ -4,10 +4,10 @@
   "step": "surface_structures",
   "spawn_overrides": {},
   "template": "kingsrequiem:asmoday_castle",
-  "ground_offset": 12,
+  "ground_offset": 10,
   "entrance": [
     31,
-    13,
+    11,
     0
   ]
 }

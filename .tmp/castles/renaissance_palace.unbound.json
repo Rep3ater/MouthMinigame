@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "kingsrequiem:renaissance_palace",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 172345883,
+    "spacing": 48,
+    "separation": 20
+  }
+}

@@ -75,6 +75,7 @@ public final class MouthEntities {
     );
 
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> BELETH = registerNpc("beleth");
+    public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> BAAL = registerNpc("baal");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> PURSON = registerNpc("purson");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> MAID = registerNpc("maid");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> KNIGHT = registerNpc("knight");

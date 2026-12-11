@@ -2,7 +2,6 @@ package ladysnake.mouthminigame.common.entity;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
-import ladysnake.mouthminigame.common.cutscene.Cutscene;
 import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
@@ -43,8 +42,6 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.UUID;
 
 public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
@@ -62,7 +59,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private final AnimatableInstanceCache animations = new SingletonAnimatableInstanceCache(this);
 
     private static final String THRONE_SEATED_TAG = "ThroneSeated";
-    private static final String THRONE_SEEN_TAG = "ThroneSeenPlayersV2";
+    private static final String THRONE_COOLDOWN = "kingsrequiem_throne_replay_at";
+    private static final long SURVIVAL_COOLDOWN = 5 * 60 * 20L;
     private static final String THRONE_DEMON_TAG = "ThroneSceneDemon";
     private static final String THRONE_STAGE_TAG = "ThroneSceneStage";
     private static final String THRONE_TICKS_TAG = "ThroneSceneTicks";
@@ -73,7 +71,6 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final String THRONE_RESTORE_FINALE_TAG = "ThroneRestoreFinale";
 
     private enum ThroneSceneStage { IDLE, APPROACH, STAB, RETURN, CUTSCENE }
-    private final Set<UUID> throneSeenPlayers = new HashSet<>();
     private final java.util.ArrayDeque<UUID> pendingThroneViewers = new java.util.ArrayDeque<>();
     private boolean throneSeated;
     private UUID sceneDemonUuid;
@@ -269,9 +266,6 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             tag.putInt(THRONE_Z_TAG, thronePosition.getZ());
             tag.putFloat(THRONE_YAW_TAG, throneYaw);
         }
-        ListTag seen = new ListTag();
-        for (UUID player : throneSeenPlayers) seen.add(StringTag.valueOf(player.toString()));
-        tag.put(THRONE_SEEN_TAG, seen);
         ListTag pending = new ListTag();
         for (UUID player : pendingThroneViewers) pending.add(StringTag.valueOf(player.toString()));
         tag.put("PendingThroneViewers", pending);
@@ -300,21 +294,12 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             ? new BlockPos(tag.getInt(THRONE_X_TAG), tag.getInt(THRONE_Y_TAG), tag.getInt(THRONE_Z_TAG))
             : null;
         throneYaw = tag.getFloat(THRONE_YAW_TAG);
-        throneSeenPlayers.clear();
-        ListTag seen = tag.getList(THRONE_SEEN_TAG, Tag.TAG_STRING);
-        for (int i = 0; i < seen.size(); i++) {
-            try {
-                throneSeenPlayers.add(UUID.fromString(seen.getString(i)));
-            } catch (IllegalArgumentException ignored) {
-                // Ignore malformed legacy data rather than preventing Asmoday from loading.
-            }
-        }
         pendingThroneViewers.clear();
         ListTag pending = tag.getList("PendingThroneViewers", Tag.TAG_STRING);
         for (int i = 0; i < pending.size(); i++) {
             try {
                 UUID player = UUID.fromString(pending.getString(i));
-                if (!throneSeenPlayers.contains(player)) pendingThroneViewers.add(player);
+                pendingThroneViewers.add(player);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed queued viewer data.
             }
@@ -333,7 +318,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             || viewer.isSpectator()
             || !isThroneSeated()
             || viewer.distanceToSqr(this) > 48.0D * 48.0D
-            || throneSeenPlayers.contains(viewer.getUUID())
+            || !viewer.hasLineOfSight(this)
+            || onReplayCooldown(viewer)
             || pendingThroneViewers.contains(viewer.getUUID())
             || viewer.getUUID().equals(activeSceneViewerUuid)) {
             return;
@@ -355,7 +341,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.aiStep();
         if (!(level() instanceof ServerLevel server)) return;
 
-        if (sceneStage == ThroneSceneStage.IDLE && isSleeping() && throneSeated) {
+        if (sceneStage == ThroneSceneStage.IDLE && throneSeated) {
+            setPose(Pose.SITTING);
+            setNoAi(true);
             // Some older throne entities saved the seated flag without a stored anchor/yaw.
             // Capture their actual loaded orientation once instead of snapping them to yaw 0.
             if (thronePosition == null) {
@@ -373,8 +361,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         if (sceneStage != ThroneSceneStage.IDLE) {
             tickThroneScene(server);
-        } else if (!pendingThroneViewers.isEmpty()) {
-            startNextThroneScene(server);
+        } else {
+            if (tickCount % 20 == 0 && server.hasNearbyAlivePlayer(getX(), getY(), getZ(), 64)) {
+                prepareWaitingDemon(server);
+            }
+            if (!pendingThroneViewers.isEmpty()) startNextThroneScene(server);
         }
     }
 
@@ -384,11 +375,22 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             UUID viewerId = pendingThroneViewers.removeFirst();
             ServerPlayer viewer = server.getServer().getPlayerList().getPlayer(viewerId);
             if (viewer == null || viewer.serverLevel() != server || !viewer.isAlive() || viewer.isSpectator()) continue;
-            if (throneSeenPlayers.contains(viewerId)) continue;
+            if (onReplayCooldown(viewer) || !viewer.hasLineOfSight(this)) continue;
+            if (sceneDemonUuid == null) {
+                pendingThroneViewers.addFirst(viewerId);
+                return;
+            }
+            if (!(server.getEntity(sceneDemonUuid) instanceof DialogueNpc demon)
+                || !demon.isAlive() || !viewer.hasLineOfSight(demon)) continue;
             activeSceneViewerUuid = viewerId;
             startThroneScene(server, viewer);
             return;
         }
+    }
+
+    private boolean onReplayCooldown(ServerPlayer viewer) {
+        return viewer.gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SURVIVAL
+            && viewer.serverLevel().getGameTime() < viewer.getPersistentData().getLong(THRONE_COOLDOWN);
     }
 
     private void startThroneScene(ServerLevel server, ServerPlayer viewer) {
@@ -401,15 +403,30 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             throneYaw = getYRot();
         }
         throneSeated = false;
+        setNoAi(false);
         if (isPassenger()) stopRiding();
         setMovementSpeed(CUTSCENE_WALK_SPEED);
 
+        Entity waiting = sceneDemonUuid == null ? null : server.getEntity(sceneDemonUuid);
+        if (!(waiting instanceof DialogueNpc demon) || !demon.isAlive()) {
+            beginReturnToThrone();
+            return;
+        }
+
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
+        startGesture(Gesture.SPEAR_WALK, 0);
+        moveAlongScenePath(demon.position());
+        sceneStage = ThroneSceneStage.APPROACH;
+        sceneTicks = 0;
+    }
+
+    private void prepareWaitingDemon(ServerLevel server) {
+        if (!throneSeated || isFinaleForm()) return;
+        if (sceneDemonUuid != null && server.getEntity(sceneDemonUuid) instanceof DialogueNpc demon && demon.isAlive()) return;
         DialogueNpc demon = MouthEntities.THRONE_DEMON.get().create(server);
         Vec3 towardBall = findCrystalBallDirection(server);
         Vec3 spawn = demon == null ? null : findHallSpawn(server, towardBall, demon);
         if (demon == null || spawn == null) {
-            sceneStage = ThroneSceneStage.RETURN;
-            sceneTicks = 0;
             return;
         }
 
@@ -419,24 +436,13 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         demon.moveTo(spawn.x, spawn.y, spawn.z, demonYaw, 0.0F);
         demon.setNoAi(true);
         demon.setPersistenceRequired();
-        demon.startGesture(Gesture.TREMBLE, 600);
+        demon.startGesture(Gesture.TREMBLE, 0);
         if (!server.addFreshEntity(demon)) {
             demon.discard();
-            beginReturnToThrone();
             return;
         }
         sceneDemonUuid = demon.getUUID();
 
-        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
-        startGesture(Gesture.SPEAR_WALK, 0);
-        if (!moveAlongScenePath(demon.position())) {
-            demon.discard();
-            sceneDemonUuid = null;
-            beginReturnToThrone();
-            return;
-        }
-        sceneStage = ThroneSceneStage.APPROACH;
-        sceneTicks = 0;
     }
 
     /**
@@ -475,9 +481,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             if (direction.lengthSqr() > 1.0E-4D) return direction.normalize();
         }
 
-        // Custom halls without the ball use the opposite of the old yaw-derived direction.
-        Vec3 fallback = new Vec3(Mth.sin(throneYaw * Mth.DEG_TO_RAD), 0.0D,
-            -Mth.cos(throneYaw * Mth.DEG_TO_RAD));
+        // Halls without a crystal ball use the direction the throne faces.
+        Vec3 fallback = new Vec3(-Mth.sin(throneYaw * Mth.DEG_TO_RAD), 0.0D,
+            Mth.cos(throneYaw * Mth.DEG_TO_RAD));
         return fallback.lengthSqr() > 1.0E-4D ? fallback.normalize() : new Vec3(0.0D, 0.0D, -1.0D);
     }
 
@@ -486,8 +492,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         double z = getZ() + forward.z * 10.0D;
         int baseY = blockPosition().getY();
 
-        // Try the main aisle first. A candidate is accepted only when the entity's feet can
-        // sit on the actual collision-surface height and GroundPathNavigation can reach it.
+        // Prefer the main aisle and place the demon on the actual floor surface.
         for (int dy = 3; dy >= -4; dy--) {
             BlockPos feet = BlockPos.containing(x, baseY + dy, z);
             Vec3 spawn = findReachableStandingPosition(server, feet, spawnedDemon);
@@ -510,8 +515,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             }
         }
 
-        // Last-resort closer positions are also path-checked instead of spawning a victim on
-        // a block the executioner cannot navigate to.
+        // Try a point closer to the throne if the main aisle is blocked.
         for (int radius = 6; radius >= 3; radius--) {
             BlockPos feet = BlockPos.containing(
                 getX() + forward.x * radius, getY(), getZ() + forward.z * radius
@@ -545,15 +549,16 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         AABB bounds = AABB.ofSize(new Vec3(x, y + height * 0.5D, z), width, height, width);
         if (!server.noCollision(spawnedDemon, bounds)) return null;
 
-        Path path = getNavigation().createPath(x, y, z, 0);
-        if (path == null || !path.canReach()) return null;
         return new Vec3(x, y, z);
     }
 
     private boolean moveAlongScenePath(Vec3 target) {
         Path path = getNavigation().createPath(target.x, target.y, target.z, 0);
-        return path != null && path.canReach()
-            && getNavigation().moveTo(path, CUTSCENE_NAV_SPEED);
+        if (path != null && path.canReach() && getNavigation().moveTo(path, CUTSCENE_NAV_SPEED)) {
+            return true;
+        }
+        getMoveControl().setWantedPosition(target.x, target.y, target.z, CUTSCENE_NAV_SPEED);
+        return false;
     }
 
     private void tickThroneScene(ServerLevel server) {
@@ -582,7 +587,12 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         if (sceneStage == ThroneSceneStage.STAB) {
             sceneTicks++;
-            if (sceneTicks == 9 && found instanceof DialogueNpc demon && demon.isAlive()) {
+            if (sceneTicks >= 9 && found instanceof DialogueNpc demon && demon.isAlive()) {
+                ServerPlayer watching = sceneViewer(server);
+                if (watching == null || !isVisibleTo(watching, demon) || !isVisibleTo(watching, this)) {
+                    if (sceneTicks >= 100) beginReturnToThrone();
+                    return;
+                }
                 // Cut only a narrow spear channel through the PixelGore body. The lethal
                 // generic-kill source is classified as NONE by PixelGore, so it adds no second,
                 // damage-scaled crater or broad wound on top of the deliberate stab.
@@ -593,7 +603,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                     SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.1F, 0.72F);
                 server.sendParticles(ParticleTypes.CRIT, demon.getX(), demon.getEyeY(), demon.getZ(),
                     12, 0.18D, 0.16D, 0.18D, 0.05D);
-                if (startThroneKillCutscene(server)) return;
+                ServerPlayer viewer = sceneViewer(server);
+                if (viewer != null && viewer.gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SURVIVAL) {
+                    viewer.getPersistentData().putLong(THRONE_COOLDOWN, server.getGameTime() + SURVIVAL_COOLDOWN);
+                }
             }
             if (sceneTicks >= 24) beginReturnToThrone();
             return;
@@ -601,7 +614,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         if (sceneStage == ThroneSceneStage.CUTSCENE) {
             sceneTicks++;
-            if (sceneTicks >= Cutscene.DURATION_TICKS) beginReturnToThrone();
+            beginReturnToThrone();
             return;
         }
 
@@ -611,30 +624,28 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 return;
             }
             Vec3 destination = Vec3.atBottomCenterOf(thronePosition);
-            if (distanceToSqr(destination) <= 2.25D) {
+            if (distanceToSqr(destination) <= 2.25D || sceneTicks >= 240) {
                 getNavigation().stop();
                 setPos(destination.x, destination.y, destination.z);
                 setYRot(throneYaw);
                 setYBodyRot(throneYaw);
                 setYHeadRot(throneYaw);
                 finishThroneScene();
-            } else if (!getNavigation().isInProgress() || sceneTicks++ % 20 == 0) {
+            } else if (++sceneTicks % 20 == 0) {
                 getNavigation().moveTo(destination.x, destination.y, destination.z, CUTSCENE_NAV_SPEED);
             }
         }
     }
 
-    private boolean startThroneKillCutscene(ServerLevel server) {
-        if (activeSceneViewerUuid == null) return false;
-        ServerPlayer viewer = server.getServer().getPlayerList().getPlayer(activeSceneViewerUuid);
-        if (viewer == null || viewer.serverLevel() != server || !viewer.isAlive() || viewer.isSpectator()) {
-            return false;
-        }
+    private ServerPlayer sceneViewer(ServerLevel server) {
+        if (activeSceneViewerUuid == null) return null;
+        ServerPlayer player = server.getServer().getPlayerList().getPlayer(activeSceneViewerUuid);
+        return player != null && player.serverLevel() == server && player.isAlive() && !player.isSpectator() ? player : null;
+    }
 
-        Cutscene.start(viewer, Cutscene.Type.WIGGLYPAINT);
-        sceneStage = ThroneSceneStage.CUTSCENE;
-        sceneTicks = 0;
-        return true;
+    private static boolean isVisibleTo(ServerPlayer viewer, Entity target) {
+        Vec3 direction = target.getEyePosition().subtract(viewer.getEyePosition()).normalize();
+        return viewer.getViewVector(1.0F).dot(direction) >= 0.35D && viewer.hasLineOfSight(target);
     }
 
     private void faceEntity(Entity target) {
@@ -658,8 +669,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         sceneStage = ThroneSceneStage.IDLE;
         sceneTicks = 0;
         setMovementSpeed(PLAYER_WALK_SPEED);
-        if (activeSceneViewerUuid != null && sceneDemonUuid != null) throneSeenPlayers.add(activeSceneViewerUuid);
-        sceneDemonUuid = null;
+        if (level() instanceof ServerLevel server
+            && sceneDemonUuid != null && !(server.getEntity(sceneDemonUuid) instanceof DialogueNpc demon && demon.isAlive())) {
+            sceneDemonUuid = null;
+        }
         activeSceneViewerUuid = null;
         setThroneSeated(true);
         setSprinting(false);

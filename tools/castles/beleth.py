@@ -422,7 +422,11 @@ def royal_salon(b):
     for x in (3, 9):
         b.set(x, 23, 61, GLOW)
         b.set(x, 24, 61, "candle[candles=3,lit=true]")
-    b.entity(6.5, 24, 64.5, "kingsrequiem:beleth", yaw=180, PersistenceRequired=True)
+    b.set(6, 23, 65, RED)
+    b.fill(5, 24, 66, 7, 27, 66, GREEN)
+    b.set(5, 24, 65, PATINA)
+    b.set(7, 24, 65, PATINA)
+    b.entity(6.5, 24, 65.5, "kingsrequiem:beleth", yaw=180, PersistenceRequired=True, NpcDuty="throne")
 
     for x in (-10, 17):
         for sx in range(-2, 3):

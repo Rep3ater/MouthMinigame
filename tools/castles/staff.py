@@ -16,13 +16,13 @@ GUARDS = {
 }
 
 MAIDS = {
-    'asmoday': [('maid', (17, 1, 58), 'laundry'), ('maid_masculino', (-18, 1, 33), 'cleaning'),
+    'asmoday': [('maid', (17, 1, 58), 'laundry'), ('maid_masculino', (-18, 1, 33), 'archive'),
                 ('maid', (-25, 1, 47), 'cleaning')],
-    'purson': [('maid_female_purson', (16, 6, 35), 'cleaning'), ('maid_male_purson', (60, 6, 34), 'laundry'),
+    'purson': [('maid_female_purson', (16, 6, 35), 'archive'), ('maid_male_purson', (60, 6, 34), 'laundry'),
                ('maid_female_purson', (17, 1, 16), 'cleaning')],
     'beleth': [('maid_bethany_fem', (-14, 1, 60), 'bar'), ('maid_masc_beth', (7, 23, 58), 'bar'),
                ('maid_bethany_fem', (21, 1, 22), 'laundry')],
-    'baal': [('maid_female_baal', (22, 11, 54), 'cleaning'), ('maid_male_baal', (19, 5, 32), 'cleaning'),
+    'baal': [('maid_female_baal', (22, 11, 54), 'archive'), ('maid_male_baal', (19, 5, 32), 'garden'),
              ('maid_female_baal', (-22, 11, 55), 'laundry')],
     'gothic': [('maid', (17, 1, 16), 'cleaning'), ('maid_masculino', (55, 1, 16), 'laundry'),
                ('maid_bethany_fem', (39, 1, 17), 'cleaning')],
@@ -47,11 +47,13 @@ def populate(castle, name):
     imported = json.loads(IMPORTED_ROSTER.read_text(encoding='utf-8')).get(name, []) if IMPORTED_ROSTER.is_file() else []
     for index, pos in enumerate(posts):
         guard_skin = skin
-        if index:
-            if index <= len(imported):
-                guard_skin = imported[index - 1]['texture']
-            elif name != 'gothic':
-                guard_skin = f'demons/{name}_{index}'
+        if index == len(posts) - 1 and imported:
+            guard_skin = imported[0]['texture']
         spawn('knight', guard_skin, pos, 'guard')
     for skin, pos, duty in MAIDS[name]:
         spawn('maid', skin, pos, duty)
+
+    if name == 'asmoday':
+        # The castle king is seated in the audience hall, separate from the finale summon.
+        castle.entity(0.5, 4, 71.5, 'kingsrequiem:asmoday', yaw=180,
+                      PersistenceRequired=True, ThroneSeated=True)

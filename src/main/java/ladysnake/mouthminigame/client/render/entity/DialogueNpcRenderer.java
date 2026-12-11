@@ -49,6 +49,7 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
             public void setupAnim(DialogueNpc npc, float walk, float speed, float age, float yaw, float pitch) {
                 // These models are reused for every NPC of the same arm width.
                 for (ModelPart part : animatedParts) part.resetPose();
+                riding |= npc.getPose() == net.minecraft.world.entity.Pose.SITTING;
                 super.setupAnim(npc, walk, speed, age, yaw, pitch);
                 switch (npc.gesture()) {
                     case NOD -> head.xRot += Mth.sin(age * 0.55F) * 0.16F;
@@ -69,6 +70,20 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
                     case SWEEP -> play(npc, "maid_sweep", age, speed);
                     case LAUNDRY -> play(npc, "cleaning_clothes", age, speed);
                     case GUARD -> play(npc, "knight_guard", age, speed);
+                    case INVENTORY -> {
+                        head.xRot = 0.42F;
+                        rightArm.xRot = -1.12F + Mth.sin(age * 0.31F) * 0.09F;
+                        rightArm.yRot = -0.29F;
+                        leftArm.xRot = -0.83F;
+                        leftArm.yRot = 0.31F;
+                    }
+                    case TEND -> {
+                        float reach = (1 + Mth.sin(age * 0.18F)) * 0.5F;
+                        head.xRot = 0.30F + reach * 0.22F;
+                        body.xRot = reach * 0.18F;
+                        rightArm.xRot = -0.37F - reach * 0.78F;
+                        rightArm.zRot = -reach * 0.48F;
+                    }
                     case SERVE -> {
                         float tick = npc.gestureAge() + age - npc.tickCount;
                         float raise = Mth.clamp(tick / 10.0F, 0, 1) * Mth.clamp((DialogueNpc.SERVE_TICKS - tick) / 12.0F, 0, 1);
@@ -145,9 +160,12 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
                        MultiBufferSource buffers, int light) {
         var previous = model;
         model = NpcSkins.resolve(npc, texture, fallbackSlim).slim() ? slimModel : wideModel;
+        pose.pushPose();
+        if (npc.getPose() == net.minecraft.world.entity.Pose.SITTING) pose.translate(0, -0.60D, 0);
         try {
             super.render(npc, yaw, partialTick, pose, buffers, light);
         } finally {
+            pose.popPose();
             model = previous;
         }
     }
