@@ -87,10 +87,7 @@ public final class AsmodayArtifacts {
     }
 
     public static AsmodayEntity findSleepingAsmoday(Player player) {
-        if (player == null || player.level().isClientSide() && player.level().isClientSide()) {
-            // Client levels may still validate the use animation against their tracked entity.
-            if (player == null) return null;
-        }
+        if (player == null) return null;
         AABB bounds = player.getBoundingBox().inflate(EATING_RANGE);
         return player.level().getEntitiesOfClass(
             AsmodayEntity.class,
