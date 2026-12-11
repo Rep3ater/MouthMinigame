@@ -64,6 +64,7 @@ public final class MouthMinigameMod {
         modEventBus.addListener(MouthMinigameMod::onEntityAttributes);
 
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onServerTick);
+        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.entity.AsmodayArtifacts::onPlayerClone);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerLogout);
@@ -103,6 +104,9 @@ public final class MouthMinigameMod {
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MouthItems.BAALS_MACE.get());
             event.accept(MouthItems.ASMODAYS_SPEAR.get());
+            event.accept(MouthItems.LAMBS_SKIN.get());
+            event.accept(MouthItems.BULL_EYES.get());
+            event.accept(MouthItems.ASMODAY_EYES.get());
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(MouthItems.TRUMPET.get());
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {

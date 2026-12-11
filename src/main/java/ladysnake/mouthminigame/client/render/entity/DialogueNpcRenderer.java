@@ -122,6 +122,7 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
                         leftArm.xRot = 0.20F;
                         body.xRot = 0.04F;
                     }
+                    case SLEEP -> play(npc, "asmoday_sleep", age, speed);
                     default -> { }
                 }
                 hat.copyFrom(head);

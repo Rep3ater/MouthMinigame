@@ -32,8 +32,29 @@ import java.util.List;
  */
 public class CutsceneScreen extends Screen {
     private static final Logger LOGGER = LoggerFactory.getLogger(CutsceneScreen.class);
-    private static final int FRAME_COUNT = 3;
+    // The sheep and bull sequences support five authored frames. The repository currently
+    // supplies frames 0-2, so missing 3-4 fall back to a ping-pong pass until the art is added.
+    private static final int[] FIVE_FRAME_SOURCE = {0, 1, 2, 3, 4};
+    private static final int[] THREE_FRAME_FALLBACK = {0, 1, 2, 1, 0};
     private static final int FRAME_TICKS = 2;
+
+    private int frameCount() {
+        return this.type == Cutscene.Type.SHEEP || this.type == Cutscene.Type.BULL
+            ? FIVE_FRAME_SOURCE.length : 3;
+    }
+
+    private int currentSourceFrame() {
+        if (this.type != Cutscene.Type.SHEEP && this.type != Cutscene.Type.BULL) return this.frame;
+        int candidate = FIVE_FRAME_SOURCE[this.frame];
+        if (candidate <= 2) return candidate;
+
+        String folder = this.type.name().toLowerCase(java.util.Locale.ROOT);
+        ResourceLocation requested = MouthMinigameMod.id(
+            "textures/cutscene/" + folder + "/frame_" + candidate + ".png"
+        );
+        return this.minecraft.getResourceManager().getResource(requested).isPresent()
+            ? candidate : THREE_FRAME_FALLBACK[this.frame];
+    }
     private static final int DURATION_TICKS = Cutscene.DURATION_TICKS;
     private static final int IMAGE_WIDTH = 355;
     private static final int IMAGE_HEIGHT = 261;
@@ -85,7 +106,7 @@ public class CutsceneScreen extends Screen {
 
         String folder = this.type.name().toLowerCase(java.util.Locale.ROOT);
         ResourceLocation texture = MouthMinigameMod.id(
-            "textures/cutscene/" + folder + "/frame_" + this.frame + ".png");
+            "textures/cutscene/" + folder + "/frame_" + currentSourceFrame() + ".png");
 
         float scale = Math.min(this.width / (float) IMAGE_WIDTH, this.height / (float) IMAGE_HEIGHT);
         int width = Math.max(1, Math.round(IMAGE_WIDTH * scale));
@@ -123,7 +144,7 @@ public class CutsceneScreen extends Screen {
             this.frameTimer++;
             if (this.frameTimer >= FRAME_TICKS) {
                 this.frameTimer = 0;
-                this.frame = (this.frame + 1) % FRAME_COUNT;
+                this.frame = (this.frame + 1) % frameCount();
             }
         }
 

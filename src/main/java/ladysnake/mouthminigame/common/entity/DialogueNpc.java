@@ -73,8 +73,10 @@ public class DialogueNpc extends PathfinderMob {
     private String duty = "";
     private ItemStack workItem = ItemStack.EMPTY;
     private ItemStack previousItem = ItemStack.EMPTY;
+    private int nextCastleScan;
+    private boolean castlePursuit;
 
-    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG }
+    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG, SLEEP }
     public static final int SERVE_TICKS = 64;
 
     public DialogueNpc(EntityType<? extends DialogueNpc> type, Level level) {
@@ -173,7 +175,21 @@ public class DialogueNpc extends PathfinderMob {
         rememberHome();
         if (isKnight()) {
             if (getMainHandItem().isEmpty()) setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
-            if (getTarget() != null && !shouldIntercept(getTarget())) setTarget(null);
+            if (!server.isDay() && tickCount >= nextCastleScan) {
+                nextCastleScan = tickCount + 5;
+                Player intruder = CastleSecurity.findVisibleIntruder(this, 18.0D);
+                if (intruder != null && intruder != getTarget() && shouldIntercept(intruder)) {
+                    CastleSecurity.alertNearbyGuards(this, intruder);
+                }
+            }
+            if (getTarget() != null && !shouldIntercept(getTarget())) {
+                setTarget(null);
+                castlePursuit = false;
+                restrictTo(homePosition(), GUARD_RADIUS);
+            } else if (getTarget() == null && castlePursuit) {
+                castlePursuit = false;
+                restrictTo(homePosition(), GUARD_RADIUS);
+            }
             boolean holdingPost = !DialogueNetworking.isSpeaking(this) && !getNavigation().isInProgress()
                 && isAtPost();
             boolean guarding = getTarget() != null || holdingPost;
@@ -224,7 +240,7 @@ public class DialogueNpc extends PathfinderMob {
         getPersistentData().putInt(HOME_Y, home.getY());
         getPersistentData().putInt(HOME_Z, home.getZ());
         if (!getPersistentData().contains(HOME_YAW)) getPersistentData().putFloat(HOME_YAW, getYRot());
-        restrictTo(home, isKnight() ? GUARD_RADIUS : 10);
+        restrictTo(home, isKnight() ? (castlePursuit ? 96 : GUARD_RADIUS) : 10);
     }
 
     private boolean isMaid() {
@@ -236,7 +252,23 @@ public class DialogueNpc extends PathfinderMob {
     }
 
     private boolean shouldIntercept(LivingEntity enemy) {
-        return enemy.isAlive() && !(enemy instanceof Creeper) && homePosition().closerToCenterThan(enemy.position(), GUARD_RADIUS);
+        if (!enemy.isAlive()) return false;
+        if (enemy instanceof Player player) {
+            return isKnight() && CastleSecurity.isNight(level())
+                && !CastleSecurity.isHidden(player)
+                && homePosition().closerToCenterThan(enemy.position(), 96.0D);
+        }
+        return !(enemy instanceof Creeper)
+            && homePosition().closerToCenterThan(enemy.position(), GUARD_RADIUS);
+    }
+
+    /** Called by a maid or a fellow guard after a confirmed night-time sighting. */
+    void receiveCastleAlarm(Player intruder) {
+        if (!isKnight() || !shouldIntercept(intruder)) return;
+        castlePursuit = true;
+        restrictTo(homePosition(), 96);
+        setTarget(intruder);
+        if (gesture() == Gesture.IDLE) startGesture(Gesture.GUARD, 0);
     }
 
     @Override
@@ -262,14 +294,31 @@ public class DialogueNpc extends PathfinderMob {
 
         if (isKnight()) {
             targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Monster.class, 10, true, true, this::shouldIntercept));
-            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, false));
+            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, false) {
+                @Override
+                public void tick() {
+                    super.tick();
+                    LivingEntity target = getTarget();
+                    if (target instanceof Player player && CastleSecurity.isNight(level())
+                        && distanceToSqr(player) <= 9.0D) {
+                        // Keep the guard's existing heading at point-blank range. The attack
+                        // still runs, but the head does not visibly snap toward the intruder.
+                        Vec3 facing = getViewVector(1.0F);
+                        Vec3 lookAhead = getEyePosition().add(facing.scale(4.0D));
+                        getLookControl().setLookAt(
+                            lookAhead.x, lookAhead.y, lookAhead.z, 30.0F, 30.0F
+                        );
+                    }
+                }
+            });
             goalSelector.addGoal(3, new ReturnHomeGoal(this, false));
         } else if (isMaid()) {
-            goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 6, 1.0D, 1.0D));
-            goalSelector.addGoal(2, new MaidCorpseCleanupGoal(this));
-            goalSelector.addGoal(3, new ReturnHomeGoal(this, true));
-            goalSelector.addGoal(4, new MaidBrushGoal(this));
-            goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0D, 100) {
+            goalSelector.addGoal(1, new MaidAlarmGoal(this));
+            goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Monster.class, 6, 1.0D, 1.0D));
+            goalSelector.addGoal(3, new MaidCorpseCleanupGoal(this));
+            goalSelector.addGoal(4, new ReturnHomeGoal(this, true));
+            goalSelector.addGoal(5, new MaidBrushGoal(this));
+            goalSelector.addGoal(6, new RandomStrollGoal(this, 1.0D, 100) {
                 @Override public boolean canUse() {
                     return level().isDay() && !duty.equals("bar") && !DialogueNetworking.isSpeaking(DialogueNpc.this) && super.canUse();
                 }
@@ -279,8 +328,117 @@ public class DialogueNpc extends PathfinderMob {
             });
         }
 
-        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));
-        goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8) {
+            private boolean closeNightPlayer() {
+                return CastleSecurity.isNight(level())
+                    && !level().getEntitiesOfClass(
+                        Player.class, getBoundingBox().inflate(3.0D),
+                        player -> player.isAlive() && !player.isSpectator()
+                    ).isEmpty();
+            }
+
+            @Override
+            public boolean canUse() {
+                return !closeNightPlayer() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !closeNightPlayer() && super.canContinueToUse();
+            }
+        });
+        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+    }
+
+    /**
+     * A maid does not fight intruders. She walks at her ordinary 0.10 movement speed to the
+     * nearest guard post, then raises the castle alarm. The guards handle pursuit and combat.
+     */
+    private static final class MaidAlarmGoal extends Goal {
+        private final DialogueNpc maid;
+        private final int scanInterval = 10;
+        private int nextScan;
+        private int nextAlarm;
+        private int ticks;
+        private Player intruder;
+        private DialogueNpc guard;
+        private boolean alerted;
+
+        private MaidAlarmGoal(DialogueNpc maid) {
+            this.maid = maid;
+            setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!maid.isMaid() || !CastleSecurity.isNight(maid.level())
+                || DialogueNetworking.isSpeaking(maid) || maid.tickCount < nextScan
+                || maid.tickCount < nextAlarm) {
+                return false;
+            }
+            nextScan = maid.tickCount + scanInterval;
+            intruder = CastleSecurity.findVisibleIntruder(maid, 14.0D);
+            if (intruder == null || !(maid.level() instanceof ServerLevel server)) return false;
+
+            guard = server.getEntitiesOfClass(
+                DialogueNpc.class, maid.getBoundingBox().inflate(40.0D),
+                candidate -> candidate.isAlive() && candidate.getType() == MouthEntities.KNIGHT.get()
+            ).stream().min(java.util.Comparator.comparingDouble(maid::distanceToSqr)).orElse(null);
+            if (guard == null) return false;
+            ticks = 0;
+            alerted = false;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !alerted && intruder != null && intruder.isAlive()
+                && !CastleSecurity.isHidden(intruder)
+                && CastleSecurity.isNight(maid.level())
+                && guard != null && guard.isAlive() && maid.isAlive()
+                && ticks < 240;
+        }
+
+        @Override
+        public void start() {
+            maid.setTarget(null);
+            nextAlarm = maid.tickCount + 200;
+            maid.restrictTo(maid.homePosition(), 48);
+            maid.getNavigation().moveTo(guard, 1.0D);
+            maid.startGesture(Gesture.POINT, 12);
+        }
+
+        @Override
+        public void tick() {
+            ticks++;
+            if (intruder == null || guard == null) return;
+            maid.getLookControl().setLookAt(guard, 30.0F, 30.0F);
+            if (maid.distanceToSqr(guard) <= 4.0D) {
+                CastleSecurity.alertNearbyGuards(maid, intruder);
+                alerted = true;
+                maid.getNavigation().stop();
+                return;
+            }
+            if (maid.getNavigation().isDone() || ticks % 20 == 0) {
+                maid.getNavigation().moveTo(guard, 1.0D);
+            }
+        }
+
+        @Override
+        public void stop() {
+            maid.getNavigation().stop();
+            maid.restrictTo(maid.homePosition(), 10);
+            if (maid.gesture() == Gesture.POINT) maid.startGesture(Gesture.IDLE, 0);
+            intruder = null;
+            guard = null;
+            alerted = false;
+            ticks = 0;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
     }
 
     private static final class ReturnHomeGoal extends Goal {
