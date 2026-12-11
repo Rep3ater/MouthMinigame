@@ -399,6 +399,7 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public void start() {
             maid.setTarget(null);
+            maid.restrictTo(maid.homePosition(), 48);
             maid.getNavigation().moveTo(guard, 1.0D);
             maid.startGesture(Gesture.POINT, 12);
         }
@@ -422,6 +423,7 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public void stop() {
             maid.getNavigation().stop();
+            maid.restrictTo(maid.homePosition(), 10);
             if (maid.gesture() == Gesture.POINT) maid.startGesture(Gesture.IDLE, 0);
             intruder = null;
             guard = null;
