@@ -171,6 +171,17 @@ public final class PixelGoreCompat {
         return cleaned;
     }
 
+    /** Stops the corpse's own fresh-blood drips while it is being cleaned. */
+    public static void stopRemainsBleeding(Entity remains) {
+        if (REMAINS_BLEED_TICKS == null || remains == null || remains.isRemoved()
+            || REMAINS_CLASS == null || !REMAINS_CLASS.isInstance(remains)) return;
+        try {
+            REMAINS_BLEED_TICKS.setInt(remains, 0);
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // Not every PixelGore build exposes the drip timer.
+        }
+    }
+
     /** Drops the remains' stored vanilla loot before its voxel structure starts dissolving. */
     public static void dropLoot(Entity remains) {
         if (!isAvailable() || remains == null || remains.isRemoved()
