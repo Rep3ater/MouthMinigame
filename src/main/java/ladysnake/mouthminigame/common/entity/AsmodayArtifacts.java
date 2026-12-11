@@ -80,7 +80,6 @@ public final class AsmodayArtifacts {
             AsmodayEntity asmoday = findSleepingAsmoday(player);
             if (asmoday != null) {
                 asmoday.setWeakened(true);
-                asmoday.setGlowingTag(true);
                 if (player.serverLevel() != null) {
                     player.serverLevel().sendParticles(
                         ParticleTypes.WITCH,
