@@ -1,0 +1,9 @@
+{
+  "type": "kingsrequiem:castle",
+  "biomes": "#kingsrequiem:has_structure/gothic_castle",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "template": "kingsrequiem:gothic_castle",
+  "ground_offset": 12,
+  "entrance": [30, 13, 0]
+}

@@ -15,6 +15,10 @@
     {
       "structure": "kingsrequiem:baal_castle",
       "weight": 1
+    },
+    {
+      "structure": "kingsrequiem:gothic_castle",
+      "weight": 1
     }
   ],
   "placement": {
