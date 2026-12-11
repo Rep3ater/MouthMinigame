@@ -1,5 +1,7 @@
 package ladysnake.mouthminigame.common.entity;
 
+import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.block.MouthBlocks;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -69,6 +72,14 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private BlockPos thronePosition;
     private float throneYaw;
     private boolean restoreFinaleAfterThroneScene;
+
+    private static final double PLAYER_WALK_SPEED = 0.10D;
+    private static final double CUTSCENE_WALK_SPEED = 0.075D;
+
+    private void setMovementSpeed(double speed) {
+        var movement = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (movement != null) movement.setBaseValue(speed);
+    }
 
     public AsmodayEntity(EntityType<? extends AsmodayEntity> type, Level level) {
         super(type, level);
@@ -261,10 +272,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         }
         throneSeated = false;
         if (isPassenger()) stopRiding();
+        setMovementSpeed(CUTSCENE_WALK_SPEED);
 
-        Vec3 forward = new Vec3(-Mth.sin(getYRot() * Mth.DEG_TO_RAD), 0.0D,
-            Mth.cos(getYRot() * Mth.DEG_TO_RAD));
-        BlockPos spawn = findHallSpawn(server, forward);
+        Vec3 towardBall = findCrystalBallDirection(server);
+        BlockPos spawn = findHallSpawn(server, towardBall);
         DialogueNpc demon = MouthEntities.THRONE_DEMON.get().create(server);
         if (demon == null || spawn == null) {
             sceneStage = ThroneSceneStage.RETURN;
@@ -272,7 +283,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             return;
         }
 
-        demon.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, getYRot() + 180.0F, 0.0F);
+        int demonVariant = 1 + getRandom().nextInt(4);
+        demon.setSkin(MouthMinigameMod.id("textures/entity/fresh_moves/demons/asmoday_" + demonVariant + ".png"));
+        float demonYaw = (float) (Math.atan2(towardBall.x, -towardBall.z) * (180.0D / Math.PI));
+        demon.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, demonYaw, 0.0F);
         demon.setNoAi(true);
         demon.setPersistenceRequired();
         demon.startGesture(Gesture.TREMBLE, 600);
@@ -285,9 +299,51 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
         startGesture(Gesture.SPEAR_WALK, 0);
-        getNavigation().moveTo(demon, 1.15D);
+        getNavigation().moveTo(demon, 1.0D);
         sceneStage = ThroneSceneStage.APPROACH;
         sceneTicks = 0;
+    }
+
+    /**
+     * The crystal ball marks the execution side of the throne hall. Use its actual block
+     * position rather than entity yaw, which may be reversed by the throne structure rotation.
+     */
+    private Vec3 findCrystalBallDirection(ServerLevel server) {
+        BlockPos origin = thronePosition == null ? blockPosition() : thronePosition;
+        Vec3 originCenter = Vec3.atCenterOf(origin);
+        BlockPos nearestBall = null;
+        double nearestDistance = Double.MAX_VALUE;
+        final int horizontalRadius = 80;
+        final int verticalRadius = 24;
+
+        for (int dx = -horizontalRadius; dx <= horizontalRadius; dx++) {
+            for (int dz = -horizontalRadius; dz <= horizontalRadius; dz++) {
+                if (dx * dx + dz * dz > horizontalRadius * horizontalRadius) continue;
+                int x = origin.getX() + dx;
+                int z = origin.getZ() + dz;
+                if (!server.hasChunkAt(new BlockPos(x, origin.getY(), z))) continue;
+                for (int y = origin.getY() - verticalRadius; y <= origin.getY() + verticalRadius; y++) {
+                    BlockPos candidate = new BlockPos(x, y, z);
+                    if (!server.getBlockState(candidate).is(MouthBlocks.CRISTAL_BALL.get())) continue;
+                    double distance = originCenter.distanceToSqr(Vec3.atCenterOf(candidate));
+                    if (distance < nearestDistance) {
+                        nearestDistance = distance;
+                        nearestBall = candidate;
+                    }
+                }
+            }
+        }
+
+        if (nearestBall != null) {
+            Vec3 direction = Vec3.atCenterOf(nearestBall).subtract(originCenter);
+            direction = new Vec3(direction.x, 0.0D, direction.z);
+            if (direction.lengthSqr() > 1.0E-4D) return direction.normalize();
+        }
+
+        // Custom halls without the ball use the opposite of the old yaw-derived direction.
+        Vec3 fallback = new Vec3(Mth.sin(throneYaw * Mth.DEG_TO_RAD), 0.0D,
+            -Mth.cos(throneYaw * Mth.DEG_TO_RAD));
+        return fallback.lengthSqr() > 1.0E-4D ? fallback.normalize() : new Vec3(0.0D, 0.0D, -1.0D);
     }
 
     private BlockPos findHallSpawn(ServerLevel server, Vec3 forward) {
@@ -353,7 +409,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 return;
             }
             if (!getNavigation().isInProgress() || sceneTicks % 20 == 0) {
-                getNavigation().moveTo(demon, 1.15D);
+                getNavigation().moveTo(demon, 1.0D);
             }
             if (sceneTicks > 300) beginReturnToThrone();
             return;
@@ -412,6 +468,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private void finishThroneScene() {
         sceneStage = ThroneSceneStage.IDLE;
         sceneTicks = 0;
+        setMovementSpeed(PLAYER_WALK_SPEED);
         if (activeSceneViewerUuid != null && sceneDemonUuid != null) throneSeenPlayers.add(activeSceneViewerUuid);
         sceneDemonUuid = null;
         activeSceneViewerUuid = null;
