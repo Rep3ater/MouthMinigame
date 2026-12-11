@@ -1,7 +1,3 @@
-/place structure kingsrequiem:purson_castle
-/tick rate 400
-/time set day
-/tick rate 40
 /place structure kingsrequiem:asmoday_castle
 /tick rate 400
 /place structure kingsrequiem:beleth_castle
@@ -48,3 +44,7 @@
 /time set day
 /place template kingsrequiem:gothic_castle ~ ~-13 ~
 /place template kingsrequiem:beleth_castle ~ ~-13 ~
+/place template kingsrequiem:asmoday_castle ~ ~-13 ~
+/summon kingsrequiem:asmoday
+/asmodeus throne @e[type=kingsrequiem:asmoday,limit=1,sort=nearest] true
+/summon kingsrequiem:maid ~2 ~ ~
