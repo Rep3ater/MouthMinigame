@@ -3,6 +3,7 @@ package ladysnake.mouthminigame.common.entity;
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
+import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
 import net.minecraft.core.BlockPos;
@@ -51,7 +52,12 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         SynchedEntityData.defineId(AsmodayEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> HOLD_OUT =
         SynchedEntityData.defineId(AsmodayEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> SLEEPING =
+        SynchedEntityData.defineId(AsmodayEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> WEAKENED =
+        SynchedEntityData.defineId(AsmodayEntity.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation SQUIRM = RawAnimation.begin().thenLoop("squirm");
+    private static final RawAnimation SLEEP = RawAnimation.begin().thenPlayAndHold("sleep");
     private static final RawAnimation EXTEND = RawAnimation.begin().thenPlayAndHold("hold_out");
     private final AnimatableInstanceCache animations = new SingletonAnimatableInstanceCache(this);
 
@@ -100,8 +106,52 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     public void setFinaleForm(boolean value) {
         entityData.set(FINALE, value);
-        setNoAi(value);
+        if (!isSleeping()) setNoAi(value);
         setNoGravity(value);
+    }
+
+    public boolean isSleeping() {
+        return entityData.get(SLEEPING);
+    }
+
+    public void setSleeping(boolean value) {
+        entityData.set(SLEEPING, value);
+        if (sceneStage == ThroneSceneStage.IDLE && !isFinaleForm()) setNoAi(value);
+        if (value) {
+            getNavigation().stop();
+            setTarget(null);
+        }
+    }
+
+    public boolean isWeakened() {
+        return entityData.get(WEAKENED);
+    }
+
+    public void setWeakened(boolean value) {
+        entityData.set(WEAKENED, value);
+        setGlowingTag(value);
+    }
+
+    private InteractionResult tryStartWeakenedEncounter(Player player, InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer serverPlayer)
+            || !isWeakened() || !AsmodayArtifacts.hasAll(serverPlayer)
+            || !(level() instanceof ServerLevel server)) {
+            return InteractionResult.PASS;
+        }
+
+        // The arena sequence is deliberately started directly rather than dispatched through
+        // Brigadier: normal players do not have permission level 2, but this encounter is earned
+        // by the three artifacts and should not require operator privileges.
+        serverPlayer.teleportTo(server, serverPlayer.getX(), -60.0D, serverPlayer.getZ(),
+            serverPlayer.getYRot(), serverPlayer.getXRot());
+        if (!AsmodaySequence.start(serverPlayer.createCommandSourceStack(), serverPlayer)) {
+            serverPlayer.displayClientMessage(
+                Component.literal("The Asmoday challenge could not be prepared here."),
+                false
+            );
+            return InteractionResult.FAIL;
+        }
+        return InteractionResult.CONSUME;
     }
 
     /**
@@ -134,6 +184,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     @Override
     public InteractionResult interactAt(Player player, Vec3 hit, InteractionHand hand) {
+        InteractionResult encounter = tryStartWeakenedEncounter(player, hand);
+        if (encounter.consumesAction()) return encounter;
         if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
             if (!level().isClientSide()) {
                 setThroneSeated(!isThroneSeated());
@@ -158,6 +210,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.defineSynchedData(builder);
         builder.define(FINALE, false);
         builder.define(HOLD_OUT, false);
+        builder.define(SLEEPING, false);
+        builder.define(WEAKENED, false);
     }
 
     @Override
@@ -165,6 +219,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("FinaleForm", isFinaleForm());
         tag.putBoolean("HoldOut", entityData.get(HOLD_OUT));
+        tag.putBoolean("Sleeping", isSleeping());
+        tag.putBoolean("Weakened", isWeakened());
         tag.putBoolean(THRONE_SEATED_TAG, throneSeated);
         tag.putBoolean(THRONE_RESTORE_FINALE_TAG, restoreFinaleAfterThroneScene);
         tag.putInt(THRONE_STAGE_TAG, sceneStage.ordinal());
@@ -190,6 +246,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
+        setWeakened(tag.getBoolean("Weakened"));
+        setSleeping(tag.getBoolean("Sleeping"));
         throneSeated = tag.getBoolean(THRONE_SEATED_TAG);
         restoreFinaleAfterThroneScene = tag.getBoolean(THRONE_RESTORE_FINALE_TAG);
         sceneStage = ThroneSceneStage.values()[Mth.clamp(tag.getInt(THRONE_STAGE_TAG), 0, ThroneSceneStage.values().length - 1)];
@@ -247,6 +305,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     @Override
     public void aiStep() {
+        if (level() instanceof ServerLevel server) {
+            boolean shouldSleep = !server.isDay() && !isFinaleForm()
+                && sceneStage == ThroneSceneStage.IDLE;
+            if (isSleeping() != shouldSleep) setSleeping(shouldSleep);
+        }
         super.aiStep();
         if (!(level() instanceof ServerLevel server)) return;
 
@@ -271,6 +334,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     }
 
     private void startThroneScene(ServerLevel server, ServerPlayer viewer) {
+        setSleeping(false);
         restoreFinaleAfterThroneScene = isFinaleForm();
         if (restoreFinaleAfterThroneScene) setFinaleForm(false);
         setPose(Pose.STANDING);
@@ -552,7 +616,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
         registrar.add(new AnimationController<>(this, "asmoday", 2,
-            state -> state.setAndContinue(entityData.get(HOLD_OUT) ? EXTEND : SQUIRM)));
+            state -> state.setAndContinue(isSleeping() ? SLEEP
+                : entityData.get(HOLD_OUT) ? EXTEND : SQUIRM)));
     }
 
     @Override
