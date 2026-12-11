@@ -403,7 +403,7 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public boolean canContinueToUse() {
             return remains != null
-                && !remains.isRemoved()
+                && PixelGoreCompat.isCleanableRemains(remains)
                 && !DialogueNetworking.isSpeaking(maid)
                 && maid.level().isDay()
                 && maid.isAlive();
@@ -432,7 +432,7 @@ public class DialogueNpc extends PathfinderMob {
 
         @Override
         public void tick() {
-            if (remains == null || remains.isRemoved()) {
+            if (remains == null || !PixelGoreCompat.isCleanableRemains(remains)) {
                 stop();
                 return;
             }
