@@ -74,6 +74,7 @@ public class DialogueNpc extends PathfinderMob {
     private ItemStack workItem = ItemStack.EMPTY;
     private ItemStack previousItem = ItemStack.EMPTY;
     private int nextCastleScan;
+    private boolean castlePursuit;
 
     public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG, SLEEP }
     public static final int SERVE_TICKS = 64;
@@ -181,7 +182,14 @@ public class DialogueNpc extends PathfinderMob {
                     CastleSecurity.alertNearbyGuards(this, intruder);
                 }
             }
-            if (getTarget() != null && !shouldIntercept(getTarget())) setTarget(null);
+            if (getTarget() != null && !shouldIntercept(getTarget())) {
+                setTarget(null);
+                castlePursuit = false;
+                restrictTo(homePosition(), GUARD_RADIUS);
+            } else if (getTarget() == null && castlePursuit) {
+                castlePursuit = false;
+                restrictTo(homePosition(), GUARD_RADIUS);
+            }
             boolean holdingPost = !DialogueNetworking.isSpeaking(this) && !getNavigation().isInProgress()
                 && isAtPost();
             boolean guarding = getTarget() != null || holdingPost;
@@ -257,6 +265,8 @@ public class DialogueNpc extends PathfinderMob {
     /** Called by a maid or a fellow guard after a confirmed night-time sighting. */
     void receiveCastleAlarm(Player intruder) {
         if (!isKnight() || !shouldIntercept(intruder)) return;
+        castlePursuit = true;
+        restrictTo(homePosition(), 64);
         setTarget(intruder);
         if (gesture() == Gesture.IDLE) startGesture(Gesture.GUARD, 0);
     }
