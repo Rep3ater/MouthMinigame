@@ -2,6 +2,7 @@ package ladysnake.mouthminigame.common.item;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
+import ladysnake.mouthminigame.common.item.AsmodayArtifactItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -15,6 +16,22 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class MouthItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MouthMinigameMod.MOD_ID);
+
+    public static final DeferredItem<AsmodayArtifactItem> LAMBS_SKIN = ITEMS.register(
+        "lambs_skin",
+        () -> new AsmodayArtifactItem(AsmodayArtifactItem.Artifact.LAMB_SKIN,
+            new Item.Properties().rarity(Rarity.EPIC))
+    );
+    public static final DeferredItem<AsmodayArtifactItem> BULL_EYES = ITEMS.register(
+        "bull_eyes",
+        () -> new AsmodayArtifactItem(AsmodayArtifactItem.Artifact.BULL_EYES,
+            new Item.Properties().rarity(Rarity.EPIC))
+    );
+    public static final DeferredItem<AsmodayArtifactItem> ASMODAY_EYES = ITEMS.register(
+        "asmoday_eyes",
+        () -> new AsmodayArtifactItem(AsmodayArtifactItem.Artifact.ASMODAY_EYES,
+            new Item.Properties().rarity(Rarity.EPIC))
+    );
 
     // Temporary visual item held only while the drinking animation is playing.
     public static final DeferredItem<Item> VODKA_SHOT_IN_HAND = ITEMS.register(
