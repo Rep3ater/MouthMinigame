@@ -25,7 +25,13 @@ public final class Cutscene {
         BULL,
         SHEEP,
         MENINO,
-        WIGGLYPAINT
+        WIGGLYPAINT,
+        SPARE,
+        KILL;
+
+        public boolean usesGif() {
+            return this == WIGGLYPAINT || this == SPARE || this == KILL;
+        }
     }
 
     private static final Map<UUID, Entry> ENTRIES = new HashMap<>();
