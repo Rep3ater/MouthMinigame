@@ -507,6 +507,7 @@ public final class AsmodaySequence {
         }
 
         challenger.moveTo(chosenX, chosenY, chosenZ, yaw + 180.0F, 0.0F);
+        challenger.setPersistenceRequired();
         if (!level.addFreshEntity(challenger)) {
             challenger.discard();
             return;
