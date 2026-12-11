@@ -24,7 +24,8 @@ public final class Cutscene {
     public enum Type {
         BULL,
         SHEEP,
-        MENINO
+        MENINO,
+        WIGGLYPAINT
     }
 
     private static final Map<UUID, Entry> ENTRIES = new HashMap<>();
