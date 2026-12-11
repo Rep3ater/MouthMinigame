@@ -30,6 +30,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -175,7 +176,7 @@ public class DialogueNpc extends PathfinderMob {
         rememberHome();
         if (isKnight()) {
             if (getMainHandItem().isEmpty()) setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
-            if (!server.isDay() && tickCount >= nextCastleScan) {
+            if (tickCount >= nextCastleScan) {
                 nextCastleScan = tickCount + 5;
                 Player intruder = CastleSecurity.findVisibleIntruder(this, 18.0D);
                 if (intruder != null && intruder != getTarget() && shouldIntercept(intruder)) {
@@ -254,9 +255,10 @@ public class DialogueNpc extends PathfinderMob {
     private boolean shouldIntercept(LivingEntity enemy) {
         if (!enemy.isAlive()) return false;
         if (enemy instanceof Player player) {
-            return isKnight() && CastleSecurity.isNight(level())
-                && !CastleSecurity.isHidden(player)
-                && homePosition().closerToCenterThan(enemy.position(), 96.0D);
+            if (!isKnight() || CastleSecurity.isHidden(player)) return false;
+            if (CastleSecurity.isNearAsmoday(player, 12.0D)) return true;
+            return homePosition().closerToCenterThan(enemy.position(), 96.0D)
+                && (CastleSecurity.isNight(level()) || CastleSecurity.isArmed(player));
         }
         return !(enemy instanceof Creeper)
             && homePosition().closerToCenterThan(enemy.position(), GUARD_RADIUS);
@@ -274,6 +276,7 @@ public class DialogueNpc extends PathfinderMob {
     @Override
     public boolean doHurtTarget(Entity target) {
         if (isKnight()) startGesture(Gesture.STRIKE, 10);
+        else if (this instanceof AsmodayEntity) startGesture(Gesture.SPEAR_STAB, 24);
         return super.doHurtTarget(target);
     }
 
@@ -291,6 +294,17 @@ public class DialogueNpc extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+
+        // Any castle NPC who actually sees a drawn weapon joins the defence.
+        targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(
+            this, Player.class, 10, true, true,
+            player -> CastleSecurity.canSeeArmedIntruder(this, player, 32.0D)
+        ));
+        if (!isKnight()) {
+            goalSelector.addGoal(1, new MeleeAttackGoal(
+                this, this instanceof AsmodayEntity ? 1.25D : 1.05D, false
+            ));
+        }
 
         if (isKnight()) {
             targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Monster.class, 10, true, true, this::shouldIntercept));
@@ -371,7 +385,7 @@ public class DialogueNpc extends PathfinderMob {
 
         @Override
         public boolean canUse() {
-            if (!maid.isMaid() || !CastleSecurity.isNight(maid.level())
+            if (!maid.isMaid()
                 || DialogueNetworking.isSpeaking(maid) || maid.tickCount < nextScan
                 || maid.tickCount < nextAlarm) {
                 return false;
@@ -596,6 +610,7 @@ public class DialogueNpc extends PathfinderMob {
             maid.previousItem = maid.getMainHandItem().copy();
             maid.workItem = new ItemStack(Items.BRUSH);
             maid.setItemSlot(EquipmentSlot.MAINHAND, maid.workItem);
+            maid.setPose(Pose.CROUCHING);
             maid.startGesture(Gesture.SWEEP, DISSOLVE_TICKS);
         }
 
@@ -678,6 +693,7 @@ public class DialogueNpc extends PathfinderMob {
         @Override
         public void stop() {
             maid.getNavigation().stop();
+            maid.setPose(Pose.STANDING);
             if (maid.isMaid()) maid.restrictTo(maid.homePosition(), 10);
 
             if (maid.workItem != ItemStack.EMPTY) {
@@ -772,6 +788,7 @@ public class DialogueNpc extends PathfinderMob {
             }
             remaining = laundry ? 92 : 60;
             particleCooldown = 0;
+            maid.setPose(laundry ? Pose.STANDING : Pose.CROUCHING);
             maid.startGesture(laundry ? Gesture.LAUNDRY : Gesture.SWEEP, 0);
         }
 
@@ -800,6 +817,7 @@ public class DialogueNpc extends PathfinderMob {
             if (maid.getMainHandItem() == maid.workItem) maid.setItemSlot(EquipmentSlot.MAINHAND, maid.previousItem);
             maid.workItem = ItemStack.EMPTY;
             maid.previousItem = ItemStack.EMPTY;
+            maid.setPose(Pose.STANDING);
             switch (maid.gesture()) {
                 case SWEEP, LAUNDRY, SERVE -> maid.startGesture(Gesture.IDLE, 0);
                 default -> { }
