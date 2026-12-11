@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /**
- * Server -> client cutscene control. Values 0..2 select a cutscene, -1 asks the client to close it.
+ * Server -> client cutscene control. Non-negative values select a Cutscene.Type ordinal; -1 closes it.
  */
 public record CutscenePayload(int cutscene) implements CustomPacketPayload {
     public static final Type<CutscenePayload> TYPE = new Type<>(MouthMinigameMod.id("cutscene_payload"));
