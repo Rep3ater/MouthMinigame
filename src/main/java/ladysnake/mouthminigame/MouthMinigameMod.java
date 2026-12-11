@@ -131,6 +131,9 @@ public final class MouthMinigameMod {
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BAAL.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
+        event.put(MouthEntities.BAAL_CITIZEN.get(), Mob.createMobAttributes()
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.23D)
+            .build());
         event.put(MouthEntities.MAID.get(), Mob.createMobAttributes()
             .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10D)
             .build());

@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /** Fits packs' furniture over the vanilla version stored in the castle template. */
-final class CastleFurniture extends StructureProcessor {
+public final class CastleFurniture extends StructureProcessor {
     static final CastleFurniture INSTANCE = new CastleFurniture();
     private static final DeferredRegister<StructureProcessorType<?>> TYPES =
         DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, MouthMinigameMod.MOD_ID);
@@ -37,6 +37,10 @@ final class CastleFurniture extends StructureProcessor {
 
     static void register(IEventBus bus) {
         TYPES.register(bus);
+    }
+
+    public static void addToPlacement(StructurePlaceSettings settings) {
+        if (!settings.getProcessors().contains(INSTANCE)) settings.addProcessor(INSTANCE);
     }
 
     @Override

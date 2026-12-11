@@ -103,6 +103,8 @@ public final class MouthMinigameClient {
         event.registerEntityRenderer(MouthEntities.BELETH.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/beleth.png")));
         event.registerEntityRenderer(MouthEntities.PURSON.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
         event.registerEntityRenderer(MouthEntities.MAID.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
+        event.registerEntityRenderer(MouthEntities.BAAL_CITIZEN.get(), ctx -> new DialogueNpcRenderer(
+            ctx, MouthMinigameMod.id("textures/entity/fresh_moves/baal_citizen.png")));
         event.registerEntityRenderer(MouthEntities.KNIGHT.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
         event.registerEntityRenderer(MouthEntities.BAAL.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/fresh_moves/guard_baal.png")));
         event.registerEntityRenderer(MouthEntities.THRONE_DEMON.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/fresh_moves/demons/asmoday_1.png")));

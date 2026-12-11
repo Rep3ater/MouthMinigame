@@ -11,8 +11,10 @@ GUARDS = {
     'asmoday': ('guarda_asmoday', [(-4, 1, 14), (4, 1, 14), (-4, 1, 24), (4, 1, 24), (18, 1, 33)]),
     'purson': ('guard_purson', [(31, 1, 7), (43, 1, 7), (11, 1, 12), (63, 1, 12), (57, 1, 17)]),
     'beleth': ('guard_beleth', [(-4, 1, 10), (4, 1, 10), (-4, 1, 14), (4, 1, 14), (2, 1, 60)]),
-    'baal': ('guard_baal', [(-9, 5, 15), (9, 5, 15), (-3, 5, 19), (3, 5, 19), (-20, 5, 32)]),
+    'baal': ('baal_knight', [(-9, 5, 15), (9, 5, 15), (-3, 5, 19), (3, 5, 19), (-20, 5, 32)]),
     'gothic': ('guard_beleth', [(30, 1, 15), (42, 1, 15), (14, 1, 22), (58, 1, 22)]),
+    'renaissance': ('baal_knight', [(-6, 1, 11), (6, 1, 11), (-32, 1, 42), (32, 1, 42),
+                                  (-8, 11, 59), (8, 11, 59)]),
 }
 
 MAIDS = {
@@ -22,38 +24,52 @@ MAIDS = {
                ('maid_female_purson', (17, 1, 16), 'cleaning')],
     'beleth': [('maid_bethany_fem', (-14, 1, 60), 'bar'), ('maid_masc_beth', (7, 23, 58), 'bar'),
                ('maid_bethany_fem', (21, 1, 22), 'laundry')],
-    'baal': [('maid_female_baal', (22, 11, 54), 'archive'), ('maid_male_baal', (19, 5, 32), 'garden'),
-             ('maid_female_baal', (-22, 11, 55), 'laundry')],
+    'baal': [('baal_maid', (22, 11, 54), 'archive'), ('baal_maid', (19, 5, 32), 'garden'),
+             ('baal_maid', (-22, 11, 55), 'laundry')],
     'gothic': [('maid', (17, 1, 16), 'cleaning'), ('maid_masculino', (55, 1, 16), 'laundry'),
                ('maid_bethany_fem', (39, 1, 17), 'cleaning')],
+    'renaissance': [('baal_maid', (-33, 1, 21), 'cleaning'),
+                    ('baal_maid', (34, 1, 59), 'laundry'),
+                    ('baal_maid', (22, 1, 39), 'garden'),
+                    ('baal_maid', (-16, 11, 59), 'archive'),
+                    ('baal_maid', (33, 11, 53), 'cleaning')],
 }
+
+BAAL_CITIZEN_SKINS = ('baal_citizen', 'baal_citizen2', 'baal_citizen3', 'baal_citizen4', 'baal_citizen5')
+
+
+def spawn(castle, role, skin, pos, yaw=180, **data):
+    x, y, z = pos
+    for height in (y, y + 1):
+        block = castle.get(x, height, z)
+        if block not in (None, 'air'):
+            raise ValueError(f'{role} post {pos} is obstructed by {block}')
+    if castle.get(x, y - 1, z) in (None, 'air'):
+        raise ValueError(f'{role} post {pos} has no floor')
+    castle.entity(x + .5, y, z + .5, f'kingsrequiem:{role}', yaw=yaw,
+                  PersistenceRequired=True, NpcSkin=f'kingsrequiem:textures/entity/fresh_moves/{skin}.png', **data)
 
 
 def populate(castle, name):
-    def spawn(role, skin, pos, duty):
-        x, y, z = pos
-        for height in (y, y + 1):
-            block = castle.get(x, height, z)
-            if block not in (None, 'air'):
-                raise ValueError(f'{name} {role} post {pos} is obstructed by {block}')
-        if castle.get(x, y - 1, z) in (None, 'air'):
-            raise ValueError(f'{name} {role} post {pos} has no floor')
-        yaw = -90 if name == 'beleth' and duty == 'bar' and y == 1 else 180
-        castle.entity(x + .5, y, z + .5, f'kingsrequiem:{role}', yaw=yaw,
-                      PersistenceRequired=True, NpcDuty=duty,
-                      NpcSkin=f'kingsrequiem:textures/entity/fresh_moves/{skin}.png')
-
     skin, posts = GUARDS[name]
-    imported = json.loads(IMPORTED_ROSTER.read_text(encoding='utf-8')).get(name, []) if IMPORTED_ROSTER.is_file() else []
+    imported = (json.loads(IMPORTED_ROSTER.read_text(encoding='utf-8')).get(name, [])
+                if name != 'baal' and IMPORTED_ROSTER.is_file() else [])
     for index, pos in enumerate(posts):
         guard_skin = skin
         if index == len(posts) - 1 and imported:
             guard_skin = imported[0]['texture']
-        spawn('knight', guard_skin, pos, 'guard')
+        spawn(castle, 'knight', guard_skin, pos, NpcDuty='guard')
     for skin, pos, duty in MAIDS[name]:
-        spawn('maid', skin, pos, duty)
+        yaw = -90 if name == 'beleth' and duty == 'bar' and pos[1] == 1 else 180
+        spawn(castle, 'maid', skin, pos, yaw, NpcDuty=duty)
 
     if name == 'asmoday':
         # The castle king is seated in the audience hall, separate from the finale summon.
         castle.entity(0.5, 4, 71.5, 'kingsrequiem:asmoday', yaw=180,
                       PersistenceRequired=True, ThroneSeated=True)
+
+
+def populate_baal_citizens(castle, posts):
+    for index, (pos, job) in enumerate(posts):
+        spawn(castle, 'baal_citizen', BAAL_CITIZEN_SKINS[index % len(BAAL_CITIZEN_SKINS)],
+              pos, yaw=(index % 4)*90, WorkshopJob=job)

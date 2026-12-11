@@ -18,7 +18,9 @@ final class NpcSkins {
         staff("maid_bethany_fem", true), staff("maid_masc_beth", true),
         staff("maid_female_purson", true), staff("maid_male_purson", true),
         staff("guard_beleth", false), staff("guard_baal", false),
-        staff("maid_female_baal", true), staff("maid_male_baal", true)
+        staff("baal_knight", false), staff("baal_maid", true),
+        staff("baal_citizen", true), staff("baal_citizen2", true), staff("baal_citizen3", false),
+        staff("baal_citizen4", false), staff("baal_citizen5", false)
     );
 
     private NpcSkins() {}
@@ -34,6 +36,13 @@ final class NpcSkins {
         if (MouthMinigameMod.MOD_ID.equals(selected.getNamespace()) && path.startsWith(OLD_DIRECTORY)) {
             String file = path.startsWith(DIRECTORY) ? path.substring(DIRECTORY.length())
                 : path.substring(OLD_DIRECTORY.length());
+            if (npc.getType() == MouthEntities.KNIGHT.get() && file.equals("guard_baal.png")) {
+                return STAFF.get("baal_knight.png");
+            }
+            if (npc.getType() == MouthEntities.MAID.get()
+                && (file.equals("maid_female_baal.png") || file.equals("maid_male_baal.png"))) {
+                return STAFF.get("baal_maid.png");
+            }
             Appearance staff = STAFF.get(file);
             if (staff != null) return staff;
             if (path.startsWith(DIRECTORY)) {

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ladysnake.mouthminigame.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["StructureTemplateMixin"],
+  "injectors": {"defaultRequire": 1}
+}

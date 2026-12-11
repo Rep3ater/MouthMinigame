@@ -156,7 +156,8 @@ public final class CastleStructure extends Structure {
                                 RandomSource random, BoundingBox chunkBounds, ChunkPos chunk, BlockPos pivot) {
             StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation)
                 .setBoundingBox(chunkBounds).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING)
-                .setIgnoreEntities(false).addProcessor(CastleFurniture.INSTANCE);
+                .setIgnoreEntities(false);
+            CastleFurniture.addToPlacement(settings);
             template.placeInWorld(level, origin, pivot, settings, random, 2);
         }
     }

@@ -2,6 +2,25 @@
 
 KingsRequiem ships reusable castle templates under `data/kingsrequiem/structure`. The four original keeps are `asmoday_castle`, `purson_castle`, `beleth_castle`, and `baal_castle`. The additional `gothic_castle` is a separate, editable Gothic keep built around a furnished throne hall.
 
+## Place Baal's Imperial Palace
+
+The `renaissance_palace` template is a command-placed royal administrative palace with 54 Baal citizens, six knights, and five maids. The 153 × 76-block site includes the forecourt and two workshops. The entrance faces north, and the template includes four foundation layers below the ground floor.
+
+In a Creative world with cheats enabled, stand at the northwest corner of a clear, level site. Place the template with this command:
+
+```mcfunction
+/place template kingsrequiem:renaissance_palace ~ ~-5 ~
+```
+
+Keep all chunks across the footprint loaded during placement. The entrance is 76 blocks east and five blocks south of the placement origin. The courtyard galleries connect the west and east workshops, the upper-floor staircases, and the stairs to the pavilion rooms.
+
+- **Palace Mint, west.** Create operators turn three hand cranks to power mechanical presses. Mint workers load copper ingots from the barrels north of the depots and collect the pressed sheets in the barrels to the south.
+- **Engineering Dispatch, east.** Dispatch workers load iron ingots from the west-end barrels onto three Immersive Engineering conveyor lines. The receiving crates are at the east end.
+
+The barrels start stocked. Refill them to keep the workshops working. Install the optional mods on the server and clients before placing the template to get the working machinery. Placement uses vanilla furnishings for either mod that is absent. The original Baal castle also uses the authored maid and knight skins.
+
+Edit `tools/castles/renaissance.py` and run `py -3 tools/castles/generate.py renaissance` to regenerate the template. The palace has no natural generation entry.
+
 ## Generate or regenerate the Gothic keep
 
 The castle source is `tools/castles/gothic.py`. It uses the same coordinate helpers and NBT writer as the other castle designs. Edit that Python file to change rooms, furniture, block palettes, towers, or the courtyard, then regenerate the resource files from the repository root:

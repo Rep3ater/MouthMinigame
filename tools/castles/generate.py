@@ -20,7 +20,7 @@ CASTLES = {
     'beleth': ('green_terracotta', ['flower_forest', 'birch_forest', 'old_growth_birch_forest', 'plains', 'cherry_grove']),
     'baal': ('sandstone', ['desert', 'badlands', 'wooded_badlands', 'savanna', 'savanna_plateau']),
     'gothic': ('deepslate_bricks', ['dark_forest', 'old_growth_birch_forest', 'old_growth_pine_taiga', 'taiga']),
-    'renaissance': ('smooth_sandstone', ['plains', 'sunflower_plains', 'flower_forest', 'meadow', 'forest', 'birch_forest']),
+    'renaissance': ('smooth_sandstone', []),
 }
 STRUCTURE_IDS = {name: ('renaissance_palace' if name == 'renaissance' else f'{name}_castle') for name in CASTLES}
 
@@ -123,12 +123,16 @@ def generate(name, output):
     populate(castle, name)
     entrance = castle.routes['Entrance']
     origin, end = castle.bounds()
-    depth = 4 if name == 'renaissance' else 12
-    attach_to_terrain(castle, foundation, depth)
+    attach_to_terrain(castle, foundation, depth=12 if biomes else 4)
+    if not biomes:
+        origin, end = castle.bounds()
     structure_id = STRUCTURE_IDS[name]
     path = output / 'structure' / f'{structure_id}.nbt'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(structure_nbt(castle, origin, end))
+    print(f'{name}: {origin} to {end}, {len(castle.blocks):,} block positions, {path.stat().st_size:,} bytes')
+    if not biomes:
+        return
     write_json(output / 'worldgen' / 'structure' / f'{structure_id}.json', {
         'type': 'kingsrequiem:castle',
         'biomes': f'#kingsrequiem:has_structure/{structure_id}',
@@ -142,7 +146,6 @@ def generate(name, output):
         'replace': False,
         'values': [f'minecraft:{biome}' for biome in biomes],
     })
-    print(f'{name}: {origin} to {end}, {len(castle.blocks):,} block positions, {path.stat().st_size:,} bytes')
 
 
 def main():
@@ -154,15 +157,11 @@ def main():
         if name not in CASTLES:
             parser.error(f'unknown castle: {name}')
         generate(name, args.output)
-    legacy = [name for name in CASTLES if name != 'renaissance']
-    write_json(args.output / 'worldgen' / 'structure_set' / 'royal_castles.json', {
-        'structures': [{'structure': f'kingsrequiem:{STRUCTURE_IDS[name]}', 'weight': 1} for name in legacy],
-        'placement': {'type': 'minecraft:random_spread', 'salt': 461214793, 'spacing': 34, 'separation': 15},
-    })
-    if (args.output / 'worldgen' / 'structure' / 'renaissance_palace.json').is_file():
-        write_json(args.output / 'worldgen' / 'structure_set' / 'renaissance_palace.json', {
-            'structures': [{'structure': 'kingsrequiem:renaissance_palace', 'weight': 1}],
-            'placement': {'type': 'minecraft:random_spread', 'salt': 172345883, 'spacing': 48, 'separation': 20},
+    natural = [name for name, (_, biomes) in CASTLES.items() if biomes]
+    if not args.castles or any(name in natural for name in args.castles):
+        write_json(args.output / 'worldgen' / 'structure_set' / 'royal_castles.json', {
+            'structures': [{'structure': f'kingsrequiem:{STRUCTURE_IDS[name]}', 'weight': 1} for name in natural],
+            'placement': {'type': 'minecraft:random_spread', 'salt': 461214793, 'spacing': 34, 'separation': 15},
         })
 
 
