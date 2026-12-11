@@ -38,3 +38,16 @@ You can edit the placed castle normally in Creative mode: replace blocks, remove
 Structure blocks can load and save smaller sections of a castle. Java's structure-block size limit means the entire Gothic keep is too large for one structure-block selection; use `/place template` to load the complete keep, then use structure blocks for rooms, towers, or other sections. A saved structure-block variant is stored with that world's generated structures and can be loaded again in that world.
 
 Natural generation is also enabled through the `royal_castles` structure set. Like other world-generation changes, it affects newly generated chunks; use `/place template` to add the castle to already explored areas.
+
+
+## Make a paused castle workshop
+
+An optional Java 1.21.1 datapack is included at `datapacks/CastleWorkshop`. Copy its `CastleWorkshop` folder into a world's `datapacks` folder, open the world with cheats enabled, and stand where you want the Gothic Keep's entrance. Run:
+
+```mcfunction
+/reload
+/function kingsrequiem:castle_workshop/setup
+/tick freeze
+```
+
+The function places all five castle templates in a row, 128 blocks apart, fixes the time and weather, and disables natural mob spawning, fire tick, and mob griefing. `/tick freeze` then pauses world simulation, including NPC AI, while players can still move and edit. Use `/tick unfreeze` to resume or `/tick step 1s` to advance one second at a time.
