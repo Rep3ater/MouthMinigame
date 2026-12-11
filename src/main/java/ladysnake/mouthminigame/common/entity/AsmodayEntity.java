@@ -84,6 +84,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private float throneYaw;
     private boolean restoreFinaleAfterThroneScene;
     private int nextGuardAlarmScan;
+    // Old saves used a 20-health Asmoday; migrate each existing entity only once.
+    private boolean powerStatsInitialized = true;
 
     private static final double PLAYER_WALK_SPEED = 0.10D;
     // Fast enough to keep GroundPathNavigation's waypoint timeouts healthy on stairs/slabs,
@@ -141,10 +143,13 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         // The earned form is materially easier to finish: half health and half attack
         // damage, while preserving any damage already taken when the state is applied.
+        boolean restoringFullPower = !value && (isWeakened() || !powerStatsInitialized);
         var maxHealth = getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
             maxHealth.setBaseValue(value ? 10.0D : 666.0D);
-            if (getHealth() > maxHealth.getValue()) {
+            if (restoringFullPower) {
+                setHealth((float) maxHealth.getValue());
+            } else if (getHealth() > maxHealth.getValue()) {
                 setHealth((float) maxHealth.getValue());
             }
         }
@@ -250,6 +255,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         tag.putBoolean("HoldOut", entityData.get(HOLD_OUT));
         tag.putBoolean("Sleeping", isSleeping());
         tag.putBoolean("Weakened", isWeakened());
+        tag.putBoolean("AsmodayPowerStatsInitialized", powerStatsInitialized);
         tag.putBoolean(THRONE_SEATED_TAG, throneSeated);
         tag.putBoolean(THRONE_RESTORE_FINALE_TAG, restoreFinaleAfterThroneScene);
         tag.putInt(THRONE_STAGE_TAG, sceneStage.ordinal());
@@ -275,7 +281,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
+        powerStatsInitialized = tag.getBoolean("AsmodayPowerStatsInitialized");
         setWeakened(tag.getBoolean("Weakened"));
+        powerStatsInitialized = true;
         throneSeated = tag.getBoolean(THRONE_SEATED_TAG);
         restoreFinaleAfterThroneScene = tag.getBoolean(THRONE_RESTORE_FINALE_TAG);
         sceneStage = ThroneSceneStage.values()[Mth.clamp(tag.getInt(THRONE_STAGE_TAG), 0, ThroneSceneStage.values().length - 1)];
@@ -343,6 +351,12 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         if (!(level() instanceof ServerLevel server)) return;
 
         if (sceneStage == ThroneSceneStage.IDLE && isSleeping() && throneSeated) {
+            // Some older throne entities saved the seated flag without a stored anchor/yaw.
+            // Capture their actual loaded orientation once instead of snapping them to yaw 0.
+            if (thronePosition == null) {
+                thronePosition = blockPosition();
+                throneYaw = getYRot();
+            }
             lockThroneFacing();
         }
         if (tickCount >= nextGuardAlarmScan) {
