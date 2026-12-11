@@ -5,6 +5,7 @@ import ladysnake.mouthminigame.common.item.AsmodayArtifactItem.Artifact;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 
@@ -18,6 +19,16 @@ public final class AsmodayArtifacts {
     private static final double EATING_RANGE = 8.0D;
 
     private AsmodayArtifacts() {}
+
+    /** Keep consumed artifacts when a player is cloned on death or dimension-related respawn. */
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.isWasDeath()) {
+            Player original = event.getOriginal();
+            Player replacement = event.getEntity();
+            int savedMask = original.getPersistentData().getInt(PROGRESS_KEY) & ALL_ARTIFACTS;
+            if (savedMask != 0) replacement.getPersistentData().putInt(PROGRESS_KEY, savedMask);
+        }
+    }
 
     public static int progress(Player player) {
         return player == null ? 0 : player.getPersistentData().getInt(PROGRESS_KEY) & ALL_ARTIFACTS;
