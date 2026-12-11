@@ -34,6 +34,15 @@ public final class Cutscene {
         }
     }
 
+    /** Exact playback lengths for the authored ending GIFs at 20 game ticks per second. */
+    public static int durationTicks(Type type) {
+        return switch (type) {
+            case SPARE -> 24; // 12 frames × 2 ticks
+            case KILL -> 36;  // 18 frames × 2 ticks
+            default -> DURATION_TICKS;
+        };
+    }
+
     private static final Map<UUID, Entry> ENTRIES = new HashMap<>();
 
     private Cutscene() {}
@@ -50,7 +59,7 @@ public final class Cutscene {
     }
 
     public static void start(ServerPlayer player, Type type) {
-        int endTick = player.serverLevel().getServer().getTickCount() + DURATION_TICKS;
+        int endTick = player.serverLevel().getServer().getTickCount() + durationTicks(type);
         ENTRIES.put(player.getUUID(), new Entry(type, endTick));
         PacketDistributor.sendToPlayer(player, new CutscenePayload(type.ordinal()));
     }
