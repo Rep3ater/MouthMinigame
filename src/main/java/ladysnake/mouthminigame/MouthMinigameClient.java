@@ -13,6 +13,7 @@ import ladysnake.mouthminigame.client.drunk.DrunkShaderRenderer;
 import ladysnake.mouthminigame.client.render.entity.SlidingShotRenderer;
 import ladysnake.mouthminigame.client.network.PaperClientNetworking;
 import ladysnake.mouthminigame.client.network.CutsceneClientNetworking;
+import ladysnake.mouthminigame.client.network.MaidCleanupClientNetworking;
 import ladysnake.mouthminigame.client.render.MouthChaseClientEffects;
 import ladysnake.mouthminigame.client.render.entity.MouthRenderer;
 import ladysnake.mouthminigame.client.render.entity.PaperEntityRenderer;
@@ -51,6 +52,7 @@ public final class MouthMinigameClient {
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(CutsceneClientNetworking::registerPayloadHandlers);
+        modEventBus.addListener(MaidCleanupClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(MouthMinigameClient::onRegisterRenderers);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onRenderLivingPre);
