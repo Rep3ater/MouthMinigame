@@ -23,6 +23,7 @@ import ladysnake.mouthminigame.client.render.entity.AsmodayRenderer;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
 import ladysnake.mouthminigame.common.network.AsmodayRevealPayload;
+import ladysnake.mouthminigame.common.network.MaidCleanupNetworking;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import java.util.HashMap;
@@ -48,11 +49,11 @@ public final class MouthMinigameClient {
     public static void init(IEventBus modEventBus) {
         DialogueNetworking.setClientHandler(DialogueScreen::receive);
         VodkaShotNetworking.setClientHandler(VodkaShotClientNetworking::handle);
+        MaidCleanupNetworking.setClientHandler(MaidCleanupClientNetworking::handle);
         modEventBus.addListener(MouthMinigameClient::onClientSetup);
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(CutsceneClientNetworking::registerPayloadHandlers);
-        modEventBus.addListener(MaidCleanupClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(MouthMinigameClient::onRegisterRenderers);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onRenderLivingPre);
