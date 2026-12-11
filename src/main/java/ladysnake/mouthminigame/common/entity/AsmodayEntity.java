@@ -55,6 +55,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final String THRONE_Y_TAG = "ThroneY";
     private static final String THRONE_Z_TAG = "ThroneZ";
     private static final String THRONE_YAW_TAG = "ThroneYaw";
+    private static final String THRONE_RESTORE_FINALE_TAG = "ThroneRestoreFinale";
 
     private enum ThroneSceneStage { IDLE, APPROACH, STAB, RETURN }
     private final Set<UUID> throneSeenPlayers = new HashSet<>();
@@ -64,6 +65,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private int sceneTicks;
     private BlockPos thronePosition;
     private float throneYaw;
+    private boolean restoreFinaleAfterThroneScene;
 
     public AsmodayEntity(EntityType<? extends AsmodayEntity> type, Level level) {
         super(type, level);
@@ -93,7 +95,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     }
 
     public boolean isThroneSeated() {
-        return throneSeated || isPassenger();
+        return throneSeated || isPassenger() || getPose() == Pose.SITTING;
     }
 
     @Override
@@ -134,6 +136,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         tag.putBoolean("FinaleForm", isFinaleForm());
         tag.putBoolean("HoldOut", entityData.get(HOLD_OUT));
         tag.putBoolean(THRONE_SEATED_TAG, throneSeated);
+        tag.putBoolean(THRONE_RESTORE_FINALE_TAG, restoreFinaleAfterThroneScene);
         tag.putInt(THRONE_STAGE_TAG, sceneStage.ordinal());
         tag.putInt(THRONE_TICKS_TAG, sceneTicks);
         if (sceneDemonUuid != null) tag.putUUID(THRONE_DEMON_TAG, sceneDemonUuid);
@@ -154,6 +157,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
         throneSeated = tag.getBoolean(THRONE_SEATED_TAG);
+        restoreFinaleAfterThroneScene = tag.getBoolean(THRONE_RESTORE_FINALE_TAG);
         sceneStage = ThroneSceneStage.values()[Mth.clamp(tag.getInt(THRONE_STAGE_TAG), 0, ThroneSceneStage.values().length - 1)];
         sceneTicks = Math.max(0, tag.getInt(THRONE_TICKS_TAG));
         sceneDemonUuid = tag.hasUUID(THRONE_DEMON_TAG) ? tag.getUUID(THRONE_DEMON_TAG) : null;
@@ -175,7 +179,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!(level() instanceof ServerLevel server) || isFinaleForm()) return;
+        if (!(level() instanceof ServerLevel server)) return;
 
         if (sceneStage != ThroneSceneStage.IDLE) {
             tickThroneScene(server);
@@ -193,6 +197,8 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     private void startThroneScene(ServerLevel server, ServerPlayer viewer) {
         throneSeenPlayers.add(viewer.getUUID());
+        restoreFinaleAfterThroneScene = isFinaleForm();
+        if (restoreFinaleAfterThroneScene) setFinaleForm(false);
         if (thronePosition == null) {
             thronePosition = blockPosition();
             throneYaw = getYRot();
@@ -334,6 +340,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         setThroneSeated(true);
         setSprinting(false);
         startGesture(Gesture.IDLE, 0);
+        if (restoreFinaleAfterThroneScene) {
+            restoreFinaleAfterThroneScene = false;
+            setFinaleForm(true);
+        }
     }
 
     @Override

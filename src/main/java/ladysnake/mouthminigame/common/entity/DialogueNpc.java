@@ -445,8 +445,7 @@ public class DialogueNpc extends PathfinderMob {
 
         @Override
         public boolean canContinueToUse() {
-            return corpse != null && !corpse.isRemoved()
-                && !DialogueNetworking.isSpeaking(maid) && ticks < 700;
+            return corpse != null && !corpse.isRemoved() && !DialogueNetworking.isSpeaking(maid);
         }
 
         @Override
@@ -486,12 +485,6 @@ public class DialogueNpc extends PathfinderMob {
                 return;
             }
 
-            if (viewer != null && viewer.distanceToSqr(corpse) > 28.0D * 28.0D) {
-                corpse.discard();
-                corpse = null;
-                return;
-            }
-
             Vec3 travel = hidePosition.subtract(maid.position());
             Vec3 flat = new Vec3(travel.x, 0.0D, travel.z);
             if (flat.lengthSqr() > 1.0E-4D) {
@@ -514,9 +507,14 @@ public class DialogueNpc extends PathfinderMob {
                 // deeper into the side passage instead of deleting a body that can still be seen.
                 hidePosition = hidePosition.add(0.0D, 0.0D, 3.5D);
                 fallbackRoute = true;
-            } else if (ticks > 420) {
-                corpse.discard();
-                corpse = null;
+            } else {
+                // No cover was reachable. Keep pulling farther away from the viewer until the
+                // line-of-sight ray is finally blocked (the test above is authoritative).
+                Vec3 away = corpse.position().subtract(viewer.position());
+                away = new Vec3(away.x, 0.0D, away.z);
+                if (away.lengthSqr() < 1.0E-4D) away = new Vec3(0.0D, 0.0D, 1.0D);
+                hidePosition = hidePosition.add(away.normalize().scale(5.0D));
+                lastPathRefresh = 0;
             }
         }
 
