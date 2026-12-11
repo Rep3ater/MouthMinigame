@@ -83,6 +83,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private int nextGuardAlarmScan;
     // Old saves used a 20-health Asmoday; migrate each existing entity only once.
     private boolean powerStatsInitialized = true;
+    private boolean spared;
 
     private static final double PLAYER_WALK_SPEED = 0.10D;
     // Fast enough to keep GroundPathNavigation's waypoint timeouts healthy on stairs/slabs,
@@ -134,6 +135,19 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         return entityData.get(WEAKENED);
     }
 
+    public boolean isSpared() {
+        return spared;
+    }
+
+    public void setSpared(boolean value) {
+        spared = value;
+        if (value) {
+            pendingThroneViewers.clear();
+            activeSceneViewerUuid = null;
+            setTarget(null);
+        }
+    }
+
     public void setWeakened(boolean value) {
         boolean wasWeakened = isWeakened();
         entityData.set(WEAKENED, value);
@@ -160,17 +174,14 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     private InteractionResult tryStartWeakenedEncounter(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer serverPlayer)
-            || !isWeakened() || !AsmodayArtifacts.hasAll(serverPlayer)
-            || !(level() instanceof ServerLevel server)) {
+            || isSpared() || !isWeakened() || !AsmodayArtifacts.hasAll(serverPlayer)
+            || !(level() instanceof ServerLevel)) {
             return InteractionResult.PASS;
         }
 
-        // The arena sequence is deliberately started directly rather than dispatched through
-        // Brigadier: normal players do not have permission level 2, but this encounter is earned
-        // by the three artifacts and should not require operator privileges.
-        serverPlayer.teleportTo(server, serverPlayer.getX(), -60.0D, serverPlayer.getZ(),
-            serverPlayer.getYRot(), serverPlayer.getXRot());
-        if (!AsmodaySequence.start(serverPlayer.createCommandSourceStack(), serverPlayer)) {
+        // The sequence captures the castle checkpoint and this throne entity before it moves
+        // the player down to the hidden arena.
+        if (!AsmodaySequence.startFromAsmoday(serverPlayer, this)) {
             serverPlayer.displayClientMessage(
                 Component.literal("The Asmoday challenge could not be prepared here."),
                 false
@@ -231,6 +242,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
         if (isFinaleForm() && hand == InteractionHand.MAIN_HAND) {
+            if (!level().isClientSide() && player instanceof ServerPlayer serverPlayer
+                && AsmodaySequence.offerEndingChoice(serverPlayer, this)) {
+                return InteractionResult.CONSUME;
+            }
             if (!level().isClientSide()) entityData.set(HOLD_OUT, !entityData.get(HOLD_OUT));
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
@@ -253,6 +268,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         tag.putBoolean("HoldOut", entityData.get(HOLD_OUT));
         tag.putBoolean("Sleeping", isSleeping());
         tag.putBoolean("Weakened", isWeakened());
+        tag.putBoolean("AsmodaySpared", spared);
         tag.putBoolean("AsmodayPowerStatsInitialized", powerStatsInitialized);
         tag.putBoolean(THRONE_SEATED_TAG, throneSeated);
         tag.putBoolean(THRONE_RESTORE_FINALE_TAG, restoreFinaleAfterThroneScene);
@@ -280,6 +296,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         }
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
+        setSpared(tag.getBoolean("AsmodaySpared"));
         powerStatsInitialized = tag.getBoolean("AsmodayPowerStatsInitialized");
         setWeakened(tag.getBoolean("Weakened"));
         powerStatsInitialized = true;
@@ -316,6 +333,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
             || viewer.serverLevel() != server
             || !viewer.isAlive()
             || viewer.isSpectator()
+            || isSpared()
             || !isThroneSeated()
             || viewer.distanceToSqr(this) > 48.0D * 48.0D
             || !viewer.hasLineOfSight(this)
@@ -421,7 +439,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     }
 
     private void prepareWaitingDemon(ServerLevel server) {
-        if (!throneSeated || isFinaleForm()) return;
+        if (!throneSeated || isFinaleForm() || isSpared()) return;
         if (sceneDemonUuid != null && server.getEntity(sceneDemonUuid) instanceof DialogueNpc demon && demon.isAlive()) return;
         DialogueNpc demon = MouthEntities.THRONE_DEMON.get().create(server);
         Vec3 towardBall = findCrystalBallDirection(server);
@@ -603,6 +621,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                     SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.1F, 0.72F);
                 server.sendParticles(ParticleTypes.CRIT, demon.getX(), demon.getEyeY(), demon.getZ(),
                     12, 0.18D, 0.16D, 0.18D, 0.05D);
+                if (startThroneKillCutscene(server)) return;
                 ServerPlayer viewer = sceneViewer(server);
                 if (viewer != null && viewer.gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SURVIVAL) {
                     viewer.getPersistentData().putLong(THRONE_COOLDOWN, server.getGameTime() + SURVIVAL_COOLDOWN);
@@ -614,7 +633,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         if (sceneStage == ThroneSceneStage.CUTSCENE) {
             sceneTicks++;
-            beginReturnToThrone();
+            if (sceneTicks >= Cutscene.DURATION_TICKS) beginReturnToThrone();
             return;
         }
 
@@ -635,6 +654,19 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 getNavigation().moveTo(destination.x, destination.y, destination.z, CUTSCENE_NAV_SPEED);
             }
         }
+    }
+
+    private boolean startThroneKillCutscene(ServerLevel server) {
+        if (activeSceneViewerUuid == null) return false;
+        ServerPlayer viewer = server.getServer().getPlayerList().getPlayer(activeSceneViewerUuid);
+        if (viewer == null || viewer.serverLevel() != server || !viewer.isAlive() || viewer.isSpectator()) {
+            return false;
+        }
+
+        Cutscene.start(viewer, Cutscene.Type.WIGGLYPAINT);
+        sceneStage = ThroneSceneStage.CUTSCENE;
+        sceneTicks = 0;
+        return true;
     }
 
     private ServerPlayer sceneViewer(ServerLevel server) {
