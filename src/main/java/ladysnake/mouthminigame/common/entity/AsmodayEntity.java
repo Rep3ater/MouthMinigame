@@ -133,6 +133,20 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     public void setWeakened(boolean value) {
         entityData.set(WEAKENED, value);
         setGlowingTag(value);
+
+        // The earned form is materially easier to finish: half health and half attack
+        // damage, while preserving any damage already taken when the state is applied.
+        var maxHealth = getAttribute(Attributes.MAX_HEALTH);
+        if (maxHealth != null) {
+            maxHealth.setBaseValue(value ? 10.0D : 20.0D);
+            if (getHealth() > maxHealth.getValue()) {
+                setHealth((float) maxHealth.getValue());
+            }
+        }
+        var attackDamage = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (attackDamage != null) {
+            attackDamage.setBaseValue(value ? 1.0D : 2.0D);
+        }
     }
 
     private InteractionResult tryStartWeakenedEncounter(Player player, InteractionHand hand) {
