@@ -57,7 +57,11 @@
   "dialogue.kingsrequiem.asmoday.choice.1.2": "Ouvi um baita estouro.",
   "dialogue.kingsrequiem.asmoday.choice.2.0": "Quem bateu essa coroa na forja?",
   "dialogue.kingsrequiem.asmoday.choice.2.1": "O que te acalma, tchê?",
+<<<<<<< Updated upstream
   "dialogue.kingsrequiem.asmoday.choice.2.2": "O que pesa mais em continuar no trono?",
+=======
+  "dialogue.kingsrequiem.asmoday.choice.2.2": "O que mais pesa em continuar no trono?",
+>>>>>>> Stashed changes
   "dialogue.kingsrequiem.asmoday.choice.3.0": "Eu cubro tua guarda.",
   "dialogue.kingsrequiem.asmoday.choice.3.1": "Bah, bom te ver de pé.",
   "dialogue.kingsrequiem.asmoday.choice.3.2": "Senta comigo um tiquinho.",
@@ -72,7 +76,11 @@
   "dialogue.kingsrequiem.asmoday.wary.1.2": "Era a tranca. Tranquei por um motivo.",
   "dialogue.kingsrequiem.asmoday.wary.2.0": "A ferreira do reino. A próxima pergunta custa um dente.",
   "dialogue.kingsrequiem.asmoday.wary.2.1": "Distância. Começa por aí.",
+<<<<<<< Updated upstream
   "dialogue.kingsrequiem.asmoday.wary.2.2": "Gente que acha que só precisa sentar nele. Acabou.",
+=======
+  "dialogue.kingsrequiem.asmoday.wary.2.2": "Gente que acha que sentar ali é a parte difícil. Acabou.",
+>>>>>>> Stashed changes
   "dialogue.kingsrequiem.asmoday.wary.3.0": "Quero ver suas mãos, não suas promessas.",
   "dialogue.kingsrequiem.asmoday.wary.3.1": "Guarda o elogio. Ainda estou de olho em você.",
   "dialogue.kingsrequiem.asmoday.wary.3.2": "Daí mesmo você fala.",
@@ -87,7 +95,11 @@
   "dialogue.kingsrequiem.asmoday.neutral.1.2": "A cadeira cedeu. A conversa acabou ali.",
   "dialogue.kingsrequiem.asmoday.neutral.2.0": "Uma ferreira que nunca me chamou de senhor.",
   "dialogue.kingsrequiem.asmoday.neutral.2.1": "A forja. O barulho pelo menos tem ritmo.",
+<<<<<<< Updated upstream
   "dialogue.kingsrequiem.asmoday.neutral.2.2": "Assinar sabendo quem vai ter de esperar mais uma semana.",
+=======
+  "dialogue.kingsrequiem.asmoday.neutral.2.2": "Decidir por quem nunca vai entrar no salão. É a parte que mais pesa.",
+>>>>>>> Stashed changes
   "dialogue.kingsrequiem.asmoday.neutral.3.0": "Certo. Fica do lado que eu não enxergo.",
   "dialogue.kingsrequiem.asmoday.neutral.3.1": "Também prefiro meus ossos inteiros.",
   "dialogue.kingsrequiem.asmoday.neutral.3.2": "Só até as brasas baixarem.",
@@ -102,7 +114,11 @@
   "dialogue.kingsrequiem.asmoday.close.1.2": "Foi o portão. Fiz um conserto. Piorou.",
   "dialogue.kingsrequiem.asmoday.close.2.0": "A ferreira da guarda. Olha aqui dentro: ficou a marca do martelo.",
   "dialogue.kingsrequiem.asmoday.close.2.1": "Ficar perto de alguém que não exige silêncio.",
+<<<<<<< Updated upstream
   "dialogue.kingsrequiem.asmoday.close.2.2": "Voltar pro salão depois de um erro e admitir na frente da guarda que a ordem foi minha.",
+=======
+  "dialogue.kingsrequiem.asmoday.close.2.2": "Voltar pro conselho depois de um erro e dizer que a ordem foi minha. O trono continua meu. A responsabilidade também.",
+>>>>>>> Stashed changes
   "dialogue.kingsrequiem.asmoday.close.3.0": "Eu sei. Cuido da tua também.",
   "dialogue.kingsrequiem.asmoday.close.3.1": "Fiquei de pé pra te esperar, tchê.",
   "dialogue.kingsrequiem.asmoday.close.3.2": "Tá. Tu fala. Eu escuto.",
@@ -450,6 +466,7 @@
   "advancements.kingsrequiem.lingo_gold.title": "Balão de Ouro",
   "advancements.kingsrequiem.lingo_gold.description": "Cadastre 50 expressões no dicionário do reino.",
   "dialogue.kingsrequiem.standing.devoted": "Vínculo máximo (%s)",
+<<<<<<< Updated upstream
   "dialogue.kingsrequiem.asmoday.lore.0": "Foi em 113, tchê. Eu era da turma dos demônios menores. Diziam que, com o meu sangue tão misturado, eu mal ia sair daquela casta.",
   "dialogue.kingsrequiem.asmoday.lore.1": "Frederick largava até o caderno da Beleth na minha mesa. Daí vinham o Barnabé e o Purushottam. Quando eu via, o único dever que faltava era o meu.",
   "dialogue.kingsrequiem.asmoday.lore.2": "Teve um dia que fui pra cima do Purushottam. Corri até o banheiro e me tranquei lá, chorando. Eu jurava que ele ia me matar.",
@@ -464,6 +481,22 @@
   "dialogue.kingsrequiem.beleth.lore.4": "Disseram que eu traí o Frederick. Que beijei Asmodeus. Rapaz, eu não lembro desse beijo. Ele fica uma fera só de ouvir.",
   "dialogue.kingsrequiem.beleth.lore.5": "Eu marcava outra festa antes da primeira acabar. Se tivesse gente até tarde, eu não precisava chegar em casa cedo.",
   "dialogue.kingsrequiem.beleth.lore.6": "Hoje sou rainha e ainda tem noite que a escola volta todinha quando o salão fica quieto. Oxente, olha onde fui parar nessa conversa.",
+=======
+  "dialogue.kingsrequiem.asmoday.lore.0": "Em 113 eu ainda era da casta dos demônios menores. Diziam que a mistura do meu sangue me deixava sem potencial pra subir.",
+  "dialogue.kingsrequiem.asmoday.lore.1": "Frederick largava comigo até o dever da Beleth. Barnabé e Purushottam traziam os deles. Eu fazia pra conseguir voltar inteiro pra casa.",
+  "dialogue.kingsrequiem.asmoday.lore.2": "Eu enfrentei Purushottam uma vez. Ele me perseguiu até o banheiro. Eu chorei escondido, certo de que ia morrer ali.",
+  "dialogue.kingsrequiem.asmoday.lore.3": "Demon, o primeiro demônio, me achou. Metade do rosto preta e metade branca. Ele estendeu a mão e me passou potencial demoníaco.",
+  "dialogue.kingsrequiem.asmoday.lore.4": "Antes da perseguição, Purushottam foi meu namorado. Me traiu com Barnabé, me largou e depois entrou no coro dos que me atormentavam.",
+  "dialogue.kingsrequiem.asmoday.lore.5": "Mais tarde fui atrás dos três. Falhei com Baal, travei na hora de ferir Purushottam e matei Frederick.",
+  "dialogue.kingsrequiem.asmoday.lore.6": "Dizem que a Beleth me beijou. Eu não lembro. Bah, esse boato não explica o que eu fiz.",
+  "dialogue.kingsrequiem.beleth.lore.0": "Em 113 me chamavam de Bethany, visse? Eu era da escola dos demônios menores e namorava Frederick.",
+  "dialogue.kingsrequiem.beleth.lore.1": "Frederick, Barnabé e Purushottam eram atletas. Eu era da turma da torcida e das festas. Asmodeus ficava com a pilha dos deveres, até o meu.",
+  "dialogue.kingsrequiem.beleth.lore.2": "Quando Asmodeus foi atrás deles, Baal saiu vivo e Purushottam também. Frederick nunca voltou.",
+  "dialogue.kingsrequiem.beleth.lore.3": "Depois que Frederick morreu eu passei a beber pra atravessar a noite. Vieram outras drogas. Hoje ainda bebo e às vezes mal lembro do rosto dele.",
+  "dialogue.kingsrequiem.beleth.lore.4": "Espalharam que eu traí Frederick e até que beijei Asmodeus. Eu não lembro do beijo. Ele fica furioso quando mencionam o boato.",
+  "dialogue.kingsrequiem.beleth.lore.5": "Era mais fácil encher outro salão do que passar pela porta de casa e notar quem não vinha.",
+  "dialogue.kingsrequiem.beleth.lore.6": "Hoje eu sou rainha. Às vezes ainda penso naquela escola quando a música acaba, visse?",
+>>>>>>> Stashed changes
   "dialogue.kingsrequiem.asmoday.banter.0": "Bah! Finalmente falou na minha cara.",
   "dialogue.kingsrequiem.asmoday.banter.1": "Essa foi boa, vivente. Quero ver outra.",
   "dialogue.kingsrequiem.asmoday.banter.2": "Tchê, tu tem coragem mesmo.",
@@ -961,6 +994,7 @@
   "dialogue.kingsrequiem.purson.devoted.aside.5.0": "Se eu errar um detalhe, me lembra. Eu não vou vender outra versão.",
   "dialogue.kingsrequiem.purson.devoted.aside.5.1": "É por isso que sento contigo antes de fechar a banca.",
   "dialogue.kingsrequiem.purson.devoted.aside.5.2": "Pode me perguntar o que ficou faltando.",
+<<<<<<< Updated upstream
   "dialogue.kingsrequiem.asmoday.lore.7": "O engraçado é que ninguém mediu nada. Olhavam pra minha cara, diziam “sangue misturado” e davam a conversa por encerrada.",
   "dialogue.kingsrequiem.asmoday.lore.8": "Eu ficava até o corredor esvaziar. Raspava a pena no papel bem devagar. Queria ouvir se tinha alguém me esperando lá fora.",
   "dialogue.kingsrequiem.asmoday.lore.9": "No banheiro eu conseguia ouvir os passos passando direto. Às vezes parava de chorar só pra ver se algum deles parava também.",
@@ -2352,4 +2386,42 @@
   "dialogue.kingsrequiem.knight.close.6.10": "E a você, meu amigo de confiança.",
   "dialogue.kingsrequiem.knight.trusted.6.10": "E a você, meu amigo de confiança.",
   "dialogue.kingsrequiem.knight.devoted.6.10": "E a você, meu amigo de confiança."
+=======
+  "dialogue.kingsrequiem.asmoday.lore.7": "Na escola, o que tachavam de fraqueza era meu sangue misturado. Ninguém tinha sequer medido o potencial que eu já tinha.",
+  "dialogue.kingsrequiem.asmoday.lore.8": "Eu ainda lembro da sala vazia depois da aula. Se eu deixasse um dever sem terminar, no outro dia entrava sozinho na mesma sala.",
+  "dialogue.kingsrequiem.asmoday.lore.9": "Naquele banheiro eu ouvi gente passar no corredor. Passei anos tentando decidir se ninguém me ouviu ou se foi mais cômodo seguir andando.",
+  "dialogue.kingsrequiem.asmoday.lore.10": "A primeira mão que alguém me estendeu naquele dia foi a de Demon. Na época, achei até que ia me tirar dali puxando pelo braço.",
+  "dialogue.kingsrequiem.asmoday.lore.11": "Quando ele me deu aquele potencial eu não virei rei na mesma hora. Primeiro precisei sair do banheiro e pisar no mesmo pátio.",
+  "dialogue.kingsrequiem.asmoday.lore.12": "O título veio mais tarde. Hoje sou rei e tô entre os mais fortes. Ainda lembro dos professores que não perguntaram por que eu faltava.",
+  "dialogue.kingsrequiem.asmoday.lore.13": "Eu sabia que tu ia perguntar por que não consegui ferir Purushottam. Na hora, eu também quis saber. Meu braço não obedeceu.",
+  "dialogue.kingsrequiem.asmoday.lore.14": "O que Frederick fez comigo não muda o que eu fiz com ele. Naquele dia matei alguém de quem a Beleth gostava.",
+  "dialogue.kingsrequiem.asmoday.lore.15": "Fico furioso quando usam o boato do beijo pra enfeitar essa história. Não sei se aconteceu. Isso é tudo que eu tenho pra dizer sobre o beijo.",
+  "dialogue.kingsrequiem.asmoday.lore.16": "Quando entra alguém sozinho na audiência, eu tento esperar a pessoa terminar. Lembro do que é falar e ver todo mundo olhar pra outro lado.",
+  "dialogue.kingsrequiem.asmoday.lore.17": "Tchê, foi por isso que eu esperei ter certeza de que podia falar contigo. Não precisa prometer nada. Só já foi bom eu conseguir contar.",
+  "dialogue.kingsrequiem.beleth.lore.7": "Nas festas da escola me pediam pra puxar a dança. Eu sabia chamar todo mundo pro meio. Nunca parei pra contar quem sempre ficava de fora.",
+  "dialogue.kingsrequiem.beleth.lore.8": "Eu entregava meu dever pro Frederick um tanto aliviada. Nunca perguntava quem ia abrir o caderno depois.",
+  "dialogue.kingsrequiem.beleth.lore.9": "Lembro dos três ocupando o corredor todo depois do treino. Se eles parassem pra falar, a gente esperava de lado.",
+  "dialogue.kingsrequiem.beleth.lore.10": "No dia que falaram que Frederick morreu, eu ainda achei que alguém ia entrar e desmentir. Fiquei esperando até depois da hora de fechar.",
+  "dialogue.kingsrequiem.beleth.lore.11": "Às vezes eu lembro do riso dele antes do rosto. Aí alguém ri parecido e eu viro pra porta sem pensar.",
+  "dialogue.kingsrequiem.beleth.lore.12": "Antes eu bebia pra conseguir dormir. Depois comecei a encher o copo antes mesmo de chegar a hora de ir pra casa.",
+  "dialogue.kingsrequiem.beleth.lore.13": "Eu já ouvi tanta versão do boato que às vezes confundo o que lembro com o que me contaram. Do beijo eu não tenho certeza.",
+  "dialogue.kingsrequiem.beleth.lore.14": "Falar de Asmodeus me dá trabalho, visse? Ele sofreu na escola. E foi ele quem matou Frederick. Lembro das duas coisas.",
+  "dialogue.kingsrequiem.beleth.lore.15": "A primeira festa que eu dei como rainha tinha gente esperando na porta desde cedo. Lembro de pensar que agora eu podia decidir quem entrava.",
+  "dialogue.kingsrequiem.beleth.lore.16": "Hoje deixo uma cadeira livre pra quem quer sentar sem dançar. Tem noite que sou eu mesma que uso essa cadeira.",
+  "dialogue.kingsrequiem.beleth.lore.17": "Fica aí na varanda comigo mais um gole d’água. Eu falo, faço piada, encho o salão. Ainda é difícil dizer o nome dele baixinho.",
+  "dialogue.kingsrequiem.purson.lore.0": "Pois então... antes de aprender a conferir recibo, eu já sabia mudar de versão quando alguém me encarava.",
+  "dialogue.kingsrequiem.purson.lore.1": "Na escola eu andava com gente que abria caminho só de aparecer. Eu gostei da facilidade. Nunca perguntei quem tinha que sair da frente.",
+  "dialogue.kingsrequiem.purson.lore.2": "Teve um tempo em que eu confundia lealdade com escolher o lado que ia ganhar a discussão.",
+  "dialogue.kingsrequiem.purson.lore.3": "Quando eu fazia coisa errada, meu primeiro impulso era arranjar uma pessoa que contasse a história por mim.",
+  "dialogue.kingsrequiem.purson.lore.4": "Já escondi uma escolha de alguém que merecia ouvir de mim. Quando fui visto, ainda tentei fazer a pessoa parecer errada.",
+  "dialogue.kingsrequiem.purson.lore.5": "Eu lembro de uma porta fechada e lembro de ter ido embora. O resto eu só conto de mim. Quem tava do outro lado tem a própria história.",
+  "dialogue.kingsrequiem.purson.lore.6": "Ninguém conserta uma promessa antiga fazendo outra maior. Aprendi isso bem depois de já ter vendido bastante promessa.",
+  "dialogue.kingsrequiem.purson.lore.7": "Uma vez escrevi o que aconteceu no verso de um recibo. Devolvi o papel sem pedir que ninguém me perdoasse.",
+  "dialogue.kingsrequiem.purson.lore.8": "Quando eu pareço estar pedindo que tu acredite depressa, pode me fazer esperar. Antes eu lucrava com gente apressada.",
+  "dialogue.kingsrequiem.purson.lore.9": "Não quero te vender uma versão de quem eu fui, vivente. Se eu tiver coisa melhor pra provar, que tu veja no que eu fizer depois.",
+  "dialogue.kingsrequiem.asmoday.lore.prompt": "Continua o causo de 113, tchê?",
+  "dialogue.kingsrequiem.beleth.lore.prompt": "Quer continuar o causo dos tempos de escola?",
+  "dialogue.kingsrequiem.purson.lore.prompt": "Tu quer continuar aquela conversa de antes?",
+  "dialogue.kingsrequiem.standing.trusted": "Confiança (%s)"
+>>>>>>> Stashed changes
 }

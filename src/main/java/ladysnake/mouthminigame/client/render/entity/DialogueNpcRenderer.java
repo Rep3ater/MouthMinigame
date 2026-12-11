@@ -27,6 +27,7 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
     }
 
     private DialogueNpcRenderer(EntityRendererProvider.Context context, ResourceLocation texture, boolean slim) {
+<<<<<<< Updated upstream
         this(context, texture, slim, createModel(context, false), createModel(context, true));
     }
 
@@ -45,6 +46,9 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
             private final ModelPart[] animatedParts = {head, body, rightArm, leftArm, rightLeg, leftLeg};
             private CastleNpcAnimation animation;
 
+=======
+        super(context, new PlayerModel<>(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim) {
+>>>>>>> Stashed changes
             @Override
             public void setupAnim(DialogueNpc npc, float walk, float speed, float age, float yaw, float pitch) {
                 // These models are reused for every NPC of the same arm width.
@@ -131,6 +135,7 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
                 rightPants.copyFrom(rightLeg);
                 leftPants.copyFrom(leftLeg);
             }
+<<<<<<< Updated upstream
 
             private void play(DialogueNpc npc, String clip, float age, float speed) {
                 if (animation == null) animation = new CastleNpcAnimation();
@@ -149,6 +154,11 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
         } finally {
             model = previous;
         }
+=======
+        }, 0.5F);
+        addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
+        this.texture = texture;
+>>>>>>> Stashed changes
     }
 
     @Override

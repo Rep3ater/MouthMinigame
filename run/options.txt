@@ -48,7 +48,11 @@ mouseSensitivity:0.5
 damageTiltStrength:1.0
 highContrast:false
 narratorHotkey:true
+<<<<<<< Updated upstream
 resourcePacks:["vanilla","mod_resources","file/Expressive Fresh Moves.zip"]
+=======
+resourcePacks:["file/Expressive Fresh Moves.zip"]
+>>>>>>> Stashed changes
 incompatibleResourcePacks:[]
 lastServer:
 lang:en_us

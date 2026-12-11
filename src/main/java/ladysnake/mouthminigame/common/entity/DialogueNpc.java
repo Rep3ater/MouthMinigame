@@ -92,6 +92,7 @@ public class DialogueNpc extends PathfinderMob {
         return Gesture.values()[entityData.get(GESTURE)];
     }
 
+<<<<<<< Updated upstream
     public int gestureAge() {
         return Math.max(0, (int) level().getGameTime() - entityData.get(GESTURE_START));
     }
@@ -130,6 +131,8 @@ public class DialogueNpc extends PathfinderMob {
         duty = tag.getString("NpcDuty");
     }
 
+=======
+>>>>>>> Stashed changes
     public boolean isVeryDrunk() {
         return getPersistentData().getLong(DRUNK_UNTIL) - level().getGameTime() >= SHOT_DURATION * 2;
     }
