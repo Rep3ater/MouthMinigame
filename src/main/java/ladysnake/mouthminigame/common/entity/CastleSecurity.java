@@ -3,6 +3,13 @@ package ladysnake.mouthminigame.common.entity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MaceItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
@@ -11,10 +18,11 @@ import net.minecraft.world.level.Level;
 
 import java.util.Comparator;
 
-/** Night-time castle intrusion checks shared by the guards and the maids. */
+/** Shared visibility, weapon-detection, and alarm rules for the castle staff. */
 public final class CastleSecurity {
     private static final double ALERT_RADIUS = 96.0D;
     private static final double VIEW_DOT_MINIMUM = 0.34D; // Approximately a 140-degree forward field.
+    private static final double ASMODAY_PERSONAL_SPACE = 12.0D;
 
     private CastleSecurity() {}
 
@@ -26,13 +34,44 @@ public final class CastleSecurity {
         return player == null || player.hasEffect(MobEffects.INVISIBILITY) || player.isInvisible();
     }
 
-    /** True only when the living, non-spectator player is in the observer's forward view and ray. */
+    /** A drawn melee or ranged weapon in either hand counts as an armed intrusion. */
+    public static boolean isArmed(Player player) {
+        return player != null && (isWeapon(player.getMainHandItem()) || isWeapon(player.getOffhandItem()));
+    }
+
+    private static boolean isWeapon(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        return stack.getItem() instanceof SwordItem
+            || stack.getItem() instanceof AxeItem
+            || stack.getItem() instanceof MaceItem
+            || stack.getItem() instanceof TridentItem
+            || stack.getItem() instanceof BowItem
+            || stack.getItem() instanceof CrossbowItem
+            || stack.getItem() instanceof ladysnake.mouthminigame.common.item.AsmodaysSpearItem;
+    }
+
+    /** The king's immediate area is guarded even during the day and even against unarmed guests. */
+    public static boolean isNearAsmoday(Player player, double range) {
+        if (player == null || range <= 0.0D) return false;
+        AABB bounds = player.getBoundingBox().inflate(range);
+        return !player.level().getEntitiesOfClass(
+            AsmodayEntity.class, bounds,
+            king -> king.isAlive() && king.distanceToSqr(player) <= range * range
+        ).isEmpty();
+    }
+
+    /** True only when the living player is in view and the observer has a reason to raise an alarm. */
     public static boolean canSeeIntruder(DialogueNpc observer, Player player, double range) {
-        if (observer == null || player == null || !isNight(observer.level())
+        if (observer == null || player == null
             || !player.isAlive() || player.isSpectator() || isHidden(player)
             || observer.level() != player.level()) {
             return false;
         }
+
+        boolean isSecurityConcern = isNight(observer.level())
+            || isArmed(player)
+            || isNearAsmoday(player, ASMODAY_PERSONAL_SPACE);
+        if (!isSecurityConcern) return false;
 
         Vec3 eye = observer.getEyePosition();
         Vec3 target = player.getEyePosition();
@@ -48,8 +87,13 @@ public final class CastleSecurity {
         )).getType() == HitResult.Type.MISS;
     }
 
+    /** Used by every staff member's combat target goal: armed players only. */
+    public static boolean canSeeArmedIntruder(DialogueNpc observer, Player player, double range) {
+        return isArmed(player) && canSeeIntruder(observer, player, range);
+    }
+
     public static Player findVisibleIntruder(DialogueNpc observer, double range) {
-        if (observer == null || !isNight(observer.level())) return null;
+        if (observer == null) return null;
         AABB bounds = observer.getBoundingBox().inflate(range);
         return observer.level().getEntitiesOfClass(Player.class, bounds,
                 player -> canSeeIntruder(observer, player, range))
@@ -59,13 +103,14 @@ public final class CastleSecurity {
     }
 
     /**
-     * A maid's alarm or a guard's sighting is propagated to every loaded guard around the
-     * sighting. The guard's own home-radius check prevents a propagated target from dragging
-     * a post far away across the entire world.
+     * A guard or maid sighting is propagated to nearby guards. Asmoday can also raise this alarm
+     * when a player enters his personal space, ensuring the guards close in from their posts.
      */
     public static void alertNearbyGuards(DialogueNpc source, Player intruder) {
         if (source == null || intruder == null || !(source.level() instanceof ServerLevel server)
-            || !isNight(server) || !intruder.isAlive() || isHidden(intruder)) {
+            || !intruder.isAlive() || intruder.isSpectator() || isHidden(intruder)
+            || (!isNight(server) && !isArmed(intruder)
+                && !isNearAsmoday(intruder, ASMODAY_PERSONAL_SPACE))) {
             return;
         }
 
