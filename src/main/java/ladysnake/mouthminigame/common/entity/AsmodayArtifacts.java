@@ -27,6 +27,7 @@ public final class AsmodayArtifacts {
             Player replacement = event.getEntity();
             int savedMask = original.getPersistentData().getInt(PROGRESS_KEY) & ALL_ARTIFACTS;
             if (savedMask != 0) replacement.getPersistentData().putInt(PROGRESS_KEY, savedMask);
+            CastleSecurity.copyTrust(original, replacement);
         }
     }
 
