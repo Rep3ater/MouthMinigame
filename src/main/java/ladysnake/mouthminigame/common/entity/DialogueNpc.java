@@ -28,6 +28,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -158,6 +159,12 @@ public class DialogueNpc extends PathfinderMob {
 
     @Override
     public void aiStep() {
+        if (!level().isClientSide() && isMaid()) {
+            var movement = getAttribute(Attributes.MOVEMENT_SPEED);
+            if (movement != null && Math.abs(movement.getBaseValue() - 0.10D) > 1.0E-6D) {
+                movement.setBaseValue(0.10D);
+            }
+        }
         super.aiStep();
         if (!(level() instanceof ServerLevel server)) return;
         rememberHome();
@@ -255,11 +262,11 @@ public class DialogueNpc extends PathfinderMob {
             goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, false));
             goalSelector.addGoal(3, new ReturnHomeGoal(this, false));
         } else if (isMaid()) {
-            goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 6, 1.1D, 1.3D));
+            goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 6, 1.0D, 1.0D));
             goalSelector.addGoal(2, new MaidCorpseCleanupGoal(this));
             goalSelector.addGoal(3, new ReturnHomeGoal(this, true));
             goalSelector.addGoal(4, new MaidBrushGoal(this));
-            goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8D, 100) {
+            goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0D, 100) {
                 @Override public boolean canUse() {
                     return level().isDay() && !duty.equals("bar") && !DialogueNetworking.isSpeaking(DialogueNpc.this) && super.canUse();
                 }
