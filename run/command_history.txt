@@ -1,20 +1,3 @@
-<<<<<<< Updated upstream
-/place structure kingsrequiem:asmoday_castle
-/tick rate 400
-/place structure kingsrequiem:beleth_castle
-/tick rate 200
-/tick rate 20
-/place structure kingsrequiem:baal_castle
-/place structure kingsrequiem:asmoday_castle
-/tick rate 200
-/place structure kingsrequiem:asmoday_castle
-/tick rate 20
-/time set day
-/summon kingsrequiem:asmoday
-/lingo add thing lanterna "lanterna lunar" "lanterna luná" uma
-/summon kingsrequiem:purson
-/data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
-/time set day
 /data merge entity @e[sort=nearest,limit=1,distance=1..] {NpcSkin:"kingsrequiem:textures/entity/purson.png"}
 /kill 6c1484a9-3e82-4f1f-8b05-2a4167ec43b5
 /kill 034b7044-640b-4d57-a32c-16c4de851868
@@ -101,3 +84,20 @@
 /weather clear
 /time set day
 >>>>>>> Stashed changes
+/summon kingsrequiem:asmoday
+/place structure kingsrequiem:asmoday_castle
+/locate biome minecraft:desert
+/tp @s -2614 109 301
+/locate biome minecraft:desert
+/place structure kingsrequiem:asmoday_castle
+/summon kingsrequiem:asmoday
+/kill b66d0c42-2f86-425a-a54d-eb4d5066f05c
+/summon kingsrequiem:asmoday
+/kill 3f7ad529-2fde-4868-be2b-4fac317d2940
+/summon kingsrequiem:asmoday
+/tp 6993eb0a-6108-40d9-a720-3e6b9b6db4a8 @s
+/kill 351541d0-4117-42a4-ae0f-537c269f995d
+/tp 6993eb0a-6108-40d9-a720-3e6b9b6db4a8 @s
+/time set day
+/kill 6993eb0a-6108-40d9-a720-3e6b9b6db4a8
+/summon kingsrequiem:asmoday
