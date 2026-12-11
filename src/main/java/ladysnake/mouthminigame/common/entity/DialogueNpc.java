@@ -408,7 +408,9 @@ public class DialogueNpc extends PathfinderMob {
         public boolean canContinueToUse() {
             return !alerted && intruder != null && intruder.isAlive()
                 && !CastleSecurity.isHidden(intruder)
-                && CastleSecurity.isNight(maid.level())
+                && (CastleSecurity.isNight(maid.level())
+                    || CastleSecurity.isArmed(intruder)
+                    || CastleSecurity.isNearAsmoday(intruder, 12.0D))
                 && guard != null && guard.isAlive() && maid.isAlive()
                 && ticks < 240;
         }
