@@ -75,7 +75,7 @@ public class DialogueNpc extends PathfinderMob {
     private ItemStack previousItem = ItemStack.EMPTY;
     private int nextCastleScan;
 
-    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG }
+    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG, SLEEP }
     public static final int SERVE_TICKS = 64;
 
     public DialogueNpc(EntityType<? extends DialogueNpc> type, Level level) {
