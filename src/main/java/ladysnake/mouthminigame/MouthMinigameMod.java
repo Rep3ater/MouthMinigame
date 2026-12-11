@@ -64,6 +64,7 @@ public final class MouthMinigameMod {
         modEventBus.addListener(MouthMinigameMod::onEntityAttributes);
 
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onServerTick);
+        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.entity.AsmodayArtifacts::onPlayerClone);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerLogout);
