@@ -4,6 +4,7 @@ import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -28,7 +29,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -74,7 +77,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private boolean restoreFinaleAfterThroneScene;
 
     private static final double PLAYER_WALK_SPEED = 0.10D;
-    private static final double CUTSCENE_WALK_SPEED = 0.075D;
+    // Fast enough to keep GroundPathNavigation's waypoint timeouts healthy on stairs/slabs,
+    // while still reading as a deliberate walk rather than a sprint.
+    private static final double CUTSCENE_WALK_SPEED = 0.14D;
+    private static final double CUTSCENE_NAV_SPEED = 1.15D;
 
     private void setMovementSpeed(double speed) {
         var movement = getAttribute(Attributes.MOVEMENT_SPEED);
@@ -274,9 +280,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         if (isPassenger()) stopRiding();
         setMovementSpeed(CUTSCENE_WALK_SPEED);
 
-        Vec3 towardBall = findCrystalBallDirection(server);
-        BlockPos spawn = findHallSpawn(server, towardBall);
         DialogueNpc demon = MouthEntities.THRONE_DEMON.get().create(server);
+        Vec3 towardBall = findCrystalBallDirection(server);
+        Vec3 spawn = demon == null ? null : findHallSpawn(server, towardBall, demon);
         if (demon == null || spawn == null) {
             sceneStage = ThroneSceneStage.RETURN;
             sceneTicks = 0;
@@ -286,7 +292,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         int demonVariant = 1 + getRandom().nextInt(4);
         demon.setSkin(MouthMinigameMod.id("textures/entity/fresh_moves/demons/asmoday_" + demonVariant + ".png"));
         float demonYaw = (float) (Math.atan2(towardBall.x, -towardBall.z) * (180.0D / Math.PI));
-        demon.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, demonYaw, 0.0F);
+        demon.moveTo(spawn.x, spawn.y, spawn.z, demonYaw, 0.0F);
         demon.setNoAi(true);
         demon.setPersistenceRequired();
         demon.startGesture(Gesture.TREMBLE, 600);
@@ -299,7 +305,12 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
         startGesture(Gesture.SPEAR_WALK, 0);
-        getNavigation().moveTo(demon, 1.0D);
+        if (!moveAlongScenePath(demon.position())) {
+            demon.discard();
+            sceneDemonUuid = null;
+            beginReturnToThrone();
+            return;
+        }
         sceneStage = ThroneSceneStage.APPROACH;
         sceneTicks = 0;
     }
@@ -346,17 +357,20 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         return fallback.lengthSqr() > 1.0E-4D ? fallback.normalize() : new Vec3(0.0D, 0.0D, -1.0D);
     }
 
-    private BlockPos findHallSpawn(ServerLevel server, Vec3 forward) {
+    private Vec3 findHallSpawn(ServerLevel server, Vec3 forward, Entity spawnedDemon) {
         double x = getX() + forward.x * 10.0D;
         double z = getZ() + forward.z * 10.0D;
         int baseY = blockPosition().getY();
-        // Check the centre line first, then a tight ring around it. Use collision shapes rather
-        // than isSolid(): castle carpets, slabs and stairs are valid walking surfaces.
+
+        // Try the main aisle first. A candidate is accepted only when the entity's feet can
+        // sit on the actual collision-surface height and GroundPathNavigation can reach it.
         for (int dy = 3; dy >= -4; dy--) {
             BlockPos feet = BlockPos.containing(x, baseY + dy, z);
-            if (hasStandingSpace(server, feet)) return feet;
+            Vec3 spawn = findReachableStandingPosition(server, feet, spawnedDemon);
+            if (spawn != null) return spawn;
         }
 
+        // Search a ring around the centre line when furniture or the dais blocks the ideal spot.
         for (int radius = 8; radius <= 12; radius++) {
             for (int direction = 0; direction < 8; direction++) {
                 double angle = direction * (Math.PI / 4.0D);
@@ -366,29 +380,56 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                     getZ() + forward.z * 10.0D + Math.sin(angle) * (radius - 10)
                 );
                 for (int dy = 2; dy >= -3; dy--) {
-                    BlockPos candidate = feet.offset(0, dy, 0);
-                    if (hasStandingSpace(server, candidate)) return candidate;
+                    Vec3 spawn = findReachableStandingPosition(server, feet.offset(0, dy, 0), spawnedDemon);
+                    if (spawn != null) return spawn;
                 }
             }
         }
 
-        // A last-resort fallback keeps the scene alive in cramped custom halls.
+        // Last-resort closer positions are also path-checked instead of spawning a victim on
+        // a block the executioner cannot navigate to.
         for (int radius = 6; radius >= 3; radius--) {
             BlockPos feet = BlockPos.containing(
                 getX() + forward.x * radius, getY(), getZ() + forward.z * radius
             );
             for (int dy = 2; dy >= -3; dy--) {
-                BlockPos candidate = feet.offset(0, dy, 0);
-                if (hasStandingSpace(server, candidate)) return candidate;
+                Vec3 spawn = findReachableStandingPosition(server, feet.offset(0, dy, 0), spawnedDemon);
+                if (spawn != null) return spawn;
             }
         }
         return null;
     }
 
-    private boolean hasStandingSpace(ServerLevel server, BlockPos feet) {
-        return !server.getBlockState(feet.below()).getCollisionShape(server, feet.below()).isEmpty()
-            && server.getBlockState(feet).getCollisionShape(server, feet).isEmpty()
-            && server.getBlockState(feet.above()).getCollisionShape(server, feet.above()).isEmpty();
+    /**
+     * Returns the exact top of the support collision shape at the centre of a candidate block.
+     * This matters for bottom/top slabs, stairs, carpets and other partial-height floors: placing
+     * an entity at feet.getY() would put it inside the block or leave it floating.
+     */
+    private Vec3 findReachableStandingPosition(ServerLevel server, BlockPos feet, Entity spawnedDemon) {
+        BlockPos supportPos = feet.below();
+        var supportShape = server.getBlockState(supportPos).getCollisionShape(server, supportPos);
+        if (supportShape.isEmpty()) return null;
+
+        double surfaceHeight = supportShape.max(Direction.Axis.Y, 0.5D, 0.5D);
+        if (surfaceHeight <= 0.0D || surfaceHeight > 1.0D) return null;
+
+        double x = feet.getX() + 0.5D;
+        double y = supportPos.getY() + surfaceHeight;
+        double z = feet.getZ() + 0.5D;
+        double width = spawnedDemon.getBbWidth();
+        double height = spawnedDemon.getBbHeight();
+        AABB bounds = AABB.ofSize(new Vec3(x, y + height * 0.5D, z), width, height, width);
+        if (!server.noCollision(spawnedDemon, bounds)) return null;
+
+        Path path = getNavigation().createPath(x, y, z, 0);
+        if (path == null || !path.canReach()) return null;
+        return new Vec3(x, y, z);
+    }
+
+    private boolean moveAlongScenePath(Vec3 target) {
+        Path path = getNavigation().createPath(target.x, target.y, target.z, 0);
+        return path != null && path.canReach()
+            && getNavigation().moveTo(path, CUTSCENE_NAV_SPEED);
     }
 
     private void tickThroneScene(ServerLevel server) {
@@ -408,10 +449,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 sceneTicks = 0;
                 return;
             }
-            if (!getNavigation().isInProgress() || sceneTicks % 20 == 0) {
-                getNavigation().moveTo(demon, 1.0D);
+            if (!getNavigation().isInProgress() && sceneTicks % 20 == 0) {
+                moveAlongScenePath(demon.position());
             }
-            if (sceneTicks > 300) beginReturnToThrone();
+            if (sceneTicks > 600) beginReturnToThrone();
             return;
         }
 
@@ -443,7 +484,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
                 setYHeadRot(throneYaw);
                 finishThroneScene();
             } else if (!getNavigation().isInProgress() || sceneTicks++ % 20 == 0) {
-                getNavigation().moveTo(destination.x, destination.y, destination.z, 1.0D);
+                getNavigation().moveTo(destination.x, destination.y, destination.z, CUTSCENE_NAV_SPEED);
             }
         }
     }
@@ -461,7 +502,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         sceneTicks = 0;
         if (thronePosition != null) {
             Vec3 destination = Vec3.atBottomCenterOf(thronePosition);
-            getNavigation().moveTo(destination.x, destination.y, destination.z, 1.0D);
+            getNavigation().moveTo(destination.x, destination.y, destination.z, CUTSCENE_NAV_SPEED);
         }
     }
 
