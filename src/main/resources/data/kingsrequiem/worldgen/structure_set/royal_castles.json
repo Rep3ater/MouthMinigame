@@ -1,21 +1,10 @@
 {
   "structures": [
-    {
-      "structure": "kingsrequiem:asmoday_castle",
-      "weight": 1
-    },
-    {
-      "structure": "kingsrequiem:purson_castle",
-      "weight": 1
-    },
-    {
-      "structure": "kingsrequiem:beleth_castle",
-      "weight": 1
-    },
-    {
-      "structure": "kingsrequiem:baal_castle",
-      "weight": 1
-    }
+    { "structure": "kingsrequiem:asmoday_castle", "weight": 1 },
+    { "structure": "kingsrequiem:purson_castle", "weight": 1 },
+    { "structure": "kingsrequiem:beleth_castle", "weight": 1 },
+    { "structure": "kingsrequiem:baal_castle", "weight": 1 },
+    { "structure": "kingsrequiem:gothic_castle", "weight": 1 }
   ],
   "placement": {
     "type": "minecraft:random_spread",
