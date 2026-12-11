@@ -20,7 +20,9 @@ CASTLES = {
     'beleth': ('green_terracotta', ['flower_forest', 'birch_forest', 'old_growth_birch_forest', 'plains', 'cherry_grove']),
     'baal': ('sandstone', ['desert', 'badlands', 'wooded_badlands', 'savanna', 'savanna_plateau']),
     'gothic': ('deepslate_bricks', ['dark_forest', 'old_growth_birch_forest', 'old_growth_pine_taiga', 'taiga']),
+    'renaissance': ('smooth_sandstone', ['plains', 'sunflower_plains', 'flower_forest', 'meadow', 'forest', 'birch_forest']),
 }
+STRUCTURE_IDS = {name: ('renaissance_palace' if name == 'renaissance' else f'{name}_castle') for name in CASTLES}
 
 
 def nbt_string(value):
@@ -65,12 +67,12 @@ def block_state(block):
     return state
 
 
-def attach_to_terrain(castle, foundation):
+def attach_to_terrain(castle, foundation, depth=12):
     for (x, y, z), block in list(castle.blocks.items()):
         if y != 0 or block_state(block)['Name'] in ('minecraft:air', 'minecraft:water', 'minecraft:lava'):
             continue
-        for depth in range(-12, 0):
-            castle.blocks.setdefault((x, depth, z), foundation)
+        for lower_y in range(-depth, 0):
+            castle.blocks.setdefault((x, lower_y, z), foundation)
         # Open courts and forecourts are sparse. Clear only their occupied columns at ground level.
         for height in range(1, 9):
             castle.blocks.setdefault((x, height, z), 'air')
@@ -120,21 +122,23 @@ def generate(name, output):
     castle = build_castle(name)
     populate(castle, name)
     entrance = castle.routes['Entrance']
-    attach_to_terrain(castle, foundation)
     origin, end = castle.bounds()
-    path = output / 'structure' / f'{name}_castle.nbt'
+    depth = 4 if name == 'renaissance' else 12
+    attach_to_terrain(castle, foundation, depth)
+    structure_id = STRUCTURE_IDS[name]
+    path = output / 'structure' / f'{structure_id}.nbt'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(structure_nbt(castle, origin, end))
-    write_json(output / 'worldgen' / 'structure' / f'{name}_castle.json', {
+    write_json(output / 'worldgen' / 'structure' / f'{structure_id}.json', {
         'type': 'kingsrequiem:castle',
-        'biomes': f'#kingsrequiem:has_structure/{name}_castle',
+        'biomes': f'#kingsrequiem:has_structure/{structure_id}',
         'step': 'surface_structures',
         'spawn_overrides': {},
-        'template': f'kingsrequiem:{name}_castle',
+        'template': f'kingsrequiem:{structure_id}',
         'ground_offset': -origin[1],
         'entrance': [value - offset for value, offset in zip(entrance, origin)],
     })
-    write_json(output / 'tags' / 'worldgen' / 'biome' / 'has_structure' / f'{name}_castle.json', {
+    write_json(output / 'tags' / 'worldgen' / 'biome' / 'has_structure' / f'{structure_id}.json', {
         'replace': False,
         'values': [f'minecraft:{biome}' for biome in biomes],
     })
@@ -150,9 +154,14 @@ def main():
         if name not in CASTLES:
             parser.error(f'unknown castle: {name}')
         generate(name, args.output)
+    legacy = [name for name in CASTLES if name != 'renaissance']
     write_json(args.output / 'worldgen' / 'structure_set' / 'royal_castles.json', {
-        'structures': [{'structure': f'kingsrequiem:{name}_castle', 'weight': 1} for name in CASTLES],
+        'structures': [{'structure': f'kingsrequiem:{STRUCTURE_IDS[name]}', 'weight': 1} for name in legacy],
         'placement': {'type': 'minecraft:random_spread', 'salt': 461214793, 'spacing': 34, 'separation': 15},
+    })
+    write_json(args.output / 'worldgen' / 'structure_set' / 'renaissance_palace.json', {
+        'structures': [{'structure': 'kingsrequiem:renaissance_palace', 'weight': 1}],
+        'placement': {'type': 'minecraft:random_spread', 'salt': 172345883, 'spacing': 48, 'separation': 20},
     })
 
 
