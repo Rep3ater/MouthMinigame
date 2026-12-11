@@ -83,6 +83,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private BlockPos thronePosition;
     private float throneYaw;
     private boolean restoreFinaleAfterThroneScene;
+    private int nextGuardAlarmScan;
 
     private static final double PLAYER_WALK_SPEED = 0.10D;
     // Fast enough to keep GroundPathNavigation's waypoint timeouts healthy on stairs/slabs,
@@ -97,6 +98,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     public AsmodayEntity(EntityType<? extends AsmodayEntity> type, Level level) {
         super(type, level);
+        if (!level.isClientSide() && getMainHandItem().isEmpty()) {
+            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
+        }
         refreshDimensions();
     }
 
@@ -118,6 +122,7 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         entityData.set(SLEEPING, value);
         if (sceneStage == ThroneSceneStage.IDLE && !isFinaleForm()) setNoAi(value);
         if (value) {
+            if (sceneStage == ThroneSceneStage.IDLE && !throneSeated) setThroneSeated(true);
             getNavigation().stop();
             setTarget(null);
             startGesture(Gesture.SLEEP, 0);
@@ -138,14 +143,15 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         // damage, while preserving any damage already taken when the state is applied.
         var maxHealth = getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(value ? 10.0D : 20.0D);
+            maxHealth.setBaseValue(value ? 10.0D : 666.0D);
             if (getHealth() > maxHealth.getValue()) {
                 setHealth((float) maxHealth.getValue());
             }
         }
         var attackDamage = getAttribute(Attributes.ATTACK_DAMAGE);
         if (attackDamage != null) {
-            attackDamage.setBaseValue(value ? 1.0D : 2.0D);
+            // The spear contributes +6, making his ordinary 34-point attack a 40-point hit.
+            attackDamage.setBaseValue(value ? 1.0D : 34.0D);
         }
     }
 
@@ -185,6 +191,12 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     public boolean isThroneSeated() {
         return throneSeated || isPassenger() || getPose() == Pose.SITTING;
+    }
+
+    private void lockThroneFacing() {
+        setYRot(throneYaw);
+        setYBodyRot(throneYaw);
+        setYHeadRot(throneYaw);
     }
 
     @Override
@@ -329,6 +341,15 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         }
         super.aiStep();
         if (!(level() instanceof ServerLevel server)) return;
+
+        if (sceneStage == ThroneSceneStage.IDLE && isSleeping() && throneSeated) {
+            lockThroneFacing();
+        }
+        if (tickCount >= nextGuardAlarmScan) {
+            nextGuardAlarmScan = tickCount + 10;
+            Player intruder = CastleSecurity.findVisibleIntruder(this, 14.0D);
+            if (intruder != null) CastleSecurity.alertNearbyGuards(this, intruder);
+        }
 
         if (sceneStage != ThroneSceneStage.IDLE) {
             tickThroneScene(server);
