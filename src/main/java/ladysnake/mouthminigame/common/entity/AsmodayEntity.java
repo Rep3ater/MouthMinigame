@@ -120,6 +120,9 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         if (value) {
             getNavigation().stop();
             setTarget(null);
+            startGesture(Gesture.SLEEP, 0);
+        } else if (gesture() == Gesture.SLEEP) {
+            startGesture(Gesture.IDLE, 0);
         }
     }
 
