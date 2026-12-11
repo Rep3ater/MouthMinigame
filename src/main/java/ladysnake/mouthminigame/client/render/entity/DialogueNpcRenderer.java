@@ -88,6 +88,40 @@ public class DialogueNpcRenderer extends MobRenderer<DialogueNpc, PlayerModel<Di
                         body.yRot = (0.5F - progress) * arc;
                         leftArm.xRot -= 0.52F * arc;
                     }
+                    case TREMBLE -> {
+                        float shake = Mth.sin(age * 2.8F) * 0.09F;
+                        body.zRot = shake;
+                        body.xRot = Mth.sin(age * 5.4F) * 0.035F;
+                        head.zRot = -shake * 1.4F;
+                        rightArm.xRot = 0.22F + shake * 2.4F;
+                        leftArm.xRot = 0.22F - shake * 2.4F;
+                        rightArm.zRot = 0.12F + shake;
+                        leftArm.zRot = -0.12F - shake;
+                        rightLeg.zRot = shake * 0.35F;
+                        leftLeg.zRot = -shake * 0.35F;
+                    }
+                    case SPEAR_WALK -> {
+                        rightArm.xRot = -1.22F + Mth.sin(age * 0.45F) * 0.08F;
+                        rightArm.yRot = -0.12F;
+                        leftArm.xRot *= 0.35F;
+                    }
+                    case SPEAR_STAB -> {
+                        float progress = Mth.clamp((npc.gestureAge() + age - npc.tickCount) / 24.0F, 0, 1);
+                        float thrust = Mth.clamp((progress - 0.22F) / 0.48F, 0, 1);
+                        float recover = Mth.clamp((progress - 0.72F) / 0.28F, 0, 1);
+                        rightArm.xRot = Mth.lerp(recover, Mth.lerp(thrust, -1.2F, 1.35F), -1.05F);
+                        rightArm.yRot = Mth.lerp(thrust, -0.18F, 0.12F);
+                        body.xRot = 0.14F * thrust;
+                        body.yRot = 0.22F * thrust;
+                        head.xRot -= 0.10F * thrust;
+                        leftArm.xRot = -0.35F - 0.18F * thrust;
+                    }
+                    case DRAG -> {
+                        rightArm.xRot = 0.58F + Mth.sin(age * 0.22F) * 0.035F;
+                        rightArm.yRot = -0.25F;
+                        leftArm.xRot = 0.20F;
+                        body.xRot = 0.04F;
+                    }
                     default -> { }
                 }
                 hat.copyFrom(head);

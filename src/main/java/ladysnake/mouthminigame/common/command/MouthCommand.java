@@ -1,12 +1,14 @@
 package ladysnake.mouthminigame.common.command;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
 import ladysnake.mouthminigame.common.arena.MouthArena;
 import ladysnake.mouthminigame.common.entity.MouthChaseMinigame;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import ladysnake.mouthminigame.common.entity.MouthEntity;
+import ladysnake.mouthminigame.common.entity.AsmodayEntity;
 import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -123,6 +125,23 @@ public final class MouthCommand {
             .executes(context -> startAsmodae(context.getSource()))
             .then(literal("stop")
                 .executes(context -> stopAsmodae(context.getSource()))
+            )
+            .then(literal("throne")
+                .then(argument("asmoday", EntityArgument.entity())
+                    .then(argument("seated", BoolArgumentType.bool())
+                        .executes(context -> {
+                            Entity target = EntityArgument.getEntity(context, "asmoday");
+                            if (!(target instanceof AsmodayEntity asmoday)) {
+                                context.getSource().sendFailure(Component.literal("Target is not a kingsrequiem:asmoday entity"));
+                                return 0;
+                            }
+                            asmoday.setThroneSeated(BoolArgumentType.getBool(context, "seated"));
+                            context.getSource().sendSuccess(
+                                () -> Component.literal("Asmoday throne state: " + asmoday.isThroneSeated()), true);
+                            return 1;
+                        })
+                    )
+                )
             );
     }
 

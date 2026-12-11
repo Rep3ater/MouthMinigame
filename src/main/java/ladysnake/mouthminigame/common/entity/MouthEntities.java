@@ -78,6 +78,7 @@ public final class MouthEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> PURSON = registerNpc("purson");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> MAID = registerNpc("maid");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> KNIGHT = registerNpc("knight");
+    public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> THRONE_DEMON = registerNpc("throne_demon");
 
     private static DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> registerNpc(String name) {
         return ENTITY_TYPES.register(name, () -> EntityType.Builder.of(DialogueNpc::new, MobCategory.MISC)

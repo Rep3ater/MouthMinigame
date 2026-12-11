@@ -5,6 +5,7 @@ import ladysnake.mouthminigame.common.dialogue.DialogueProfile.Tone;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
 import ladysnake.mouthminigame.common.item.MouthItems;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
+import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -41,6 +42,9 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.ClipContext;
 import java.util.EnumSet;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -66,7 +70,7 @@ public class DialogueNpc extends PathfinderMob {
     private ItemStack workItem = ItemStack.EMPTY;
     private ItemStack previousItem = ItemStack.EMPTY;
 
-    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE }
+    public enum Gesture { IDLE, NOD, POINT, TRUMPET, DRINK, SWEEP, LAUNDRY, GUARD, STRIKE, SERVE, TREMBLE, SPEAR_WALK, SPEAR_STAB, DRAG }
     public static final int SERVE_TICKS = 64;
 
     public DialogueNpc(EntityType<? extends DialogueNpc> type, Level level) {
@@ -146,7 +150,7 @@ public class DialogueNpc extends PathfinderMob {
         startGesture(tone == Tone.HOSTILE ? Gesture.POINT : Gesture.NOD, 18);
     }
 
-    private void startGesture(Gesture gesture, int ticks) {
+    public void startGesture(Gesture gesture, int ticks) {
         entityData.set(GESTURE_START, (int) level().getGameTime());
         entityData.set(GESTURE, gesture.ordinal());
         gestureTicks = ticks;
@@ -252,9 +256,10 @@ public class DialogueNpc extends PathfinderMob {
             goalSelector.addGoal(3, new ReturnHomeGoal(this, false));
         } else if (isMaid()) {
             goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 6, 1.1D, 1.3D));
-            goalSelector.addGoal(2, new ReturnHomeGoal(this, true));
-            goalSelector.addGoal(3, new MaidBrushGoal(this));
-            goalSelector.addGoal(4, new RandomStrollGoal(this, 0.8D, 100) {
+            goalSelector.addGoal(2, new MaidCorpseCleanupGoal(this));
+            goalSelector.addGoal(3, new ReturnHomeGoal(this, true));
+            goalSelector.addGoal(4, new MaidBrushGoal(this));
+            goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8D, 100) {
                 @Override public boolean canUse() {
                     return level().isDay() && !duty.equals("bar") && !DialogueNetworking.isSpeaking(DialogueNpc.this) && super.canUse();
                 }
@@ -318,6 +323,218 @@ public class DialogueNpc extends PathfinderMob {
                 npc.setYBodyRot(npc.getYRot());
                 npc.setYHeadRot(npc.getYRot());
             }
+        }
+    }
+
+    /**
+     * Maid-only cleanup for the throne scene. PixelGore remains optional: when installed, the
+     * maid moves the real ragdoll corpse behind nearby cover and removes it once the viewer
+     * cannot see it anymore.
+     */
+    private static final class MaidCorpseCleanupGoal extends Goal {
+        private final DialogueNpc maid;
+        private Entity corpse;
+        private ServerPlayer viewer;
+        private Vec3 hidePosition;
+        private boolean dragging;
+        private boolean fallbackRoute;
+        private int ticks;
+        private int lastPathRefresh;
+
+        private MaidCorpseCleanupGoal(DialogueNpc maid) {
+            this.maid = maid;
+            setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!maid.isMaid() || !(maid.level() instanceof ServerLevel server)
+                || DialogueNetworking.isSpeaking(maid) || !PixelGoreCompat.isAvailable()) {
+                return false;
+            }
+
+            AABB search = maid.getBoundingBox().inflate(28.0D, 8.0D, 28.0D);
+            Entity closest = null;
+            double closestDistance = Double.MAX_VALUE;
+            for (Entity candidate : server.getEntitiesOfClass(Entity.class, search, PixelGoreCompat::isThroneDemonCorpse)) {
+                double distance = maid.distanceToSqr(candidate);
+                if (distance < closestDistance) {
+                    closest = candidate;
+                    closestDistance = distance;
+                }
+            }
+            if (closest == null) return false;
+
+            ServerPlayer closestPlayer = null;
+            double playerDistance = Double.MAX_VALUE;
+            for (ServerPlayer player : server.players()) {
+                if (!player.isAlive() || player.isSpectator()) continue;
+                double distance = player.distanceToSqr(closest);
+                if (distance < playerDistance) {
+                    closestPlayer = player;
+                    playerDistance = distance;
+                }
+            }
+            if (closestPlayer == null || playerDistance > 64.0D * 64.0D) return false;
+
+            corpse = closest;
+            viewer = closestPlayer;
+            maid.rememberHome();
+            maid.restrictTo(maid.homePosition(), 24);
+            hidePosition = findCoveredDestination(server, closestPlayer, closest);
+            fallbackRoute = hidePosition == null;
+            if (fallbackRoute) {
+                Vec3 away = closest.position().subtract(closestPlayer.position());
+                away = new Vec3(away.x, 0.0D, away.z);
+                if (away.lengthSqr() < 1.0E-4D) away = new Vec3(0.0D, 0.0D, 1.0D);
+                hidePosition = closest.position().add(away.normalize().scale(14.0D));
+            }
+            dragging = false;
+            ticks = 0;
+            lastPathRefresh = 0;
+            return true;
+        }
+
+        private Vec3 findCoveredDestination(ServerLevel server, ServerPlayer player, Entity body) {
+            Vec3 eye = player.getEyePosition();
+            Vec3 best = null;
+            double bestDistance = Double.MAX_VALUE;
+            for (int radius = 4; radius <= 10; radius += 2) {
+                for (int direction = 0; direction < 8; direction++) {
+                    double angle = direction * (Math.PI / 4.0D);
+                    for (int dy = -1; dy <= 1; dy++) {
+                        BlockPos feet = BlockPos.containing(
+                            body.getX() + Math.cos(angle) * radius,
+                            body.getY() + dy,
+                            body.getZ() + Math.sin(angle) * radius
+                        );
+                        if (!server.getBlockState(feet.below()).isSolid()
+                            || !server.getBlockState(feet).isAir()
+                            || !server.getBlockState(feet.above()).isAir()) continue;
+
+                        Vec3 destination = new Vec3(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
+                        HitResult sight = server.clip(new ClipContext(
+                            eye, destination.add(0.0D, 0.8D, 0.0D),
+                            ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, maid
+                        ));
+                        if (sight.getType() == HitResult.Type.MISS) continue;
+                        if (maid.getNavigation().createPath(feet, 0) == null) continue;
+
+                        double distance = maid.distanceToSqr(destination);
+                        if (distance < bestDistance) {
+                            best = destination;
+                            bestDistance = distance;
+                        }
+                    }
+                }
+                if (best != null) break;
+            }
+            return best;
+        }
+
+        private boolean viewerCanSeeCorpse() {
+            if (viewer == null || !viewer.isAlive() || viewer.serverLevel() != maid.level()) return false;
+            Vec3 from = viewer.getEyePosition();
+            Vec3 to = corpse.position().add(0.0D, Math.max(0.35D, corpse.getBbHeight() * 0.65D), 0.0D);
+            if (from.distanceToSqr(to) > 64.0D * 64.0D) return false;
+            HitResult hit = maid.level().clip(new ClipContext(
+                from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, viewer
+            ));
+            return hit.getType() == HitResult.Type.MISS;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return corpse != null && !corpse.isRemoved()
+                && !DialogueNetworking.isSpeaking(maid) && ticks < 700;
+        }
+
+        @Override
+        public void start() {
+            maid.setTarget(null);
+            maid.getNavigation().moveTo(corpse.getX(), corpse.getY(), corpse.getZ(), 1.0D);
+        }
+
+        @Override
+        public void tick() {
+            if (corpse == null || corpse.isRemoved()) {
+                stop();
+                return;
+            }
+            ticks++;
+
+            if (!dragging) {
+                maid.getLookControl().setLookAt(corpse, 30.0F, 30.0F);
+                if (maid.distanceToSqr(corpse) > 3.0D) {
+                    if (maid.getNavigation().isDone() || ticks - lastPathRefresh >= 20) {
+                        maid.getNavigation().moveTo(corpse.getX(), corpse.getY(), corpse.getZ(), 1.0D);
+                        lastPathRefresh = ticks;
+                    }
+                    return;
+                }
+                maid.getNavigation().stop();
+                dragging = true;
+                maid.startGesture(Gesture.DRAG, 700);
+                lastPathRefresh = 0;
+            }
+
+            if (!viewerCanSeeCorpse()) {
+                corpse.discard();
+                maid.getNavigation().stop();
+                maid.startGesture(Gesture.IDLE, 0);
+                corpse = null;
+                return;
+            }
+
+            if (viewer != null && viewer.distanceToSqr(corpse) > 28.0D * 28.0D) {
+                corpse.discard();
+                corpse = null;
+                return;
+            }
+
+            Vec3 travel = hidePosition.subtract(maid.position());
+            Vec3 flat = new Vec3(travel.x, 0.0D, travel.z);
+            if (flat.lengthSqr() > 1.0E-4D) {
+                flat = flat.normalize();
+                maid.getLookControl().setLookAt(
+                    hidePosition.x, hidePosition.y + 0.7D, hidePosition.z, 30.0F, 30.0F
+                );
+                if (maid.getNavigation().isDone() || ticks - lastPathRefresh >= 20) {
+                    maid.getNavigation().moveTo(hidePosition.x, hidePosition.y, hidePosition.z, 1.0D);
+                    lastPathRefresh = ticks;
+                }
+                PixelGoreCompat.moveRagdoll(corpse,
+                    maid.getX() - flat.x * 0.95D,
+                    maid.getY() - 0.15D,
+                    maid.getZ() - flat.z * 0.95D,
+                    maid.getYRot()
+                );
+            } else if (!fallbackRoute) {
+                // The first cover point was reached but the corpse is still visible. Continue
+                // deeper into the side passage instead of deleting a body that can still be seen.
+                hidePosition = hidePosition.add(0.0D, 0.0D, 3.5D);
+                fallbackRoute = true;
+            } else if (ticks > 420) {
+                corpse.discard();
+                corpse = null;
+            }
+        }
+
+        @Override
+        public void stop() {
+            maid.getNavigation().stop();
+            if (maid.isMaid()) maid.restrictTo(maid.homePosition(), 10);
+            if (maid.gesture() == Gesture.DRAG) maid.startGesture(Gesture.IDLE, 0);
+            dragging = false;
+            if (corpse != null && corpse.isRemoved()) corpse = null;
+            viewer = null;
+            hidePosition = null;
+            fallbackRoute = false;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
         }
     }
 

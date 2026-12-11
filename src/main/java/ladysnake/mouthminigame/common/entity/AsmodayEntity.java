@@ -1,23 +1,41 @@
 package ladysnake.mouthminigame.common.entity;
 
+import ladysnake.mouthminigame.common.item.MouthItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final EntityDataAccessor<Boolean> FINALE =
@@ -27,6 +45,25 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final RawAnimation SQUIRM = RawAnimation.begin().thenLoop("squirm");
     private static final RawAnimation EXTEND = RawAnimation.begin().thenPlayAndHold("hold_out");
     private final AnimatableInstanceCache animations = new SingletonAnimatableInstanceCache(this);
+
+    private static final String THRONE_SEATED_TAG = "ThroneSeated";
+    private static final String THRONE_SEEN_TAG = "ThroneSeenPlayers";
+    private static final String THRONE_DEMON_TAG = "ThroneSceneDemon";
+    private static final String THRONE_STAGE_TAG = "ThroneSceneStage";
+    private static final String THRONE_TICKS_TAG = "ThroneSceneTicks";
+    private static final String THRONE_X_TAG = "ThroneX";
+    private static final String THRONE_Y_TAG = "ThroneY";
+    private static final String THRONE_Z_TAG = "ThroneZ";
+    private static final String THRONE_YAW_TAG = "ThroneYaw";
+
+    private enum ThroneSceneStage { IDLE, APPROACH, STAB, RETURN }
+    private final Set<UUID> throneSeenPlayers = new HashSet<>();
+    private boolean throneSeated;
+    private UUID sceneDemonUuid;
+    private ThroneSceneStage sceneStage = ThroneSceneStage.IDLE;
+    private int sceneTicks;
+    private BlockPos thronePosition;
+    private float throneYaw;
 
     public AsmodayEntity(EntityType<? extends AsmodayEntity> type, Level level) {
         super(type, level);
@@ -43,6 +80,22 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         setNoGravity(value);
     }
 
+    /**
+     * Marks this Asmoday as occupying his throne. It can also be set by mounting him on a seat
+     * entity; the explicit flag is useful for block-based throne builds which have no vehicle.
+     */
+    public void setThroneSeated(boolean seated) {
+        if (seated && (thronePosition == null || sceneStage == ThroneSceneStage.IDLE)) {
+            thronePosition = blockPosition();
+            throneYaw = getYRot();
+        }
+        throneSeated = seated;
+    }
+
+    public boolean isThroneSeated() {
+        return throneSeated || isPassenger();
+    }
+
     @Override
     public EntityDimensions getDefaultDimensions(Pose pose) {
         return isFinaleForm() ? EntityDimensions.fixed(3.0F, 4.0F).withEyeHeight(3.4F)
@@ -57,6 +110,10 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
 
     @Override
     public InteractionResult interactAt(Player player, Vec3 hit, InteractionHand hand) {
+        if (!isFinaleForm() && player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
+            if (!level().isClientSide()) setThroneSeated(!isThroneSeated());
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
         if (!isFinaleForm() || !player.isShiftKeyDown() || hand != InteractionHand.MAIN_HAND) {
             return super.interactAt(player, hit, hand);
         }
@@ -76,6 +133,19 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("FinaleForm", isFinaleForm());
         tag.putBoolean("HoldOut", entityData.get(HOLD_OUT));
+        tag.putBoolean(THRONE_SEATED_TAG, throneSeated);
+        tag.putInt(THRONE_STAGE_TAG, sceneStage.ordinal());
+        tag.putInt(THRONE_TICKS_TAG, sceneTicks);
+        if (sceneDemonUuid != null) tag.putUUID(THRONE_DEMON_TAG, sceneDemonUuid);
+        if (thronePosition != null) {
+            tag.putInt(THRONE_X_TAG, thronePosition.getX());
+            tag.putInt(THRONE_Y_TAG, thronePosition.getY());
+            tag.putInt(THRONE_Z_TAG, thronePosition.getZ());
+            tag.putFloat(THRONE_YAW_TAG, throneYaw);
+        }
+        ListTag seen = new ListTag();
+        for (UUID player : throneSeenPlayers) seen.add(StringTag.valueOf(player.toString()));
+        tag.put(THRONE_SEEN_TAG, seen);
     }
 
     @Override
@@ -83,6 +153,187 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setFinaleForm(tag.getBoolean("FinaleForm"));
         entityData.set(HOLD_OUT, tag.getBoolean("HoldOut"));
+        throneSeated = tag.getBoolean(THRONE_SEATED_TAG);
+        sceneStage = ThroneSceneStage.values()[Mth.clamp(tag.getInt(THRONE_STAGE_TAG), 0, ThroneSceneStage.values().length - 1)];
+        sceneTicks = Math.max(0, tag.getInt(THRONE_TICKS_TAG));
+        sceneDemonUuid = tag.hasUUID(THRONE_DEMON_TAG) ? tag.getUUID(THRONE_DEMON_TAG) : null;
+        thronePosition = tag.contains(THRONE_X_TAG)
+            ? new BlockPos(tag.getInt(THRONE_X_TAG), tag.getInt(THRONE_Y_TAG), tag.getInt(THRONE_Z_TAG))
+            : null;
+        throneYaw = tag.getFloat(THRONE_YAW_TAG);
+        throneSeenPlayers.clear();
+        ListTag seen = tag.getList(THRONE_SEEN_TAG, Tag.TAG_STRING);
+        for (int i = 0; i < seen.size(); i++) {
+            try {
+                throneSeenPlayers.add(UUID.fromString(seen.getString(i)));
+            } catch (IllegalArgumentException ignored) {
+                // Ignore malformed legacy data rather than preventing Asmoday from loading.
+            }
+        }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(level() instanceof ServerLevel server) || isFinaleForm()) return;
+
+        if (sceneStage != ThroneSceneStage.IDLE) {
+            tickThroneScene(server);
+            return;
+        }
+        if (!isThroneSeated()) return;
+
+        for (ServerPlayer player : server.players()) {
+            if (!player.isAlive() || player.isSpectator() || throneSeenPlayers.contains(player.getUUID())) continue;
+            if (distanceToSqr(player) > 48.0D * 48.0D || !hasLineOfSight(player)) continue;
+            startThroneScene(server, player);
+            break;
+        }
+    }
+
+    private void startThroneScene(ServerLevel server, ServerPlayer viewer) {
+        throneSeenPlayers.add(viewer.getUUID());
+        if (thronePosition == null) {
+            thronePosition = blockPosition();
+            throneYaw = getYRot();
+        }
+        throneSeated = false;
+        if (isPassenger()) stopRiding();
+
+        Vec3 forward = new Vec3(-Mth.sin(getYRot() * Mth.DEG_TO_RAD), 0.0D,
+            Mth.cos(getYRot() * Mth.DEG_TO_RAD));
+        BlockPos spawn = findHallSpawn(server, forward);
+        DialogueNpc demon = MouthEntities.THRONE_DEMON.get().create(server);
+        if (demon == null || spawn == null) {
+            sceneStage = ThroneSceneStage.RETURN;
+            sceneTicks = 0;
+            return;
+        }
+
+        demon.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, getYRot() + 180.0F, 0.0F);
+        demon.setNoAi(true);
+        demon.setPersistenceRequired();
+        demon.startGesture(Gesture.TREMBLE, 600);
+        server.addFreshEntity(demon);
+        sceneDemonUuid = demon.getUUID();
+
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MouthItems.ASMODAYS_SPEAR.get()));
+        startGesture(Gesture.SPEAR_WALK, 0);
+        getNavigation().moveTo(demon, 1.15D);
+        sceneStage = ThroneSceneStage.APPROACH;
+        sceneTicks = 0;
+    }
+
+    private BlockPos findHallSpawn(ServerLevel server, Vec3 forward) {
+        double x = getX() + forward.x * 10.0D;
+        double z = getZ() + forward.z * 10.0D;
+        int baseY = blockPosition().getY();
+        for (int dy = 1; dy >= -2; dy--) {
+            BlockPos feet = BlockPos.containing(x, baseY + dy, z);
+            if (server.getBlockState(feet.below()).isSolid()
+                && server.getBlockState(feet).isAir()
+                && server.getBlockState(feet.above()).isAir()) return feet;
+        }
+
+        // The exact ten-block point may be occupied by furniture; keep the spawn in the hall
+        // while searching a small ring around the centre line.
+        for (int radius = 8; radius <= 12; radius++) {
+            for (int direction = 0; direction < 8; direction++) {
+                double angle = direction * (Math.PI / 4.0D);
+                BlockPos feet = BlockPos.containing(
+                    getX() + forward.x * 10.0D + Math.cos(angle) * (radius - 10),
+                    baseY,
+                    getZ() + forward.z * 10.0D + Math.sin(angle) * (radius - 10)
+                );
+                if (server.getBlockState(feet.below()).isSolid()
+                    && server.getBlockState(feet).isAir()
+                    && server.getBlockState(feet.above()).isAir()) return feet;
+            }
+        }
+        return null;
+    }
+
+    private void tickThroneScene(ServerLevel server) {
+        Entity found = sceneDemonUuid == null ? null : server.getEntity(sceneDemonUuid);
+        if (sceneStage == ThroneSceneStage.APPROACH) {
+            if (!(found instanceof DialogueNpc demon) || !demon.isAlive()) {
+                beginReturnToThrone();
+                return;
+            }
+            sceneTicks++;
+            getLookControl().setLookAt(demon, 35.0F, 35.0F);
+            if (distanceToSqr(demon) <= 3.4D) {
+                getNavigation().stop();
+                faceEntity(demon);
+                startGesture(Gesture.SPEAR_STAB, 24);
+                sceneStage = ThroneSceneStage.STAB;
+                sceneTicks = 0;
+                return;
+            }
+            if (!getNavigation().isInProgress() || sceneTicks % 20 == 0) {
+                getNavigation().moveTo(demon, 1.15D);
+            }
+            if (sceneTicks > 300) beginReturnToThrone();
+            return;
+        }
+
+        if (sceneStage == ThroneSceneStage.STAB) {
+            sceneTicks++;
+            if (sceneTicks == 9 && found instanceof DialogueNpc demon && demon.isAlive()) {
+                demon.hurt(server.damageSources().mobAttack(this), demon.getMaxHealth() + 20.0F);
+                getMainHandItem().hurtAndBreak(1, this, EquipmentSlot.MAINHAND);
+                server.playSound(null, demon.getX(), demon.getEyeY(), demon.getZ(),
+                    SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.1F, 0.72F);
+                server.sendParticles(ParticleTypes.CRIT, demon.getX(), demon.getEyeY(), demon.getZ(),
+                    12, 0.18D, 0.16D, 0.18D, 0.05D);
+            }
+            if (sceneTicks >= 24) beginReturnToThrone();
+            return;
+        }
+
+        if (sceneStage == ThroneSceneStage.RETURN) {
+            if (thronePosition == null) {
+                finishThroneScene();
+                return;
+            }
+            Vec3 destination = Vec3.atBottomCenterOf(thronePosition);
+            if (distanceToSqr(destination) <= 2.25D) {
+                getNavigation().stop();
+                setPos(destination.x, destination.y, destination.z);
+                setYRot(throneYaw);
+                setYBodyRot(throneYaw);
+                setYHeadRot(throneYaw);
+                finishThroneScene();
+            } else if (!getNavigation().isInProgress() || sceneTicks++ % 20 == 0) {
+                getNavigation().moveTo(destination.x, destination.y, destination.z, 1.0D);
+            }
+        }
+    }
+
+    private void faceEntity(Entity target) {
+        Vec3 delta = target.position().subtract(position());
+        float yaw = (float) (Mth.atan2(delta.z, delta.x) * (180.0D / Math.PI)) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+    }
+
+    private void beginReturnToThrone() {
+        sceneStage = ThroneSceneStage.RETURN;
+        sceneTicks = 0;
+        if (thronePosition != null) {
+            Vec3 destination = Vec3.atBottomCenterOf(thronePosition);
+            getNavigation().moveTo(destination.x, destination.y, destination.z, 1.0D);
+        }
+    }
+
+    private void finishThroneScene() {
+        sceneStage = ThroneSceneStage.IDLE;
+        sceneTicks = 0;
+        sceneDemonUuid = null;
+        setThroneSeated(true);
+        setSprinting(false);
+        startGesture(Gesture.IDLE, 0);
     }
 
     @Override

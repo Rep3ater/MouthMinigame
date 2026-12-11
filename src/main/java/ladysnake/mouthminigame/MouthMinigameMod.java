@@ -118,6 +118,7 @@ public final class MouthMinigameMod {
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.MAID.get(), Mob.createMobAttributes().build());
+        event.put(MouthEntities.THRONE_DEMON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.KNIGHT.get(), Mob.createMobAttributes()
             .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 28.0D)
             .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.28D)
