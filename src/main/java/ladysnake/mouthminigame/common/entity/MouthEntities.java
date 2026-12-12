@@ -1,6 +1,8 @@
 package ladysnake.mouthminigame.common.entity;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.castle.BaalCitizen;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.entity.pvp.BullDemonEntity;
 import ladysnake.mouthminigame.common.entity.pvp.MacePvperEntity;
 import ladysnake.mouthminigame.common.entity.pvp.PaperEntity;

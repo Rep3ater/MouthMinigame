@@ -1,10 +1,12 @@
 package ladysnake.mouthminigame.common.entity.pvp;
 
+import java.util.UUID;
+
 import ladysnake.mouthminigame.common.entity.MouthEntities;
-import ladysnake.mouthminigame.common.network.PaperOpenPayload;
 import ladysnake.mouthminigame.common.item.QuizPaperItem;
+import ladysnake.mouthminigame.common.quiz.PaperOpenPayload;
+import ladysnake.mouthminigame.common.quiz.QuizPaper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -19,8 +21,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.UUID;
 
 /**
  * A physical paper floating in front of a PvP mob. Right-clicking opens the answer GUI;

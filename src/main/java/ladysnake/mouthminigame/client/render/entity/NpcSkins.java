@@ -1,12 +1,12 @@
 package ladysnake.mouthminigame.client.render.entity;
 
+import java.util.Map;
+
 import ladysnake.mouthminigame.MouthMinigameMod;
-import ladysnake.mouthminigame.common.entity.DialogueNpc;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.Map;
 
 final class NpcSkins {
     private static final String DIRECTORY = "textures/entity/fresh_moves/";

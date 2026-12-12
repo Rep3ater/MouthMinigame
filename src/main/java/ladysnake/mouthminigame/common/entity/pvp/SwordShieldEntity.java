@@ -1,5 +1,6 @@
 package ladysnake.mouthminigame.common.entity.pvp;
 
+import ladysnake.mouthminigame.common.quiz.QuizPaper;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;

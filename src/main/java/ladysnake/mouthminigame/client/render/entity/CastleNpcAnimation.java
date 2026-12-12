@@ -11,7 +11,7 @@ import com.zigythebird.playeranimcore.enums.PlayState;
 import com.zigythebird.playeranimcore.math.Vec3f;
 import com.zigythebird.playeranimcore.molang.MolangLoader;
 import ladysnake.mouthminigame.MouthMinigameMod;
-import ladysnake.mouthminigame.common.entity.DialogueNpc;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 

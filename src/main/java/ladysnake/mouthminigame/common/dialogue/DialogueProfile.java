@@ -1,11 +1,11 @@
 package ladysnake.mouthminigame.common.dialogue;
 
+import java.util.Locale;
+
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
-import ladysnake.mouthminigame.common.entity.DialogueNpc;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import net.minecraft.world.entity.Entity;
-
-import java.util.Locale;
 
 public enum DialogueProfile {
     ASMODAY,

@@ -1,6 +1,7 @@
 package ladysnake.mouthminigame.common.effect;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.identity.UnknownIdentityEffects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Items;

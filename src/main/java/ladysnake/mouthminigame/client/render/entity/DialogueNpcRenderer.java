@@ -1,7 +1,7 @@
 package ladysnake.mouthminigame.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import ladysnake.mouthminigame.common.entity.DialogueNpc;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;

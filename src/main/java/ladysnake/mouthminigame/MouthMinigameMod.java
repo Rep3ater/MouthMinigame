@@ -1,28 +1,35 @@
 package ladysnake.mouthminigame;
 
+import ladysnake.mouthminigame.client.MouthMinigameClient;
+import ladysnake.mouthminigame.common.asmoday.AsmodayArtifacts;
+import ladysnake.mouthminigame.common.asmoday.AsmodayRevealNetworking;
+import ladysnake.mouthminigame.common.asmoday.AsmodaySequence;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
-import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
+import ladysnake.mouthminigame.common.castle.CastleStructure;
+import ladysnake.mouthminigame.common.castle.MaidCleanupNetworking;
+import ladysnake.mouthminigame.common.chase.MouthChaseMinigame;
+import ladysnake.mouthminigame.common.command.LingoCommand;
 import ladysnake.mouthminigame.common.command.MouthCommand;
-import ladysnake.mouthminigame.common.entity.MouthChaseMinigame;
-import ladysnake.mouthminigame.common.entity.MouthEntities;
-import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
-import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
-import ladysnake.mouthminigame.common.item.MouthItems;
-import ladysnake.mouthminigame.common.item.AsmodaysSpearMomentum;
-import ladysnake.mouthminigame.common.network.PaperNetworking;
-import ladysnake.mouthminigame.common.network.CutsceneNetworking;
-import ladysnake.mouthminigame.common.network.MaidCleanupNetworking;
-import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
 import ladysnake.mouthminigame.common.cutscene.Cutscene;
-import ladysnake.mouthminigame.common.effect.UnknownIdentityEffects;
-import ladysnake.mouthminigame.common.network.UnknownIdentityNetworking;
-import ladysnake.mouthminigame.common.network.UnknownIdentitySync;
+import ladysnake.mouthminigame.common.cutscene.CutsceneNetworking;
+import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
+import ladysnake.mouthminigame.common.dialogue.LingoDictionary;
+import ladysnake.mouthminigame.common.drunk.DrunkHandler;
+import ladysnake.mouthminigame.common.drunk.VodkaShotNetworking;
+import ladysnake.mouthminigame.common.effect.MouthPotions;
+import ladysnake.mouthminigame.common.entity.MouthEntities;
+import ladysnake.mouthminigame.common.entity.pvp.AbstractPvpPlayerMob;
+import ladysnake.mouthminigame.common.identity.UnknownIdentityEffects;
+import ladysnake.mouthminigame.common.identity.UnknownIdentityNetworking;
+import ladysnake.mouthminigame.common.identity.UnknownIdentitySync;
+import ladysnake.mouthminigame.common.item.AsmodaysSpearMomentum;
+import ladysnake.mouthminigame.common.item.MouthItems;
+import ladysnake.mouthminigame.common.quiz.PaperNetworking;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
-import ladysnake.mouthminigame.common.world.CastleStructure;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.entity.Mob;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -31,6 +38,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(MouthMinigameMod.MOD_ID)
 public final class MouthMinigameMod {
@@ -39,7 +47,7 @@ public final class MouthMinigameMod {
     public MouthMinigameMod(IEventBus modEventBus) {
         aliasLegacyIds(MouthBlocks.BLOCKS, MouthBlocks.ITEMS, MouthItems.ITEMS, MouthEntities.ENTITY_TYPES,
             MouthSoundEvents.SOUND_EVENTS, UnknownIdentityEffects.MOB_EFFECTS,
-            ladysnake.mouthminigame.common.effect.MouthPotions.POTIONS);
+            MouthPotions.POTIONS);
         modEventBus.addListener(DialogueNetworking::register);
         MouthBlocks.BLOCKS.register(modEventBus);
         MouthBlocks.ITEMS.register(modEventBus);
@@ -48,10 +56,10 @@ public final class MouthMinigameMod {
         MouthSoundEvents.SOUND_EVENTS.register(modEventBus);
         CastleStructure.register(modEventBus);
         UnknownIdentityEffects.MOB_EFFECTS.register(modEventBus);
-        ladysnake.mouthminigame.common.effect.MouthPotions.POTIONS.register(modEventBus);
-        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.effect.MouthPotions::registerBrewing);
+        MouthPotions.POTIONS.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(MouthPotions::registerBrewing);
         modEventBus.addListener(UnknownIdentityNetworking::registerPayloadHandlers);
-        modEventBus.addListener(ladysnake.mouthminigame.common.network.AsmodayRevealNetworking::registerPayloadHandlers);
+        modEventBus.addListener(AsmodayRevealNetworking::registerPayloadHandlers);
         // Register vodka-shot networking on integrated and dedicated servers.
         modEventBus.addListener(VodkaShotNetworking::registerPayloadHandlers);
         modEventBus.addListener(MaidCleanupNetworking::registerPayloadHandlers);
@@ -64,13 +72,13 @@ public final class MouthMinigameMod {
         modEventBus.addListener(MouthMinigameMod::onEntityAttributes);
 
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onServerTick);
-        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.entity.AsmodayArtifacts::onPlayerClone);
+        NeoForge.EVENT_BUS.addListener(AsmodayArtifacts::onPlayerClone);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerLogout);
         NeoForge.EVENT_BUS.addListener(AsmodaysSpearMomentum::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(MouthMinigameMod::onRegisterCommands);
-        NeoForge.EVENT_BUS.addListener(ladysnake.mouthminigame.common.dialogue.LingoDictionary::onLogin);
+        NeoForge.EVENT_BUS.addListener(LingoDictionary::onLogin);
         UnknownIdentitySync.register();
 
         if (FMLEnvironment.dist.isClient()) {
@@ -122,27 +130,27 @@ public final class MouthMinigameMod {
 
     private static void onEntityAttributes(EntityAttributeCreationEvent event) {
         event.put(MouthEntities.ASMODAY.get(), Mob.createMobAttributes()
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 666.0D)
+            .add(Attributes.MAX_HEALTH, 666.0D)
             // Asmoday's spear adds +6, for 40 damage per full-strength hit.
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 34.0D)
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 48.0D)
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.18D)
+            .add(Attributes.ATTACK_DAMAGE, 34.0D)
+            .add(Attributes.FOLLOW_RANGE, 48.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.18D)
             .build());
         event.put(MouthEntities.BELETH.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BAAL.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.PURSON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.BAAL_CITIZEN.get(), Mob.createMobAttributes()
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.23D)
+            .add(Attributes.MOVEMENT_SPEED, 0.23D)
             .build());
         event.put(MouthEntities.MAID.get(), Mob.createMobAttributes()
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10D)
+            .add(Attributes.MOVEMENT_SPEED, 0.10D)
             .build());
         event.put(MouthEntities.THRONE_DEMON.get(), Mob.createMobAttributes().build());
         event.put(MouthEntities.KNIGHT.get(), Mob.createMobAttributes()
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 28.0D)
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.28D)
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 6.0D)
-            .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 24.0D)
+            .add(Attributes.MAX_HEALTH, 28.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.28D)
+            .add(Attributes.ATTACK_DAMAGE, 6.0D)
+            .add(Attributes.FOLLOW_RANGE, 24.0D)
             .build());
         event.put(MouthEntities.BULL_DEMON.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
         event.put(MouthEntities.SWORD_SHIELD.get(), AbstractPvpPlayerMob.createBasePvpAttributes().build());
@@ -152,14 +160,14 @@ public final class MouthMinigameMod {
     private static void onServerTick(ServerTickEvent.Post event) {
         DialogueNetworking.tick(event.getServer());
         VodkaShotNetworking.tick(event.getServer());
-        ladysnake.mouthminigame.common.drunk.DrunkHandler.tick(event.getServer());
+        DrunkHandler.tick(event.getServer());
         Cutscene.tick(event.getServer());
         MouthChaseMinigame.tick(event.getServer());
         AsmodaySequence.tick(event.getServer());
     }
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(ladysnake.mouthminigame.common.command.LingoCommand.command());
+        event.getDispatcher().register(LingoCommand.command());
         event.getDispatcher().register(MouthCommand.mouthCommand());
         event.getDispatcher().register(MouthCommand.asmodaeCommand());
         event.getDispatcher().register(MouthCommand.asmodayDecisionCommand());

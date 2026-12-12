@@ -1,11 +1,16 @@
 package ladysnake.mouthminigame.common.entity;
 
+import java.util.UUID;
+
 import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.asmoday.AsmodayArtifacts;
+import ladysnake.mouthminigame.common.asmoday.AsmodaySequence;
 import ladysnake.mouthminigame.common.block.MouthBlocks;
-import ladysnake.mouthminigame.common.cutscene.Cutscene;
-import ladysnake.mouthminigame.common.asmodeus.AsmodaySequence;
-import ladysnake.mouthminigame.common.item.MouthItems;
+import ladysnake.mouthminigame.common.castle.CastleSecurity;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
+import ladysnake.mouthminigame.common.cutscene.Cutscene;
+import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,14 +18,15 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -32,18 +38,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.util.Mth;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-
-import java.util.UUID;
 
 public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
     private static final EntityDataAccessor<Boolean> FINALE =

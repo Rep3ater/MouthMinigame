@@ -1,6 +1,6 @@
 package ladysnake.mouthminigame.mixin.client;
 
-import ladysnake.mouthminigame.client.UnknownIdentityClientState;
+import ladysnake.mouthminigame.client.identity.UnknownIdentityClientState;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resources.PlayerSkin;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,5 +1,6 @@
 package ladysnake.mouthminigame.common.entity.pvp;
 
+import ladysnake.mouthminigame.common.quiz.QuizPaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;

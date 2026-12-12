@@ -1,28 +1,3 @@
-/place template kingsrequiem:beleth_castle ~ ~-13 ~
-/place template kingsrequiem:asmoday_castle ~ ~-13 ~
-/summon kingsrequiem:asmoday
-/asmodeus throne @e[type=kingsrequiem:asmoday,limit=1,sort=nearest] true
-/summon kingsrequiem:maid ~2 ~ ~
-=======
-/mouth arena start
-/time set day
-/effect give @p mouthminigame:unknown_identity
-/effect give @p mouthminigame:unknown_identity infinite 1 true
-/kill 274d83a4-5761-4ee5-b267-38e9116ca417
-/mouth challenge 66
-/mouth challenge
-/mouth challenge 2
-/time set day
-/asmodeus
-/effect clear
-/mouth stop
-/asmodeus
-/effect give @s minecraft:strength 40 266
-/effect give @s minecraft:strength 40 25
-/summon mouthminigame:asmoday
-/effect clear
-/asmodeus
-/effect give @s minecraft:strength 40 25
 /summon mouthminigame:asmoday
 /asmodeus
 /effect give @s minecraft:strength 40 25
@@ -101,3 +76,28 @@
 /weather clear
 /place template kingsrequiem:renaissance_palace ~ ~-5 ~
 /weather clear
+/time set midnight
+/time set day
+/time set midnight
+/give @s kingsrequiem:asmoday_eyes
+/give @s kingsrequiem:lambs_skin
+/give @s kingsrequiem:bull_eyes
+/place template kingsrequiem:asmoday_castle
+/asmodaydecision kill
+/place template kingsrequiem:asmoday_castle
+/give @s kingsrequiem:asmoday_eyes
+/give @s kingsrequiem:lambs_skin
+/give @s kingsrequiem:bull_eyes
+/time set midnight
+/tick rate 40
+/tick rate 400
+/tick rate 20
+/tick rate 400
+/time set midnight
+/enchant @s minecraft:wind_burst 3
+/enchant @s minecraft:wind_burst 1
+/enchant @s minecraft:wind_burst 5
+/enchant @s minecraft:wind_burst 3
+/enchant @s minecraft:density 5
+/effect give @s minecraft:resistance infinite 255 true
+/tick rate 20

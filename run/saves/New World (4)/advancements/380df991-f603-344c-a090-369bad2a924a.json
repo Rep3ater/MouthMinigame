@@ -1,0 +1,35 @@
+{
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-11 15:51:03 -0300"
+    },
+    "done": true
+  },
+  "minecraft:adventure/root": {
+    "criteria": {
+      "killed_by_something": "2026-12-11 15:53:27 -0300"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:savanna_plateau": "2026-12-11 15:51:03 -0300",
+      "minecraft:dripstone_caves": "2026-12-11 15:54:30 -0300",
+      "minecraft:savanna": "2026-12-11 15:51:13 -0300"
+    },
+    "done": false
+  },
+  "minecraft:nether/netherite_armor": {
+    "criteria": {
+      "netherite_armor": "2026-12-11 15:53:44 -0300"
+    },
+    "done": true
+  },
+  "minecraft:adventure/who_needs_rockets": {
+    "criteria": {
+      "who_needs_rockets": "2026-12-11 15:57:43 -0300"
+    },
+    "done": true
+  },
+  "DataVersion": 3955
+}

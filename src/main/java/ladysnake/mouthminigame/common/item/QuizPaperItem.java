@@ -1,6 +1,6 @@
 package ladysnake.mouthminigame.common.item;
 
-import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
+import ladysnake.mouthminigame.common.quiz.QuizPaper;
 import net.minecraft.world.item.Item;
 
 public class QuizPaperItem extends Item {

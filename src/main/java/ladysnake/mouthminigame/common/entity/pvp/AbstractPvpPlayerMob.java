@@ -1,7 +1,7 @@
 package ladysnake.mouthminigame.common.entity.pvp;
 
-import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
-import ladysnake.mouthminigame.common.network.PaperOpenPayload;
+import ladysnake.mouthminigame.common.quiz.PaperOpenPayload;
+import ladysnake.mouthminigame.common.quiz.QuizPaper;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

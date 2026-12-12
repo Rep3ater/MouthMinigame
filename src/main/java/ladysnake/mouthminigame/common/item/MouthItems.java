@@ -1,7 +1,7 @@
 package ladysnake.mouthminigame.common.item;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
-import ladysnake.mouthminigame.common.entity.pvp.QuizPaper;
+import ladysnake.mouthminigame.common.quiz.QuizPaper;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;

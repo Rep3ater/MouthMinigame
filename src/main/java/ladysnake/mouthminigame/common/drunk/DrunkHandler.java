@@ -4,10 +4,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
-import ladysnake.mouthminigame.common.effect.UnknownIdentityEffects;
-import ladysnake.mouthminigame.common.network.DrunkLeanPayload;
-import ladysnake.mouthminigame.common.network.DrunkRagdollPayload;
-import net.neoforged.neoforge.network.PacketDistributor;
+
+import ladysnake.mouthminigame.common.identity.UnknownIdentityEffects;
 import ladysnake.mouthminigame.common.sound.MouthSoundEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Pose;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Server-side drunkenness: stacking levels per shot plus the ragdoll pose. */

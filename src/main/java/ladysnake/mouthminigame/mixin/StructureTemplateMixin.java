@@ -1,6 +1,6 @@
 package ladysnake.mouthminigame.mixin;
 
-import ladysnake.mouthminigame.common.world.CastleFurniture;
+import ladysnake.mouthminigame.common.castle.CastleFurniture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;

@@ -1,7 +1,7 @@
 package ladysnake.mouthminigame.common.block;
 
+import ladysnake.mouthminigame.common.drunk.VodkaShotNetworking;
 import ladysnake.mouthminigame.common.item.MouthItems;
-import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;

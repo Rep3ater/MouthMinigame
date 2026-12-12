@@ -1,14 +1,14 @@
-[11Dec2026 15:16:33.805] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.172, --assetIndex, 17, --assetsDir, C:\\Users\\gusta\\.gradle\\caches\\neoformruntime\\assets, --gameDir, ., --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.172, --fml.neoFormVersion, 20240808.144430]
-[11Dec2026 15:16:33.811] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.11+10-LTS
-[11Dec2026 15:16:33.813] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.11 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
-[11Dec2026 15:16:34.067] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
-[11Dec2026 15:16:34.387] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
-[11Dec2026 15:16:34.735] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
-[11Dec2026 15:16:34.964] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/gusta/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23138!/ Service=ModLauncher Env=CLIENT
-[11Dec2026 15:16:35.145] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: NVIDIA GeForce GTX 1650/PCIe/SSE2 GL version 4.6.0 NVIDIA 621.14, NVIDIA Corporation
-[11Dec2026 15:16:35.755] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: library:mochafloats. Using Mod File: C:\Users\gusta\.gradle\caches\modules-2\files-2.1\com.zigythebird\mochafloats\4.1.0\c4e68ebc2dee2938dc39fd4b6cc78a116f651975\mochafloats-4.1.0.jar
-[11Dec2026 15:16:35.756] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
-[11Dec2026 15:16:35.758] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+[11Dec2026 15:46:43.149] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.172, --assetIndex, 17, --assetsDir, C:\\Users\\gusta\\.gradle\\caches\\neoformruntime\\assets, --gameDir, ., --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.172, --fml.neoFormVersion, 20240808.144430]
+[11Dec2026 15:46:43.156] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.11+10-LTS
+[11Dec2026 15:46:43.158] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.11 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[11Dec2026 15:46:43.522] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[11Dec2026 15:46:43.757] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[11Dec2026 15:46:44.086] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[11Dec2026 15:46:44.297] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/gusta/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23138!/ Service=ModLauncher Env=CLIENT
+[11Dec2026 15:46:44.449] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: NVIDIA GeForce GTX 1650/PCIe/SSE2 GL version 4.6.0 NVIDIA 621.14, NVIDIA Corporation
+[11Dec2026 15:46:44.935] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: library:mochafloats. Using Mod File: C:\Users\gusta\.gradle\caches\modules-2\files-2.1\com.zigythebird\mochafloats\4.1.0\c4e68ebc2dee2938dc39fd4b6cc78a116f651975\mochafloats-4.1.0.jar
+[11Dec2026 15:46:44.936] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
+[11Dec2026 15:46:44.937] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
@@ -19,102 +19,1033 @@
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.172 (neoforge)
 		Player Animation Library 1.1.6+mc.1.21.1 (player_animation_library)
-[11Dec2026 15:16:37.387] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
-[11Dec2026 15:16:37.402] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
-[11Dec2026 15:16:37.455] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.172, --gameDir, ., --assetsDir, C:\Users\gusta\.gradle\caches\neoformruntime\assets, --assetIndex, 17]
-[11Dec2026 15:16:37.697] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
-[11Dec2026 15:16:38.077] [main/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
-[11Dec2026 15:16:38.082] [main/WARN] [mixin/]: Error loading class: net/irisshaders/batchedentityrendering/impl/FullyBufferedMultiBufferSource (java.lang.ClassNotFoundException: net.irisshaders.batchedentityrendering.impl.FullyBufferedMultiBufferSource)
-[11Dec2026 15:16:38.084] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/layer/InnerWrappedRenderType (java.lang.ClassNotFoundException: net.irisshaders.iris.layer.InnerWrappedRenderType)
-[11Dec2026 15:16:38.085] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/layer/OuterWrappedRenderType (java.lang.ClassNotFoundException: net.irisshaders.iris.layer.OuterWrappedRenderType)
-[11Dec2026 15:16:38.087] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/skinlayers/render/CustomizableModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.render.CustomizableModelPart)
-[11Dec2026 15:16:38.308] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
-[11Dec2026 15:16:40.355] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 395 milliseconds
-[11Dec2026 15:16:47.542] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[11Dec2026 15:16:47.544] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[11Dec2026 15:16:47.549] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[11Dec2026 15:16:47.550] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[11Dec2026 15:16:47.552] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[11Dec2026 15:16:47.721] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Mods%20developer/MouthMinigame/build/moddev/artifacts/neoforge-21.1.172.jar%23191!/assets/.mcassetsroot' uses unexpected schema
-[11Dec2026 15:16:47.721] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Mods%20developer/MouthMinigame/build/moddev/artifacts/neoforge-21.1.172.jar%23191!/data/.mcassetsroot' uses unexpected schema
-[11Dec2026 15:16:47.756] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[11Dec2026 15:16:47.773] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
-[11Dec2026 15:16:47.957] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
-[11Dec2026 15:16:48.272] [modloading-worker-0/INFO] [Entity Texture Features/]: Loading Entity Texture Features, you just lost the game.
-[11Dec2026 15:16:48.291] [modloading-worker-0/INFO] [Entity Texture Features/]: [ETF]: Modifying ETF Render State constructor because: for EMF
-[11Dec2026 15:16:48.293] [modloading-worker-0/INFO] [traben.entity_model_features.EMF/]: Loading Entity Model Features, special thanks to Cody, top donator!
-[11Dec2026 15:16:48.342] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
-[11Dec2026 15:16:48.517] [modloading-worker-0/INFO] [Entity Texture Features/]: [ETF]: 6 new ETF Random Properties registered by entity_model_features
-[11Dec2026 15:16:49.750] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [kingsrequiem]
-[11Dec2026 15:16:50.429] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/entity_model_features, mod/entity_texture_features, mod/player_animation_library, mod/kingsrequiem, mod/geckolib, mod/neoforge, file/Expressive Fresh Moves.zip
-[11Dec2026 15:16:50.650] [Worker-Main-5/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
-[11Dec2026 15:16:50.656] [Render thread/INFO] [EMF/]: [EMF]: EMF did not find the Iris API, disabling shadow pass detection
-[11Dec2026 15:16:50.742] [Worker-Main-1/ERROR] [net.minecraft.Util/]: Invalid path in pack: kingsrequiem:textures/item/lamb's skin.png, ignoring
-[11Dec2026 15:16:50.933] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
-[11Dec2026 15:16:51.025] [Worker-Main-1/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture kingsrequiem:item/purshottam_paper with size 143x180 limits mip level from 4 to 0
-[11Dec2026 15:16:51.831] [Worker-Main-1/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'kingsrequiem:item/maid_spawn_egg' referenced from: kingsrequiem:item/maid_spawn_egg: java.io.FileNotFoundException: kingsrequiem:models/item/maid_spawn_egg.json
-[11Dec2026 15:16:51.835] [Worker-Main-1/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'kingsrequiem:item/knight_spawn_egg' referenced from: kingsrequiem:item/knight_spawn_egg: java.io.FileNotFoundException: kingsrequiem:models/item/knight_spawn_egg.json
-[11Dec2026 15:16:52.903] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
-[11Dec2026 15:16:52.903] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
-[11Dec2026 15:16:53.043] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Headphones (Realtek(R) Audio)
-[11Dec2026 15:16:53.044] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
-[11Dec2026 15:16:53.188] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
-[11Dec2026 15:16:53.200] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
-[11Dec2026 15:16:53.200] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
-[11Dec2026 15:16:53.201] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
-[11Dec2026 15:16:53.202] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
-[11Dec2026 15:16:53.206] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
-[11Dec2026 15:16:53.207] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
-[11Dec2026 15:16:53.207] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
-[11Dec2026 15:16:53.207] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
-[11Dec2026 15:16:54.519] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[11Dec2026 15:16:54.521] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[11Dec2026 15:16:54.522] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
-[11Dec2026 15:16:54.522] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[11Dec2026 15:16:54.522] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
-[11Dec2026 15:16:54.600] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
-[11Dec2026 15:16:54.762] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
-[11Dec2026 15:16:54.772] [Render thread/INFO] [Entity Texture Features/]: [ETF]: reloading ETF data.
-[11Dec2026 15:16:54.780] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
-[11Dec2026 15:16:54.789] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
-[11Dec2026 15:17:10.297] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1290 recipes
-[11Dec2026 15:17:10.550] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1401 advancements
-[11Dec2026 15:17:11.079] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
-[11Dec2026 15:17:11.085] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
-[11Dec2026 15:17:11.153] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
-[11Dec2026 15:17:11.153] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
-[11Dec2026 15:17:12.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
-[11Dec2026 15:17:13.241] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
-[11Dec2026 15:17:13.241] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
-[11Dec2026 15:17:13.390] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
-[11Dec2026 15:17:13.403] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 766 ms
-[11Dec2026 15:17:13.477] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
-[11Dec2026 15:17:13.477] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
-[11Dec2026 15:17:14.521] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:caeb6209] logged in with entity id 13 at (90.00651130601828, 137.90775197086978, 268.8762751750442)
-[11Dec2026 15:17:14.610] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
-[11Dec2026 15:17:14.823] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 90 advancements
-[11Dec2026 15:17:15.015] [Render thread/INFO] [EMF/]: [EMF]: Custom model support for Sodium vertex writing unavailable (Likely just an incompatible or missing Sodium): java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.api.vertex.buffer.VertexBufferWriter
-[11Dec2026 15:17:15.365] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
-[11Dec2026 15:17:15.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[11Dec2026 15:17:15.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[11Dec2026 15:17:15.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[11Dec2026 15:21:22.579] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Loaded template "kingsrequiem:renaissance_palace" at 141, 149, 345]
-[11Dec2026 15:21:22.587] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Loaded template "kingsrequiem:renaissance_palace" at 141, 149, 345
-[11Dec2026 15:21:27.867] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the weather to clear]
-[11Dec2026 15:21:27.869] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the weather to clear
-[11Dec2026 15:22:47.400] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
-[11Dec2026 15:22:47.457] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
-[11Dec2026 15:22:47.458] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
-[11Dec2026 15:22:47.474] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
-[11Dec2026 15:22:47.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
-[11Dec2026 15:22:47.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
-[11Dec2026 15:22:47.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
-[11Dec2026 15:22:47.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[11Dec2026 15:22:47.931] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[11Dec2026 15:22:47.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[11Dec2026 15:22:47.953] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (New World (2)): All chunks are saved
-[11Dec2026 15:22:47.954] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[11Dec2026 15:22:47.954] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[11Dec2026 15:22:47.954] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
-[11Dec2026 15:22:48.088] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
-[11Dec2026 15:22:48.097] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:46:46.353] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[11Dec2026 15:46:46.358] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[11Dec2026 15:46:46.385] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.172, --gameDir, ., --assetsDir, C:\Users\gusta\.gradle\caches\neoformruntime\assets, --assetIndex, 17]
+[11Dec2026 15:46:46.586] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[11Dec2026 15:46:46.944] [main/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
+[11Dec2026 15:46:46.946] [main/WARN] [mixin/]: Error loading class: net/irisshaders/batchedentityrendering/impl/FullyBufferedMultiBufferSource (java.lang.ClassNotFoundException: net.irisshaders.batchedentityrendering.impl.FullyBufferedMultiBufferSource)
+[11Dec2026 15:46:46.948] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/layer/InnerWrappedRenderType (java.lang.ClassNotFoundException: net.irisshaders.iris.layer.InnerWrappedRenderType)
+[11Dec2026 15:46:46.949] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/layer/OuterWrappedRenderType (java.lang.ClassNotFoundException: net.irisshaders.iris.layer.OuterWrappedRenderType)
+[11Dec2026 15:46:46.950] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/skinlayers/render/CustomizableModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.render.CustomizableModelPart)
+[11Dec2026 15:46:47.138] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[11Dec2026 15:46:49.308] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 325 milliseconds
+[11Dec2026 15:46:55.041] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[11Dec2026 15:46:55.043] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[11Dec2026 15:46:55.046] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[11Dec2026 15:46:55.048] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[11Dec2026 15:46:55.050] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[11Dec2026 15:46:55.190] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Mods%20developer/MouthMinigame/build/moddev/artifacts/neoforge-21.1.172.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[11Dec2026 15:46:55.190] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Mods%20developer/MouthMinigame/build/moddev/artifacts/neoforge-21.1.172.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[11Dec2026 15:46:55.222] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11Dec2026 15:46:55.241] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[11Dec2026 15:46:55.386] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[11Dec2026 15:46:55.615] [modloading-worker-0/INFO] [Entity Texture Features/]: Loading Entity Texture Features, did you know this mod was made because I missed the glowing drowned textures in the Fresh animations addons.
+[11Dec2026 15:46:55.635] [modloading-worker-0/INFO] [Entity Texture Features/]: [ETF]: Modifying ETF Render State constructor because: for EMF
+[11Dec2026 15:46:55.636] [modloading-worker-0/INFO] [traben.entity_model_features.EMF/]: Loading Entity Model Features, one of the mods ever made!
+[11Dec2026 15:46:55.662] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
+[11Dec2026 15:46:55.858] [modloading-worker-0/INFO] [Entity Texture Features/]: [ETF]: 6 new ETF Random Properties registered by entity_model_features
+[11Dec2026 15:46:56.821] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [kingsrequiem]
+[11Dec2026 15:46:57.351] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/entity_model_features, mod/entity_texture_features, mod/player_animation_library, mod/kingsrequiem, mod/geckolib, mod/neoforge, file/Expressive Fresh Moves.zip
+[11Dec2026 15:46:57.509] [Render thread/INFO] [EMF/]: [EMF]: EMF did not find the Iris API, disabling shadow pass detection
+[11Dec2026 15:46:57.513] [Worker-Main-9/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[11Dec2026 15:46:57.575] [Worker-Main-1/ERROR] [net.minecraft.Util/]: Invalid path in pack: kingsrequiem:textures/item/lamb's skin.png, ignoring
+[11Dec2026 15:46:57.681] [Worker-Main-8/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[11Dec2026 15:46:57.841] [Worker-Main-1/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture kingsrequiem:item/purshottam_paper with size 143x180 limits mip level from 4 to 0
+[11Dec2026 15:46:58.538] [Worker-Main-5/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'kingsrequiem:item/maid_spawn_egg' referenced from: kingsrequiem:item/maid_spawn_egg: java.io.FileNotFoundException: kingsrequiem:models/item/maid_spawn_egg.json
+[11Dec2026 15:46:58.543] [Worker-Main-5/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'kingsrequiem:item/knight_spawn_egg' referenced from: kingsrequiem:item/knight_spawn_egg: java.io.FileNotFoundException: kingsrequiem:models/item/knight_spawn_egg.json
+[11Dec2026 15:46:59.370] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[11Dec2026 15:46:59.370] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[11Dec2026 15:46:59.513] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Headphones (Realtek(R) Audio)
+[11Dec2026 15:46:59.513] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[11Dec2026 15:46:59.624] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[11Dec2026 15:46:59.631] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[11Dec2026 15:46:59.632] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[11Dec2026 15:46:59.632] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[11Dec2026 15:46:59.633] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[11Dec2026 15:46:59.638] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[11Dec2026 15:46:59.638] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[11Dec2026 15:46:59.639] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[11Dec2026 15:46:59.639] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[11Dec2026 15:47:00.692] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[11Dec2026 15:47:00.693] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[11Dec2026 15:47:00.693] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[11Dec2026 15:47:00.694] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[11Dec2026 15:47:00.694] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[11Dec2026 15:47:00.724] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[11Dec2026 15:47:00.779] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[11Dec2026 15:47:00.785] [Render thread/INFO] [Entity Texture Features/]: [ETF]: reloading ETF data.
+[11Dec2026 15:47:00.790] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:47:00.797] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:47:12.601] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1290 recipes
+[11Dec2026 15:47:12.801] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1401 advancements
+[11Dec2026 15:47:13.200] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:47:13.205] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:47:13.266] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[11Dec2026 15:47:13.266] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[11Dec2026 15:47:14.532] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[11Dec2026 15:47:15.011] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[11Dec2026 15:47:15.053] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 8%
+[11Dec2026 15:47:15.191] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[11Dec2026 15:47:15.202] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 656 ms
+[11Dec2026 15:47:15.281] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[11Dec2026 15:47:15.281] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[11Dec2026 15:47:16.144] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:d6c663f8] logged in with entity id 13 at (226.55591006868312, 164.52281097818135, 389.04940614669545)
+[11Dec2026 15:47:16.206] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[11Dec2026 15:47:16.426] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 90 advancements
+[11Dec2026 15:47:16.596] [Render thread/INFO] [EMF/]: [EMF]: Custom model support for Sodium vertex writing unavailable (Likely just an incompatible or missing Sodium): java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.api.vertex.buffer.VertexBufferWriter
+[11Dec2026 15:48:08.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 18000]
+[11Dec2026 15:48:08.974] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 18000
+[11Dec2026 15:48:13.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:48:13.106] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:48:33.953] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:48:33.957] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:48:36.779] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:48:36.790] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:48:38.706] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 90 advancements
+[11Dec2026 15:49:09.279] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:49:09.291] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:49:14.053] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 1000]
+[11Dec2026 15:49:14.058] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 1000
+[11Dec2026 15:49:16.992] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 18000]
+[11Dec2026 15:49:16.994] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 18000
+[11Dec2026 15:49:23.410] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gave 1 [Asmodeus's Cracked Horn] to Dev]
+[11Dec2026 15:49:23.424] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 1 [Asmodeus's Cracked Horn] to Dev
+[11Dec2026 15:49:27.830] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gave 1 [Lamb's Skin] to Dev]
+[11Dec2026 15:49:27.841] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 1 [Lamb's Skin] to Dev
+[11Dec2026 15:49:31.581] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gave 1 [Bull's Eyes] to Dev]
+[11Dec2026 15:49:31.591] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 1 [Bull's Eyes] to Dev
+[11Dec2026 15:49:32.101] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:49:32.108] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:49:51.812] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:49:51.825] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:50:01.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Loaded template "kingsrequiem:asmoday_castle" at 169, 135, 184]
+[11Dec2026 15:50:01.508] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Loaded template "kingsrequiem:asmoday_castle" at 169, 135, 184
+[11Dec2026 15:50:45.712] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You cannot make that choice right now. Right-click the final Asmoday during Chapter 3.
+[11Dec2026 15:50:50.393] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:50:50.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:50:50.432] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:50:50.432] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:50:51.153] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[11Dec2026 15:50:51.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[11Dec2026 15:50:51.169] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[11Dec2026 15:50:51.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[11Dec2026 15:50:51.219] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[11Dec2026 15:50:51.220] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[11Dec2026 15:50:51.317] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:50:51.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:50:51.474] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:50:51.484] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (New World (2)): All chunks are saved
+[11Dec2026 15:50:51.484] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11Dec2026 15:50:51.484] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11Dec2026 15:50:51.484] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[11Dec2026 15:50:51.642] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:50:51.649] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:50:53.692] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1290 recipes
+[11Dec2026 15:50:53.762] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1401 advancements
+[11Dec2026 15:50:55.831] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:50:55.836] [Render thread/INFO] [Entity Texture Features/]: [ETF]: emissive suffixes loaded: [_e]
+[11Dec2026 15:50:55.845] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[11Dec2026 15:50:55.845] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[11Dec2026 15:50:59.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[11Dec2026 15:50:59.817] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[11Dec2026 15:51:00.312] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[11Dec2026 15:51:00.811] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 18%
+[11Dec2026 15:51:01.300] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 18%
+[11Dec2026 15:51:01.837] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 51%
+[11Dec2026 15:51:02.303] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 51%
+[11Dec2026 15:51:02.790] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[11Dec2026 15:51:02.791] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 2993 ms
+[11Dec2026 15:51:02.793] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[11Dec2026 15:51:02.793] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[11Dec2026 15:51:02.994] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:df6641a2] logged in with entity id 3004 at (-0.5, 131.0, -4.5)
+[11Dec2026 15:51:03.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[11Dec2026 15:51:03.099] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[11Dec2026 15:51:05.313] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] That position is not loaded
+[11Dec2026 15:51:08.528] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Loaded template "kingsrequiem:asmoday_castle" at -3, 131, -5]
+[11Dec2026 15:51:08.543] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Loaded template "kingsrequiem:asmoday_castle" at -3, 131, -5
+[11Dec2026 15:51:16.956] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gave 1 [Asmodeus's Cracked Horn] to Dev]
+[11Dec2026 15:51:16.961] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 1 [Asmodeus's Cracked Horn] to Dev
+[11Dec2026 15:51:19.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gave 1 [Lamb's Skin] to Dev]
+[11Dec2026 15:51:19.027] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 1 [Lamb's Skin] to Dev
+[11Dec2026 15:51:21.628] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gave 1 [Bull's Eyes] to Dev]
+[11Dec2026 15:51:21.643] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 1 [Bull's Eyes] to Dev
+[11Dec2026 15:51:26.772] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 18000]
+[11Dec2026 15:51:26.777] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 18000
+[11Dec2026 15:51:30.705] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:51:30.710] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:51:31.686] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:51:31.694] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:51:43.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:51:43.212] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:51:49.264] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the target tick rate to 40.0 per second]
+[11Dec2026 15:51:49.264] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the target tick rate to 40.0 per second
+[11Dec2026 15:51:56.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:51:56.644] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:52:01.552] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:52:01.561] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:52:09.401] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:52:09.412] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:52:14.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:52:14.428] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:52:20.736] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:52:20.745] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:52:23.213] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the target tick rate to 400.0 per second]
+[11Dec2026 15:52:23.215] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the target tick rate to 400.0 per second
+[11Dec2026 15:52:25.337] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 1051ms or 420 ticks behind
+[11Dec2026 15:52:27.780] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the target tick rate to 20.0 per second]
+[11Dec2026 15:52:27.781] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the target tick rate to 20.0 per second
+[11Dec2026 15:52:29.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:52:29.795] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:52:42.950] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:52:42.962] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:52:53.703] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:52:53.712] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:52:56.630] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the target tick rate to 400.0 per second]
+[11Dec2026 15:52:56.632] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the target tick rate to 400.0 per second
+[11Dec2026 15:52:58.286] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 1053ms or 421 ticks behind
+[11Dec2026 15:53:11.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:53:11.813] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:53:17.751] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 18000]
+[11Dec2026 15:53:17.763] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 18000
+[11Dec2026 15:53:18.593] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:53:18.597] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:53:22.130] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 13594ms or 5437 ticks behind
+[11Dec2026 15:53:22.831] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] All three parts are yours. Asmoday has been weakened; the glowing king can now be challenged.
+[11Dec2026 15:53:27.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev was slain by Knight
+[11Dec2026 15:53:27.350] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was slain by Knight
+[11Dec2026 15:53:27.351] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 38 advancements
+[11Dec2026 15:53:30.186] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:53:30.201] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:53:33.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:53:33.281] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:53:34.119] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:53:34.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:53:34.189] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:53:34.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:53:34.216] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 1837ms or 734 ticks behind
+[11Dec2026 15:53:39.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:53:39.897] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:53:44.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has completed the challenge [Cover Me in Debris]
+[11Dec2026 15:53:44.682] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has completed the challenge [Cover Me in Debris]
+[11Dec2026 15:53:44.682] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 41 advancements
+[11Dec2026 15:53:52.965] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 8501ms or 3400 ticks behind
+[11Dec2026 15:54:03.155] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:54:03.164] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:54:15.581] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 12368ms or 4947 ticks behind
+[11Dec2026 15:54:25.848] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev was slain by Purushottam
+[11Dec2026 15:54:25.866] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was slain by Purushottam
+[11Dec2026 15:54:28.653] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 1054ms or 421 ticks behind
+[11Dec2026 15:54:29.299] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:54:29.315] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:54:30.736] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 41 advancements
+[11Dec2026 15:54:37.520] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:54:37.532] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:54:46.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:54:46.148] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:54:53.252] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity SwordShieldEntity['Purushottam'/8414, l='ServerLevel[New World]', x=25.50, y=-60.00, z=60.50] died: Purushottam was slain by Dev
+[11Dec2026 15:54:54.038] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 15137ms or 6055 ticks behind
+[11Dec2026 15:54:55.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:54:55.632] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:54:58.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:54:58.766] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:55:09.838] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:55:09.849] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:55:10.304] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:55:10.318] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:55:10.543] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:55:10.543] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:55:10.558] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 6270ms or 2508 ticks behind
+[11Dec2026 15:55:21.432] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Baal's Mace cannot support that enchantment
+[11Dec2026 15:55:22.849] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Baal's Mace cannot support that enchantment
+[11Dec2026 15:55:24.492] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Creative Mode]
+[11Dec2026 15:55:24.500] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[11Dec2026 15:55:28.503] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:55:28.518] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:55:28.870] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 8062ms or 3224 ticks behind
+[11Dec2026 15:55:29.883] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 5 is higher than the maximum level of 3 supported by that enchantment
+[11Dec2026 15:55:30.853] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied enchantment Wind Burst III to Dev's item]
+[11Dec2026 15:55:30.867] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied enchantment Wind Burst III to Dev's item
+[11Dec2026 15:55:34.622] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied enchantment Density V to Dev's item]
+[11Dec2026 15:55:34.633] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied enchantment Density V to Dev's item
+[11Dec2026 15:55:40.074] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity SwordShieldEntity['Purushottam'/9288, l='ServerLevel[New World]', x=26.50, y=-60.00, z=68.50] died: Purushottam was slain by Dev
+[11Dec2026 15:55:46.021] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity BullDemonEntity['Frederich'/9980, l='ServerLevel[New World]', x=31.50, y=-60.00, z=63.50] died: Frederich was slain by Dev
+[11Dec2026 15:55:51.755] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 12636ms or 5054 ticks behind
+[11Dec2026 15:55:53.071] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity MacePvperEntity['Barnabei'/10168, l='ServerLevel[New World]', x=21.50, y=-59.94, z=63.50] died: Barnabei was slain by Dev
+[11Dec2026 15:55:53.589] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:55:53.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:55:53.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:55:53.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:55:58.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev was slain by Mouth
+[11Dec2026 15:55:58.552] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was slain by Mouth
+[11Dec2026 15:56:01.816] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:56:01.818] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:56:05.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:56:05.567] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:56:05.858] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:56:05.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:56:05.977] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:56:05.977] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:56:05.988] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 3985ms or 1594 ticks behind
+[11Dec2026 15:56:23.107] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity SwordShieldEntity['Purushottam'/11457, l='ServerLevel[New World]', x=25.92, y=-60.00, z=68.02] died: Purushottam was slain by Dev
+[11Dec2026 15:56:24.535] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 8297ms or 3318 ticks behind
+[11Dec2026 15:56:28.455] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity BullDemonEntity['Frederich'/11859, l='ServerLevel[New World]', x=31.50, y=-60.00, z=63.50] died: Frederich was slain by Dev
+[11Dec2026 15:56:32.607] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity MacePvperEntity['Barnabei'/12044, l='ServerLevel[New World]', x=21.50, y=-59.94, z=63.50] died: Barnabei was slain by Dev
+[11Dec2026 15:56:33.085] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:56:33.097] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:56:33.156] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:56:33.156] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:56:37.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev was slain by Mouth
+[11Dec2026 15:56:37.919] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was slain by Mouth
+[11Dec2026 15:56:40.669] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 1050ms or 420 ticks behind
+[11Dec2026 15:56:42.054] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Spectator Mode]
+[11Dec2026 15:56:42.068] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[11Dec2026 15:56:46.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[11Dec2026 15:56:46.236] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[11Dec2026 15:56:46.524] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:56:46.536] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:56:46.656] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:56:46.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:56:52.332] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 1050ms or 420 ticks behind
+[11Dec2026 15:56:56.255] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Applied effect Resistance to Dev]
+[11Dec2026 15:56:56.268] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Resistance to Dev
+[11Dec2026 15:57:04.323] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity SwordShieldEntity['Purushottam'/13541, l='ServerLevel[New World]', x=28.50, y=-60.00, z=70.50] died: Purushottam was slain by Dev
+[11Dec2026 15:57:08.422] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity BullDemonEntity['Frederich'/13908, l='ServerLevel[New World]', x=33.50, y=-60.00, z=65.50] died: Frederich was slain by Dev
+[11Dec2026 15:57:11.371] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity MacePvperEntity['Barnabei'/14042, l='ServerLevel[New World]', x=23.50, y=-59.94, z=65.50] died: Barnabei was slain by Dev
+[11Dec2026 15:57:11.891] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[11Dec2026 15:57:11.901] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:57:11.951] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:57:11.951] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:57:11.972] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 9390ms or 3756 ticks behind
+[11Dec2026 15:57:16.369] [Sound engine/WARN] [com.mojang.blaze3d.audio.Library/]: Maximum sound pool size 8 reached
+[11Dec2026 15:57:16.370] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Failed to create new sound handle
+[11Dec2026 15:57:22.219] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Asmoday has arrived
+[11Dec2026 15:57:22.239] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.248] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.256] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.275] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.287] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.305] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.323] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.354] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.376] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.388] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.404] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.424] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.438] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.455] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.474] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.503] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.538] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.555] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.573] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.587] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.605] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.638] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.655] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.674] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.705] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.755] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.775] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.787] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.806] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.825] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.839] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.855] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.875] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.889] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.905] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.924] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.938] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.955] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.973] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:22.987] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.024] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.037] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.056] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.076] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.087] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.106] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.124] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.138] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.173] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.205] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.237] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.255] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.275] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.287] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.305] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.325] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.354] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.373] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.389] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.404] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.423] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.456] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.457] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the target tick rate to 20.0 per second]
+[11Dec2026 15:57:23.469] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the target tick rate to 20.0 per second
+[11Dec2026 15:57:23.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.524] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.537] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.574] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.587] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.605] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.624] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.638] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.675] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.705] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.774] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.788] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.805] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.827] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.838] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.855] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.872] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.888] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.925] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.938] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.955] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.976] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:23.987] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.022] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.038] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.054] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.074] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.088] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.104] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.124] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.137] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.174] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.205] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.237] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.253] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.273] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.324] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.355] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.375] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.389] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.404] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.426] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.438] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.455] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.474] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.489] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.505] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.538] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.573] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.605] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.637] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.673] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.705] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.724] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.773] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.788] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.824] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.837] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.854] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.887] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.923] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.938] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.956] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.973] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:24.987] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.003] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.023] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.037] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.055] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.074] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.088] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.106] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.125] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.138] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.155] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.177] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.189] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.206] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.237] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.257] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.275] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.289] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.305] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.327] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.354] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.373] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.387] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.405] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.425] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.488] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.538] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.573] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.604] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.641] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.674] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.704] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.737] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.774] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.785] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Asmoday awaits your decision.
+[11Dec2026 15:57:25.786] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Extend your hand]   [Finish his tyranny]
+[11Dec2026 15:57:25.787] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.822] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.837] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.854] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.888] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.923] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.937] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.954] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.973] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:25.987] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.023] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.037] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.054] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.073] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.088] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.104] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.123] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.138] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.175] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.206] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.225] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.238] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.255] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.275] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.323] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.353] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.375] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.388] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.405] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.423] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.475] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.505] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.524] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.537] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.555] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.575] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.604] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.624] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.638] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.674] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.688] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.704] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.739] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.755] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.777] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.787] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.805] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.825] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.840] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.855] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.879] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.891] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.905] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.927] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.941] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.957] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.978] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:26.989] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.006] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.025] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.040] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.055] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.076] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.090] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.105] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.124] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.139] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.174] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.189] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.204] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.225] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.239] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.255] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.274] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.324] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.339] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.356] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.374] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.388] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.405] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.424] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.488] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.524] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.537] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.574] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.605] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.638] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.673] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.688] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.706] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.774] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.789] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.824] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.837] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.855] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.889] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.923] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.945] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.956] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.973] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:27.989] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.023] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.039] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.055] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.074] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.088] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.104] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.123] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.138] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.155] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.173] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.205] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.238] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.254] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.274] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.305] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.326] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.339] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.355] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.373] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.389] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.405] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.422] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.538] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.574] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.605] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.637] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.673] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.704] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.796] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.806] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.824] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.837] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.855] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.888] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.925] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.937] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.954] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.972] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:28.988] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.026] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.037] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.055] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.076] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.088] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.106] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.125] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.138] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.174] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.204] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.238] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.254] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.273] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.324] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.337] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.354] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.373] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.387] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.404] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.423] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.537] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.572] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.604] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.637] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.654] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.673] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.704] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.737] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.773] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.787] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.825] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.837] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.855] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.888] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.924] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.938] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.954] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.974] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:29.988] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.023] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.037] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.054] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.074] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.087] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.105] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.123] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.137] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.173] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.205] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.239] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.254] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.275] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.287] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.324] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.355] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.374] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.387] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.404] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.424] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.437] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.538] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.554] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.573] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.587] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.604] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.638] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.653] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.672] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.687] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.704] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.722] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.755] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.773] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.788] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.824] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.837] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.854] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.887] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.905] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.923] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.937] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.954] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.972] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:30.987] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.003] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.023] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.037] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.054] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.073] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.088] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.104] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.123] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.137] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.155] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.173] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.188] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.204] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.223] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.237] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.255] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.274] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.324] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.339] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.355] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.374] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.388] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.405] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.424] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.438] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.455] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.474] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.487] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.523] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.537] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.556] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.576] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.604] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.623] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.639] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.688] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.694] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.703] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.738] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.773] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.787] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.826] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.838] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.854] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.873] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.888] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.905] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.924] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.939] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.955] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.974] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:31.988] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.004] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.025] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.038] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.055] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.075] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.087] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.105] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.124] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.138] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.173] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.188] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.205] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.225] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.238] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.254] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.274] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.289] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.325] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.355] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.372] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.388] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.404] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.424] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.438] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.454] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.473] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.488] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.504] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.524] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.537] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.555] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.576] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.588] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.604] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.625] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.638] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.655] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.674] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.689] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.706] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.723] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.737] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.754] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.773] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.788] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.804] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.825] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.838] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.854] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.874] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.888] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.904] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.924] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.938] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.955] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.974] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:32.988] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.005] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.023] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.039] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.055] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.074] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.087] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.104] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.123] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.139] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.154] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.174] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.187] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.205] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.226] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.239] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.256] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.274] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.288] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.304] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.324] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.338] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.354] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.373] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.388] [Render thread/ERROR] [GeckoLib/]: Unable to find animation: squirm for AsmodayEntity
+[11Dec2026 15:57:33.453] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You ended Asmoday's tyranny. A challenger now guards the throne.
+[11Dec2026 15:57:43.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Who Needs Rockets?]
+[11Dec2026 15:57:43.854] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Who Needs Rockets?]
+[11Dec2026 15:57:43.854] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 41 advancements
+[11Dec2026 15:57:48.521] [Server thread/WARN] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev moved wrongly!
+[11Dec2026 15:58:09.921] [Server thread/WARN] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev moved wrongly!
+[11Dec2026 15:58:49.822] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity MacePvperEntity['Barnabei'/16421, l='ServerLevel[New World]', x=25.45, y=142.59, z=18.28] died: Barnabei was slain by Dev
+[11Dec2026 15:59:14.269] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception
+net.minecraft.ReportedException: Ticking entity
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1041) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:110) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.172.jar%23191!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Caused by: java.lang.IllegalArgumentException: Can't find attribute minecraft:generic.attack_damage
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.attributes.AttributeSupplier.getAttributeInstance(AttributeSupplier.java:20) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.attributes.AttributeSupplier.getValue(AttributeSupplier.java:27) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.attributes.AttributeMap.getValue(AttributeMap.java:66) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.getAttributeValue(LivingEntity.java:1959) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.doHurtTarget(Mob.java:1461) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/kingsrequiem@1.0.0/ladysnake.mouthminigame.common.entity.DialogueNpc.doHurtTarget(DialogueNpc.java:285) ~[%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.MeleeAttackGoal.checkAndPerformAttack(MeleeAttackGoal.java:154) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.MeleeAttackGoal.tick(MeleeAttackGoal.java:146) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.WrappedGoal.tick(WrappedGoal.java:63) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.GoalSelector.tickRunningGoals(GoalSelector.java:113) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.GoalSelector.tick(GoalSelector.java:104) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.serverAiStep(Mob.java:777) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.aiStep(LivingEntity.java:2706) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.aiStep(Mob.java:559) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/kingsrequiem@1.0.0/ladysnake.mouthminigame.common.entity.DialogueNpc.aiStep(DialogueNpc.java:178) ~[%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2432) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.tick(Mob.java:351) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:570) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:400) ~[neoforge-21.1.172.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037) ~[neoforge-21.1.172.jar%23191!/:?]
+	... 5 more
+[11Dec2026 15:59:14.281] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 1ace8b02-eed6-4f79-96a6-202f0d123853
+[11Dec2026 15:59:14.282] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: C:\Mods developer\MouthMinigame\run\.\crash-reports\crash-2026-12-11_15.59.14-server.txt
+[11Dec2026 15:59:14.282] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[11Dec2026 15:59:14.283] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[11Dec2026 15:59:14.291] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 15bbe223-4876-4bcf-aa71-07819ec99844
+[11Dec2026 15:59:14.299] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Server closed
+[11Dec2026 15:59:14.299] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[11Dec2026 15:59:14.309] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[11Dec2026 15:59:14.309] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[11Dec2026 15:59:15.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11Dec2026 15:59:15.146] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11Dec2026 15:59:15.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11Dec2026 15:59:15.167] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (New World (4)): All chunks are saved
+[11Dec2026 15:59:15.169] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11Dec2026 15:59:15.169] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11Dec2026 15:59:15.169] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

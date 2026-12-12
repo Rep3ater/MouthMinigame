@@ -1,10 +1,15 @@
 package ladysnake.mouthminigame.common.dialogue;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+
 import ladysnake.mouthminigame.MouthMinigameMod;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.dialogue.DialogueProfile.Tone;
 import ladysnake.mouthminigame.common.dialogue.LingoDictionary.Category;
-import ladysnake.mouthminigame.common.entity.DialogueNpc;
-import ladysnake.mouthminigame.common.network.VodkaShotNetworking;
+import ladysnake.mouthminigame.common.drunk.VodkaShotNetworking;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -17,11 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Consumer;
 
 public final class DialogueNetworking {
     private static final String FRIENDSHIPS = "kingsrequiem_friendships";

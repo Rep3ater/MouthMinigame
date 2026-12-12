@@ -1,14 +1,13 @@
 package ladysnake.mouthminigame.common.cutscene;
 
-import ladysnake.mouthminigame.common.network.CutscenePayload;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * Server-side sequencer for the full-screen client cutscenes.

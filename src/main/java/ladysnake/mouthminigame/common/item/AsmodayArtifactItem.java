@@ -1,17 +1,17 @@
 package ladysnake.mouthminigame.common.item;
 
-import ladysnake.mouthminigame.common.entity.AsmodayArtifacts;
+import ladysnake.mouthminigame.common.asmoday.AsmodayArtifacts;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
 
 /**
  * A unique part of Asmoday. It uses the normal eating animation but deliberately has no

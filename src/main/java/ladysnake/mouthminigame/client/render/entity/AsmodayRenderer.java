@@ -2,9 +2,10 @@ package ladysnake.mouthminigame.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import ladysnake.mouthminigame.MouthMinigameMod;
-import ladysnake.mouthminigame.MouthMinigameClient;
+import ladysnake.mouthminigame.client.MouthMinigameClient;
+import ladysnake.mouthminigame.client.model.AsmodayModel;
+import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
-import ladysnake.mouthminigame.common.entity.DialogueNpc;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
