@@ -124,6 +124,8 @@ def generate(name, output):
     entrance = castle.routes['Entrance']
     origin, end = castle.bounds()
     attach_to_terrain(castle, foundation, depth=12 if biomes else 4)
+    if name == 'purson':
+        importlib.import_module(name).dye_concrete(castle)
     if not biomes:
         origin, end = castle.bounds()
     structure_id = STRUCTURE_IDS[name]

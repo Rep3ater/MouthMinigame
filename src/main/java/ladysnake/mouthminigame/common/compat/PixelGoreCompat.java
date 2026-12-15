@@ -1,5 +1,9 @@
 package ladysnake.mouthminigame.common.compat;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -7,10 +11,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Reflection-only bridge to PixelGore. KingsRequiem remains loadable without PixelGore, and
@@ -45,6 +52,8 @@ public final class PixelGoreCompat {
     private static final Method GOETIC_RANK_GET;
     private static final Method GOETIC_RANK_SET;
     private static final Method GOETIC_RANK_TIER;
+    private static final Method GOETIC_HIERARCHY_DAMAGE;
+    private static final Method GOETIC_IS_BACKSTAB;
 
     static {
         Class<?> remains = null;
@@ -199,6 +208,179 @@ public final class PixelGoreCompat {
         GOETIC_RANK_GET = rankGet;
         GOETIC_RANK_SET = rankSet;
         GOETIC_RANK_TIER = rankTier;
+
+        Method hierarchyDamage = null;
+        Method isBackstab = null;
+        if (rankClass != null) {
+            try {
+                hierarchyDamage = rankClass.getMethod("computeHierarchyDamageMultiplier", rankClass, rankClass);
+                isBackstab = rankClass.getMethod("isBackstab",
+                    double.class, double.class, float.class, double.class, double.class);
+            } catch (ReflectiveOperationException | LinkageError ignored) {
+                // Older PixelGore builds can still grant artifact ranks.
+            }
+        }
+        GOETIC_HIERARCHY_DAMAGE = hierarchyDamage;
+        GOETIC_IS_BACKSTAB = isBackstab;
+    }
+
+    public static void onLivingDamagePre(LivingDamageEvent.Pre event) {
+        if (GOETIC_HIERARCHY_DAMAGE == null || GOETIC_IS_BACKSTAB == null) return;
+
+        LivingEntity victim = event.getEntity();
+        Entity attacker = event.getSource().getEntity();
+        if (attacker == null) attacker = event.getSource().getDirectEntity();
+        if (victim.level().isClientSide() || attacker == null || attacker == victim) return;
+
+        String attackerRankId = demonRankId(attacker);
+        String victimRankId = demonRankId(victim);
+        // PixelGore already applies these rules to player-versus-player combat.
+        if (attackerRankId == null && victimRankId == null) return;
+        if (attackerRankId == null && !(attacker instanceof Player)) return;
+        if (victimRankId == null && !(victim instanceof Player)) return;
+
+        try {
+            Object attackerRank = combatRank(attacker, attackerRankId);
+            Object victimRank = combatRank(victim, victimRankId);
+            float multiplier = (float) GOETIC_HIERARCHY_DAMAGE.invoke(null, attackerRank, victimRank);
+            if (victimRank == GOETIC_RANK_BY_ID.invoke(null, "duke")
+                && Boolean.TRUE.equals(GOETIC_IS_BACKSTAB.invoke(null, victim.getX(), victim.getZ(),
+                    victim.getYRot(), attacker.getX(), attacker.getZ()))) {
+                multiplier *= 2.0F;
+                if (victim instanceof ServerPlayer player) {
+                    player.displayClientMessage(Component.translatable("pixelgore.goetic.duke.backstabbed"), true);
+                }
+            }
+            if (multiplier != 1.0F) {
+                event.setNewDamage(event.getNewDamage() * multiplier);
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // Keep normal combat available if the optional API changes.
+        }
+    }
+
+    private static Object combatRank(Entity entity, String demonRankId) throws ReflectiveOperationException {
+        if (demonRankId != null) return GOETIC_RANK_BY_ID.invoke(null, demonRankId);
+        return GOETIC_RANK_GET.invoke(null, entity);
+    }
+
+    private static String demonRankId(Entity entity) {
+        return demonRankId(EntityType.getKey(entity.getType()).toString());
+    }
+
+    private static String demonRankId(String entityId) {
+        return switch (entityId) {
+            case "kingsrequiem:asmoday", "kingsrequiem:baal", "kingsrequiem:beleth", "kingsrequiem:purson" -> "king";
+            case "kingsrequiem:knight", "kingsrequiem:bull_demon", "kingsrequiem:throne_demon" -> "knight";
+            default -> null;
+        };
+    }
+
+    public static int socialTier(Entity entity) {
+        String fixed = demonRankId(entity);
+        if (GOETIC_RANK_GET != null && GOETIC_RANK_TIER != null) {
+            try {
+                return ((Number) GOETIC_RANK_TIER.invoke(combatRank(entity, fixed))).intValue();
+            } catch (ReflectiveOperationException ignored) {
+                // Role ranks remain available without the integration.
+            }
+        }
+        return "king".equals(fixed) ? 7 : "knight".equals(fixed) ? 1 : 0;
+    }
+
+    private record BloodColors(Method get, Method set, Method apply) {
+        private static final BloodColors API = load();
+
+        private static BloodColors load() {
+            if (!net.neoforged.fml.ModList.get().isLoaded("pixelgore")) return null;
+            try {
+                Class<?> colors = Class.forName("com.pixelg.gore.body.EntityColors");
+                return new BloodColors(colors.getMethod("getOrCreate", Entity.class),
+                    colors.getMethod("set", String.class, int.class),
+                    colors.getMethod("setOnServer", Entity.class, colors));
+            } catch (ReflectiveOperationException | LinkageError ignored) {
+                return null;
+            }
+        }
+    }
+
+    private static void applyGreyBlood(Entity entity) {
+        BloodColors api = BloodColors.API;
+        if (api == null) return;
+        try {
+            Object colors = api.get().invoke(null, entity);
+            api.set().invoke(colors, "blood", 0x797979);
+            api.apply().invoke(null, entity, colors);
+        } catch (ReflectiveOperationException ignored) {
+            // Older builds may provide partial color support.
+        }
+    }
+
+    public static void onRemainsJoin(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) return;
+        Entity remains = event.getEntity();
+        if (remains instanceof LivingEntity && EntityType.getKey(remains.getType()).getNamespace().equals("kingsrequiem")) {
+            applyGreyBlood(remains);
+        }
+        if (REMAINS_CLASS == null || SOURCE_TYPE == null || !REMAINS_CLASS.isInstance(remains)) return;
+        try {
+            if (SOURCE_TYPE.get(remains) instanceof String type && type.startsWith("kingsrequiem:")) {
+                applyGreyBlood(remains);
+            }
+        } catch (ReflectiveOperationException ignored) {
+            // The living body's saved colors are copied with the remains on compatible builds.
+        }
+        if (GOETIC_RANK_BY_ID == null || DemonOrgans.API == null) return;
+
+        DemonOrgans api = DemonOrgans.API;
+        try {
+            if (!Boolean.TRUE.equals(IS_CORPSE.invoke(remains))) return;
+            String rankId = demonRankId((String) SOURCE_TYPE.get(remains));
+            if (rankId == null) return;
+
+            CompoundTag health = (CompoundTag) api.health().get(remains);
+            boolean wasDemonic = health.getBoolean(api.demonicKey());
+            // This is the same stored heart shape used for ranked player remains.
+            String heartKey = "pixelgore.implanted_heart";
+            if (!health.contains(heartKey, CompoundTag.TAG_COMPOUND)
+                && (int) api.severity().invoke(null, health, "heart") != api.missing()) {
+                Object rank = GOETIC_RANK_BY_ID.invoke(null, rankId);
+                Object heart = api.createHeart().invoke(null, api.sourceUuid().get(remains),
+                    api.sourceName().get(remains), rank);
+                Object info = api.readHeart().invoke(null, heart);
+                health.put(heartKey, (CompoundTag) api.writeHeartTag().invoke(null, info));
+            }
+            health.putBoolean(api.demonicKey(), true);
+            if (!wasDemonic && api.organs().get(remains) instanceof List<?> slots) {
+                api.decorate().invoke(null, remains, slots);
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // Optional PixelGore API.
+        }
+    }
+
+    private record DemonOrgans(Field health, Field organs, Field sourceUuid, Field sourceName, String demonicKey,
+                               int missing, Method severity, Method decorate, Method createHeart, Method readHeart,
+                               Method writeHeartTag) {
+        private static final DemonOrgans API = load();
+
+        private static DemonOrgans load() {
+            try {
+                ClassLoader loader = PixelGoreCompat.class.getClassLoader();
+                Class<?> health = Class.forName("com.pixelg.gore.server.OrganHealth", false, loader);
+                Class<?> heart = Class.forName("com.pixelg.gore.goetic.DemonHeartData", false, loader);
+                Method read = heart.getMethod("read", ItemStack.class);
+                return new DemonOrgans(REMAINS_CLASS.getField("organHealth"), REMAINS_CLASS.getField("organs"),
+                    REMAINS_CLASS.getField("sourceUuid"), REMAINS_CLASS.getField("sourceName"),
+                    (String) health.getField("DEMONIC").get(null), health.getField("MISSING").getInt(null),
+                    health.getMethod("severity", CompoundTag.class, String.class),
+                    health.getMethod("decorate", REMAINS_CLASS, List.class),
+                    heart.getMethod("createForDemon", UUID.class, String.class, GOETIC_RANK_CLASS),
+                    read, heart.getMethod("toTag", read.getReturnType()));
+            } catch (ReflectiveOperationException | LinkageError ignored) {
+                return null;
+            }
+        }
     }
 
     /**

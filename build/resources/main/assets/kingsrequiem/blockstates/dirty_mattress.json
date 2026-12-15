@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/dirty_mattress"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/dirty_mattress",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/dirty_mattress",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/dirty_mattress",
+      "y": 270
+    }
+  }
+}

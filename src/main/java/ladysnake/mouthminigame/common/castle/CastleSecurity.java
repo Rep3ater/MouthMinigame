@@ -2,10 +2,14 @@ package ladysnake.mouthminigame.common.castle;
 
 import java.util.Comparator;
 
+import ladysnake.mouthminigame.common.compat.IronsArtificeCompat;
+import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
+import ladysnake.mouthminigame.common.entity.PursonEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BowItem;
@@ -34,7 +38,12 @@ public final class CastleSecurity {
     }
 
     public static void trustPlayer(Player player) {
-        if (player != null) player.getPersistentData().putBoolean(TRUSTED_PLAYER_TAG, true);
+        if (player != null) setTrusted(player, true);
+    }
+
+    static void setTrusted(Player player, boolean trusted) {
+        if (trusted) player.getPersistentData().putBoolean(TRUSTED_PLAYER_TAG, true);
+        else player.getPersistentData().remove(TRUSTED_PLAYER_TAG);
     }
 
     public static void copyTrust(Player original, Player replacement) {
@@ -47,6 +56,61 @@ public final class CastleSecurity {
 
     public static boolean isHidden(Player player) {
         return player == null || player.hasEffect(MobEffects.INVISIBILITY) || player.isInvisible();
+    }
+
+    static boolean isSecurityConcern(DialogueNpc observer, Player player) {
+        if (observer.level() != player.level() || isHidden(player) || player.isSpectator()) return false;
+        if (!(observer instanceof AsmodayEntity) && !(observer instanceof PursonEntity)
+            && observer.level() instanceof ServerLevel level) {
+            CastleReign reign = CastleReign.get(level);
+            CastleReign.Court court = reign.courtAt(observer.homePosition());
+            if (court != null && court == reign.courtAt(player.blockPosition())) {
+                if (court.ruler.equals(player.getUUID())) return false;
+                if (court.policy == CastleReign.Policy.LOCKDOWN) return true;
+                if (court.policy == CastleReign.Policy.OPEN) return false;
+            }
+        }
+        PursonEntity purson = observer instanceof PursonEntity self ? self : findNearbyPurson(observer, 64.0D);
+        if (purson != null) {
+            if (!isArmed(player) && DialogueNetworking.isSpeakingTo(purson, player)) return false;
+            if (!isArmed(player) && isClearedWithPurson(player, purson)) return false;
+            if (!isClearedWithPurson(player, purson)
+                && purson.distanceToSqr(player) <= 14.0D * 14.0D) {
+                return true;
+            }
+        }
+        return !isTrustedByAsmoday(player)
+            && (isNight(observer.level()) || isArmed(player) || isNearAsmoday(player, ASMODAY_PERSONAL_SPACE));
+    }
+
+    public static boolean isClearedWithPurson(Player player, PursonEntity purson) {
+        return DialogueNetworking.hasNonNegativePursonRelation(player, purson);
+    }
+
+    public static PursonEntity findNearbyPurson(Entity observer, double range) {
+        if (observer == null || range <= 0.0D) return null;
+        AABB bounds = observer.getBoundingBox().inflate(range);
+        return observer.level().getEntitiesOfClass(
+                PursonEntity.class, bounds,
+                purson -> purson.isAlive() && purson.distanceToSqr(observer) <= range * range
+            ).stream()
+            .min(Comparator.comparingDouble(observer::distanceToSqr))
+            .orElse(null);
+    }
+
+    public static void alertPursonGuards(PursonEntity purson, Player intruder) {
+        if (purson == null || intruder == null || !(purson.level() instanceof ServerLevel server)
+            || !intruder.isAlive() || isClearedWithPurson(intruder, purson)
+            || DialogueNetworking.isSpeakingTo(purson, intruder)) {
+            return;
+        }
+        AABB bounds = purson.getBoundingBox().inflate(48.0D);
+        for (DialogueNpc npc : server.getEntitiesOfClass(
+            DialogueNpc.class, bounds,
+            candidate -> candidate.getType() == MouthEntities.KNIGHT.get() && candidate.isAlive()
+        )) {
+            npc.receiveCastleAlarm(intruder);
+        }
     }
 
     /** A drawn melee or ranged weapon in either hand counts as an armed intrusion. */
@@ -62,7 +126,8 @@ public final class CastleSecurity {
             || stack.getItem() instanceof TridentItem
             || stack.getItem() instanceof BowItem
             || stack.getItem() instanceof CrossbowItem
-            || stack.getItem() instanceof ladysnake.mouthminigame.common.item.AsmodaysSpearItem;
+            || stack.getItem() instanceof ladysnake.mouthminigame.common.item.AsmodaysSpearItem
+            || IronsArtificeCompat.isGun(stack);
     }
 
     /** The king's immediate area is guarded even during the day and even against unarmed guests. */
@@ -77,16 +142,9 @@ public final class CastleSecurity {
 
     /** True only when the living player is in view and the observer has a reason to raise an alarm. */
     public static boolean canSeeIntruder(DialogueNpc observer, Player player, double range) {
-        if (observer == null || player == null || isTrustedByAsmoday(player)
-            || !player.isAlive() || player.isSpectator() || isHidden(player)
-            || observer.level() != player.level()) {
+        if (observer == null || player == null || !player.isAlive() || !isSecurityConcern(observer, player)) {
             return false;
         }
-
-        boolean isSecurityConcern = isNight(observer.level())
-            || isArmed(player)
-            || isNearAsmoday(player, ASMODAY_PERSONAL_SPACE);
-        if (!isSecurityConcern) return false;
 
         Vec3 eye = observer.getEyePosition();
         Vec3 target = player.getEyePosition();
@@ -137,9 +195,7 @@ public final class CastleSecurity {
      */
     public static void alertNearbyGuards(DialogueNpc source, Player intruder) {
         if (source == null || intruder == null || !(source.level() instanceof ServerLevel server)
-            || !intruder.isAlive() || intruder.isSpectator() || isHidden(intruder)
-            || (!isNight(server) && !isArmed(intruder)
-                && !isNearAsmoday(intruder, ASMODAY_PERSONAL_SPACE))) {
+            || !intruder.isAlive() || !isSecurityConcern(source, intruder)) {
             return;
         }
 

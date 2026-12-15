@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/tangled_wires"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/tangled_wires",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/tangled_wires",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/tangled_wires",
+      "y": 270
+    }
+  }
+}

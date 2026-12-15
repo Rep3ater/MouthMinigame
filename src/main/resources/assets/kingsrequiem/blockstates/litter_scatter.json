@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/litter_scatter"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/litter_scatter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/litter_scatter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/litter_scatter",
+      "y": 270
+    }
+  }
+}

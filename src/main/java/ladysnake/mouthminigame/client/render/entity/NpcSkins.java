@@ -1,11 +1,13 @@
 package ladysnake.mouthminigame.client.render.entity;
 
 import java.util.Map;
+import java.util.concurrent.Future;
 
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.castle.DialogueNpc;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 
 final class NpcSkins {
@@ -20,12 +22,24 @@ final class NpcSkins {
         staff("guard_beleth", false), staff("guard_baal", false),
         staff("baal_knight", false), staff("baal_maid", true),
         staff("baal_citizen", true), staff("baal_citizen2", true), staff("baal_citizen3", false),
-        staff("baal_citizen4", false), staff("baal_citizen5", false)
+        staff("baal_citizen4", false), staff("baal_citizen5", false),
+        staff("beggar_1", false), staff("beggar_2", true), staff("beggar_3", false),
+        staff("beggar_robber", false),
+        staff("beggar_female_1", true), staff("beggar_female_2", true),
+        staff("beggar_punk_female", true), staff("beggar_punk_male", false)
     );
 
     private NpcSkins() {}
 
     static Appearance resolve(DialogueNpc npc, ResourceLocation fallback, boolean fallbackSlim) {
+        var profile = npc.getRestoredSkinProfile();
+        if (profile != null) {
+            var loading = Minecraft.getInstance().getSkinManager().getOrLoad(profile);
+            PlayerSkin skin = loading.state() == Future.State.SUCCESS ? loading.resultNow() : null;
+            if (skin != null && skin.textureUrl() != null) {
+                return new Appearance(skin.texture(), skin.model() == PlayerSkin.Model.SLIM, null);
+            }
+        }
         ResourceLocation selected = npc.getCustomSkin();
         if (selected == null) {
             if (npc.getType() == MouthEntities.MAID.get()) return STAFF.get("maid.png");

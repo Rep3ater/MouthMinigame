@@ -15,7 +15,11 @@ enum DialogueVoice {
     BELETH(0xFFF4CA7A, 1.34F, 3, 1, new float[]{0.92F, 1.16F, 1.06F, 0.96F}),
     PURSON(0xFFB1D9BC, 0.98F, 3, 2, new float[]{1.01F, 0.96F, 0.87F, 1.02F}),
     MAID(0xFFE8C9A8, 1.08F, 4, 2, new float[]{1.04F, 1.12F, 0.98F, 1.06F}),
-    KNIGHT(0xFFC6D0E0, 0.84F, 3, 2, new float[]{0.88F, 0.96F, 0.91F, 1.02F});
+    KNIGHT(0xFFC6D0E0, 0.84F, 3, 2, new float[]{0.88F, 0.96F, 0.91F, 1.02F}),
+    BAAL(0xFFDAB66B, 0.82F, 3, 2, new float[]{1.00F, 0.95F, 1.06F}),
+    CITIZEN(0xFFE3CF9E, 1.10F, 4, 1, new float[]{1.00F, 1.06F, 0.98F}),
+    COURT_DEMON(0xFFE6A5AE, 1.17F, 3, 2, new float[]{1.00F, 1.09F, 0.94F}),
+    BEGGAR(0xFFB8B4AC, 0.88F, 3, 2, new float[]{0.94F, 0.88F, 0.99F, 0.91F});
 
     private final int color;
     private final float pitch;

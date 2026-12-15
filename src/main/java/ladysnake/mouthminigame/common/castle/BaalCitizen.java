@@ -1,5 +1,6 @@
 package ladysnake.mouthminigame.common.castle;
 
+import ladysnake.mouthminigame.common.dialogue.PartnerHousehold;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -49,8 +50,10 @@ public final class BaalCitizen extends DialogueNpc {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 6, 1.0, 1.2));
+        goalSelector.addGoal(2, new LaborRestGoal());
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
-        goalSelector.addGoal(3, new BaalWorkshopGoal(this));
+        goalSelector.addGoal(3, new PartnerHousehold.TaskGoal(this));
+        goalSelector.addGoal(4, new BaalWorkshopGoal(this));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.72, 0.001F));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 5));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -72,6 +75,7 @@ public final class BaalCitizen extends DialogueNpc {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!player.isShiftKeyDown()) return super.mobInteract(player, hand);
         if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).isEmpty()) return InteractionResult.PASS;
         if (!level().isClientSide()) {
             player.displayClientMessage(Component.translatable("entity.kingsrequiem.baal_citizen." + job.id), true);

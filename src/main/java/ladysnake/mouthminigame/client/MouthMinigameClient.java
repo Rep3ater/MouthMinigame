@@ -11,6 +11,7 @@ import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import com.zigythebird.playeranimcore.enums.PlayState;
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.client.castle.MaidCleanupClientNetworking;
+import ladysnake.mouthminigame.client.castle.CastleScreen;
 import ladysnake.mouthminigame.client.chase.MouthChaseClientEffects;
 import ladysnake.mouthminigame.client.cutscene.CutsceneClientNetworking;
 import ladysnake.mouthminigame.client.dialogue.DialogueScreen;
@@ -25,14 +26,23 @@ import ladysnake.mouthminigame.client.render.entity.MouthRenderer;
 import ladysnake.mouthminigame.client.render.entity.PaperEntityRenderer;
 import ladysnake.mouthminigame.client.render.entity.PvpPlayerRenderer;
 import ladysnake.mouthminigame.client.render.entity.SlidingShotRenderer;
+import ladysnake.mouthminigame.client.wake.BlockWakeHandler;
+import ladysnake.mouthminigame.client.wake.BlockWakeRenderer;
 import ladysnake.mouthminigame.common.asmoday.AsmodayRevealPayload;
 import ladysnake.mouthminigame.common.castle.MaidCleanupNetworking;
+import ladysnake.mouthminigame.common.castle.CastleManagement;
 import ladysnake.mouthminigame.common.dialogue.DialogueNetworking;
 import ladysnake.mouthminigame.common.drunk.VodkaShotNetworking;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
+import ladysnake.mouthminigame.common.block.MouthBlocks;
+import ladysnake.mouthminigame.common.block.RawConcreteBlock;
+import net.minecraft.world.item.component.DyedItemColor;
 import ladysnake.mouthminigame.common.entity.MouthEntities;
+import ladysnake.mouthminigame.common.item.MouthItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -51,15 +61,29 @@ public final class MouthMinigameClient {
 
     private MouthMinigameClient() {}
 
+    private static void onBlockColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, layer) ->
+            level != null && pos != null && level.getBlockEntity(pos) instanceof RawConcreteBlock.Tint tint
+                ? tint.rgb() : RawConcreteBlock.DEFAULT_COLOR, MouthBlocks.RAW_CONCRETE.get());
+    }
+
+    private static void onItemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> DyedItemColor.getOrDefault(stack, RawConcreteBlock.DEFAULT_COLOR),
+            MouthBlocks.RAW_CONCRETE_ITEM.get());
+    }
+
     public static void init(IEventBus modEventBus) {
         DialogueNetworking.setClientHandler(DialogueScreen::receive);
         VodkaShotNetworking.setClientHandler(VodkaShotClientNetworking::handle);
         MaidCleanupNetworking.setClientHandler(MaidCleanupClientNetworking::handle);
+        CastleManagement.setClientHandler(CastleScreen::receive);
         modEventBus.addListener(MouthMinigameClient::onClientSetup);
         modEventBus.addListener(UnknownIdentityClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(PaperClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(CutsceneClientNetworking::registerPayloadHandlers);
         modEventBus.addListener(MouthMinigameClient::onRegisterRenderers);
+        modEventBus.addListener(MouthMinigameClient::onBlockColors);
+        modEventBus.addListener(MouthMinigameClient::onItemColors);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(MouthMinigameClient::onRenderLivingPre);
         NeoForge.EVENT_BUS.addListener(MouthChaseClientEffects::onComputeFov);
@@ -71,13 +95,23 @@ public final class MouthMinigameClient {
         NeoForge.EVENT_BUS.addListener(DrunkClientEffects::onRenderPlayerPost);
         NeoForge.EVENT_BUS.addListener(DrunkShaderRenderer::onRenderGuiPre);
         NeoForge.EVENT_BUS.addListener(DialogueScreen::hideHud);
+        NeoForge.EVENT_BUS.addListener(BlockWakeRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(AsmodaysSpearClientEffects::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(BlockWakeHandler::onLogout);
         modEventBus.addListener(DrunkClientEffects::registerGuiLayers);
         modEventBus.addListener(DrunkShaderRenderer::registerReloadListener);
         VodkaShotNetworking.setLeanClientHandler(DrunkClientEffects::handleRemoteLean);
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(
+        event.enqueueWork(() -> {
+            ItemProperties.register(
+                MouthItems.PURSONS_SHIELD.get(),
+                ResourceLocation.withDefaultNamespace("blocking"),
+                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack
+                    ? 1.0F : 0.0F
+            );
+            PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(
             MouthMinigameMod.id("vodka_shot_layer"),
             1500,
             player -> {
@@ -99,18 +133,23 @@ public final class MouthMinigameClient {
 
                 return controller;
             }
-        ));
+            );
+        });
     }
 
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MouthEntities.MOUTH.get(), MouthRenderer::new);
         event.registerEntityRenderer(MouthEntities.PAPER.get(), PaperEntityRenderer::new);
         event.registerEntityRenderer(MouthEntities.BELETH.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/beleth.png")));
-        event.registerEntityRenderer(MouthEntities.PURSON.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
+        event.registerEntityRenderer(MouthEntities.PURSON.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/purson.png"), false));
         event.registerEntityRenderer(MouthEntities.MAID.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
+        event.registerEntityRenderer(MouthEntities.FAMILY_CHILD.get(), ctx -> new DialogueNpcRenderer(
+            ctx, MouthMinigameMod.id("textures/entity/fresh_moves/maid.png")));
         event.registerEntityRenderer(MouthEntities.BAAL_CITIZEN.get(), ctx -> new DialogueNpcRenderer(
             ctx, MouthMinigameMod.id("textures/entity/fresh_moves/baal_citizen.png")));
         event.registerEntityRenderer(MouthEntities.KNIGHT.get(), ctx -> new DialogueNpcRenderer(ctx, "kai"));
+        event.registerEntityRenderer(MouthEntities.BEGGAR.get(), ctx -> new DialogueNpcRenderer(
+            ctx, MouthMinigameMod.id("textures/entity/fresh_moves/beggar_1.png"), false));
         event.registerEntityRenderer(MouthEntities.BAAL.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/fresh_moves/guard_baal.png")));
         event.registerEntityRenderer(MouthEntities.THRONE_DEMON.get(), ctx -> new DialogueNpcRenderer(ctx, MouthMinigameMod.id("textures/entity/fresh_moves/demons/asmoday_1.png")));
         event.registerEntityRenderer(MouthEntities.ASMODAY.get(), AsmodayRenderer::new);
@@ -181,5 +220,7 @@ public final class MouthMinigameClient {
         }
         MouthChaseClientEffects.tick(mc);
         DrunkClientEffects.tick(mc);
+        BlockWakeHandler.tick(mc);
+        AsmodaysSpearClientEffects.tick(mc);
     }
 }

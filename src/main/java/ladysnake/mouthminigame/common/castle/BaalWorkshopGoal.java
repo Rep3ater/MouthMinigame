@@ -65,7 +65,7 @@ final class BaalWorkshopGoal extends Goal {
     @Override
     public boolean canUse() {
         Job job = citizen.job();
-        if (job.station == null || citizen.tickCount < nextAttempt
+        if (job.station == null || citizen.hasPartnerGesture() || citizen.tickCount < nextAttempt
             || !(citizen.level() instanceof ServerLevel level)
             || !BuiltInRegistries.BLOCK.containsKey(job.station)) return false;
         nextAttempt = citizen.tickCount + 45 + citizen.getRandom().nextInt(40);
@@ -100,7 +100,8 @@ final class BaalWorkshopGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return remaining > 0 && citizen.level() instanceof ServerLevel level && isStation(level, station, citizen.job());
+        return remaining > 0 && !citizen.hasPartnerGesture()
+            && citizen.level() instanceof ServerLevel level && isStation(level, station, citizen.job());
     }
 
     @Override

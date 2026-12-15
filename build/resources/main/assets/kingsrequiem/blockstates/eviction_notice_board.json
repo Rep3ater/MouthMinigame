@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/eviction_notice_board"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/eviction_notice_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/eviction_notice_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/eviction_notice_board",
+      "y": 270
+    }
+  }
+}

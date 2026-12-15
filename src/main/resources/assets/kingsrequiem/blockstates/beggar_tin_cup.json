@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/beggar_tin_cup"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/beggar_tin_cup",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/beggar_tin_cup",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/beggar_tin_cup",
+      "y": 270
+    }
+  }
+}

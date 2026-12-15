@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/street_grime_decal"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/street_grime_decal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/street_grime_decal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/street_grime_decal",
+      "y": 270
+    }
+  }
+}

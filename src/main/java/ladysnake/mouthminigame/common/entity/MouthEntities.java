@@ -3,6 +3,7 @@ package ladysnake.mouthminigame.common.entity;
 import ladysnake.mouthminigame.MouthMinigameMod;
 import ladysnake.mouthminigame.common.castle.BaalCitizen;
 import ladysnake.mouthminigame.common.castle.DialogueNpc;
+import ladysnake.mouthminigame.common.castle.FamilyChild;
 import ladysnake.mouthminigame.common.entity.pvp.BullDemonEntity;
 import ladysnake.mouthminigame.common.entity.pvp.MacePvperEntity;
 import ladysnake.mouthminigame.common.entity.pvp.PaperEntity;
@@ -78,9 +79,20 @@ public final class MouthEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> BELETH = registerNpc("beleth");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> BAAL = registerNpc("baal");
-    public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> PURSON = registerNpc("purson");
+    public static final DeferredHolder<EntityType<?>, EntityType<PursonEntity>> PURSON = ENTITY_TYPES.register(
+        "purson", () -> EntityType.Builder.of(PursonEntity::new, MobCategory.MISC)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("purson").toString())
+    );
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> MAID = registerNpc("maid");
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> KNIGHT = registerNpc("knight");
+    public static final DeferredHolder<EntityType<?>, EntityType<BeggarEntity>> BEGGAR = ENTITY_TYPES.register(
+        "beggar", () -> EntityType.Builder.of(BeggarEntity::new, MobCategory.MISC)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("beggar").toString())
+    );
     public static final DeferredHolder<EntityType<?>, EntityType<BaalCitizen>> BAAL_CITIZEN = ENTITY_TYPES.register(
         "baal_citizen", () -> EntityType.Builder.of(BaalCitizen::new, MobCategory.MISC)
             .sized(0.6F, 1.8F)
@@ -88,6 +100,12 @@ public final class MouthEntities {
             .build(MouthMinigameMod.id("baal_citizen").toString())
     );
     public static final DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> THRONE_DEMON = registerNpc("throne_demon");
+    public static final DeferredHolder<EntityType<?>, EntityType<FamilyChild>> FAMILY_CHILD = ENTITY_TYPES.register(
+        "family_child", () -> EntityType.Builder.of(FamilyChild::new, MobCategory.MISC)
+            .sized(0.36F, 0.94F)
+            .clientTrackingRange(10)
+            .build(MouthMinigameMod.id("family_child").toString())
+    );
 
     private static DeferredHolder<EntityType<?>, EntityType<DialogueNpc>> registerNpc(String name) {
         return ENTITY_TYPES.register(name, () -> EntityType.Builder.of(DialogueNpc::new, MobCategory.MISC)

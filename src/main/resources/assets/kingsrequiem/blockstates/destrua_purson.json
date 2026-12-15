@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/destrua_purson"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/destrua_purson",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/destrua_purson",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/destrua_purson",
+      "y": 270
+    }
+  }
+}

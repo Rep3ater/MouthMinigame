@@ -2,7 +2,44 @@
 
 The mod's humanoid dialogue NPCs use `DialogueNpc`. Their player-style renderer now supports a per-entity texture override, so a maid outfit or another skin does not need a new renderer.
 
+## In-game debug commands
+
+Operators can use `/krdebug` and Tab to discover subcommands. Supply one NPC per command. This example targets the nearest maid and sets her gameplay gender to female while keeping her current skin.
+
+```mcfunction
+/krdebug npc @n[type=kingsrequiem:maid] gender female
+```
+
+Use `gender male` to set the male override, or `gender auto` to restore the built-in defaults. The override saves with the NPC. An active pregnancy continues if you change the override.
+
+| Command path | Controls |
+| --- | --- |
+| `npc <entity>` | Inspect gender, skin, health, AI, pregnancy and current gesture. |
+| `npc <entity> skin` / `name` | Set or reset the texture or display name. Use `skin restorer` to fetch a skin through Skin Restorer. |
+| `npc <entity> gesture <name> [ticks]` | Play a synced NPC gesture. |
+| `npc <entity> ai <enabled>` / `glow <enabled>` / `heal` / `clear_target` | Change AI, outline, health or the current combat target. |
+| `npc <entity> relationship <player>` | Inspect the relationship, set `bond <score>` or `type <none\|friendship\|romance>`, or use `marry` and `separate`. Marriage uses the normal relationship requirements. |
+| `npc <entity> pregnancy` | Inspect the pregnancy or use `start <co_parent>`, `age <0–168>` in real-world hours, `labor`, `deliver` or `cancel`. Debug start bypasses the bond requirement. |
+| `player <player>` | Inspect castle security and drunkenness, set `trust <true\|false>` or apply `shots <count>`. |
+| `mouth <entity>` | Inspect a mouth entity or set `jaw <0–1>`, `scale <0.1–4>` or `auto <true\|false>`. |
+
 ## Give an existing NPC a different skin
+
+### Fetch a skin with Skin Restorer
+
+Install [Skin Restorer for NeoForge 1.21.1](https://modrinth.com/mod/skinrestorer/version/VW4OYPBP) on the server, or in the game instance hosting a single-player world. Operators can apply a skin from an enabled provider to a humanoid Kings Requiem NPC.
+
+```mcfunction
+/krdebug npc @n[type=kingsrequiem:maid] skin restorer mojang jeb_
+/krdebug npc @n[type=kingsrequiem:maid] skin restorer web "https://example.com/skin.png" slim
+/krdebug npc @n[type=kingsrequiem:maid] skin reset
+```
+
+Use Tab to see the providers enabled in Skin Restorer. The `web` provider uses `classic` by default and also accepts `slim`. Mojang skins use the model from the player profile. The provider must return a texture supported by Minecraft's built-in skin loader.
+
+The NPC saves its downloaded skin profile and shares it with tracking clients. Remote clients only need Kings Requiem to display it. The local texture is used while the client loads the new skin, or if loading fails. Use `skin set` to replace the restored skin with a local texture, or `skin reset` to restore the NPC's default appearance.
+
+### Use a local PNG texture
 
 Put the PNG texture in:
 

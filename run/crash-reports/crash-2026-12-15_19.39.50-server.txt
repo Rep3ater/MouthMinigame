@@ -1,0 +1,197 @@
+---- Minecraft Crash Report ----
+// You're mean.
+
+Time: 2026-12-15 19:39:50
+Description: Ticking entity
+
+java.lang.IllegalArgumentException: argument type mismatch
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:107) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.compat.PixelGoreCompat.combatRank(PixelGoreCompat.java:264) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.compat.PixelGoreCompat.socialTier(PixelGoreCompat.java:283) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.reactToInjury(DialogueNpc.java:750) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.hurt(DialogueNpc.java:724) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.entity.PursonEntity.hurt(PursonEntity.java:498) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.doHurtTarget(Mob.java:1467) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.doHurtTarget(DialogueNpc.java:1010) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.PursonUprising$RecruitGoal.tick(PursonUprising.java:258) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.WrappedGoal.tick(WrappedGoal.java:63) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.GoalSelector.tickRunningGoals(GoalSelector.java:113) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.serverAiStep(Mob.java:770) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.aiStep(LivingEntity.java:2706) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:LivingEntityDataAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityMixin from mod pixelgore,pl:mixin:APP:pixelgore.client.mixins.json:LivingEntityClientMixin from mod pixelgore,pl:mixin:APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.aiStep(Mob.java:559) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.aiStep(DialogueNpc.java:516) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.entity.BeggarEntity.aiStep(BeggarEntity.java:236) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2432) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:LivingEntityDataAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityMixin from mod pixelgore,pl:mixin:APP:pixelgore.client.mixins.json:LivingEntityClientMixin from mod pixelgore,pl:mixin:APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.tick(Mob.java:351) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.tick(DialogueNpc.java:336) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:570) ~[neoforge-21.1.172.jar%23192!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:400) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:110) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Stacktrace:
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:107) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.compat.PixelGoreCompat.combatRank(PixelGoreCompat.java:264) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.compat.PixelGoreCompat.socialTier(PixelGoreCompat.java:283) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.reactToInjury(DialogueNpc.java:750) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.hurt(DialogueNpc.java:724) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.entity.PursonEntity.hurt(PursonEntity.java:498) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.doHurtTarget(Mob.java:1467) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.doHurtTarget(DialogueNpc.java:1010) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.PursonUprising$RecruitGoal.tick(PursonUprising.java:258) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.WrappedGoal.tick(WrappedGoal.java:63) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.ai.goal.GoalSelector.tickRunningGoals(GoalSelector.java:113) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.serverAiStep(Mob.java:770) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.aiStep(LivingEntity.java:2706) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:LivingEntityDataAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityMixin from mod pixelgore,pl:mixin:APP:pixelgore.client.mixins.json:LivingEntityClientMixin from mod pixelgore,pl:mixin:APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.aiStep(Mob.java:559) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.aiStep(DialogueNpc.java:516) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.entity.BeggarEntity.aiStep(BeggarEntity.java:236) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2432) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:LivingEntityDataAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:LivingEntityMixin from mod pixelgore,pl:mixin:APP:pixelgore.client.mixins.json:LivingEntityClientMixin from mod pixelgore,pl:mixin:APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.tick(Mob.java:351) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:MobAccessor from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobInvoker from mod pixelgore,pl:mixin:APP:pixelgore.mixins.json:MobMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/kingsrequiem@1.0.2/ladysnake.mouthminigame.common.castle.DialogueNpc.tick(DialogueNpc.java:336) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:570) ~[neoforge-21.1.172.jar%23192!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+-- Entity being ticked --
+Details:
+	Entity Type: kingsrequiem:beggar (ladysnake.mouthminigame.common.entity.BeggarEntity)
+	Entity ID: 882
+	Entity Name: Street Beggar
+	Entity's Exact location: -13.50, 107.00, 300.50
+	Entity's Block location: World: (-14,107,300), Section: (at 2,11,12 in -1,6,18; chunk contains blocks -16,-64,288 to -1,319,303), Region: (-1,0; contains chunks -32,0 to -1,31, blocks -512,-64,0 to -1,319,511)
+	Entity's Momentum: 0.00, -0.08, 0.08
+	Entity's Passengers: []
+	Entity's Vehicle: null
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:570) ~[neoforge-21.1.172.jar%23192!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:400) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:110) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+-- Affected level --
+Details:
+	All players: 1 total; [ServerPlayer['Dev'/46, l='ServerLevel[New World]', x=-14.03, y=106.98, z=291.63]]
+	Chunk stats: 2804
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,123,0), Section: (at 0,11,0 in 0,7,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Level time: 106149 game time, 6308 day time
+	Level name: New World
+	Level game mode: Game mode: creative (ID 1). Hardcore: false. Commands: true
+	Level weather: Rain time: 1 (now: false), thunder time: 1 (now: false)
+	Known server brands: neoforge
+	Removed feature flags: 
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+	Loaded entity count: 385
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.fillReportDetails(ServerLevel.java:1721) ~[neoforge-21.1.172.jar%23192!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:pixelgore.mixins.json:ServerLevelMixin from mod pixelgore,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1040) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:110) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.172.jar%23192!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 21.0.11, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 1188659080 bytes (1133 MiB) / 2030043136 bytes (1936 MiB) up to 6383730688 bytes (6088 MiB)
+	CPUs: 12
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i5-10500H CPU @ 2.50GHz
+	Identifier: Intel64 Family 6 Model 165 Stepping 2
+	Microarchitecture: Comet Lake
+	Frequency (GHz): 2.50
+	Number of physical packages: 1
+	Number of physical CPUs: 6
+	Number of logical CPUs: 12
+	Graphics card #0 name: NVIDIA GeForce GTX 1650
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 4096.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.16.2114
+	Graphics card #1 name: Intel(R) UHD Graphics
+	Graphics card #1 vendor: Intel Corporation
+	Graphics card #1 VRAM (MiB): 1024.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 31.0.101.2137
+	Memory slot #0 capacity (MiB): 8192.00
+	Memory slot #0 clockSpeed (GHz): 3.20
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 3.20
+	Memory slot #1 type: DDR4
+	Virtual memory max (MiB): 43807.76
+	Virtual memory used (MiB): 37249.02
+	Swap memory total (MiB): 19456.00
+	Swap memory used (MiB): 1745.72
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 40200.00, total: 975799.00
+	Space in storage for workdir (MiB): available: 40200.00, total: 975799.00
+	JVM Flags: 0 total; 
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/46, l='ServerLevel[New World]', x=-14.03, y=106.98, z=291.63]]
+	Active Data Packs: vanilla, mod_data, mod/entity_model_features (incompatible), mod/entity_texture_features (incompatible), mod/player_animation_library, mod/pixelgore (incompatible), mod/kingsrequiem, mod/geckolib, mod/neoforge
+	Available Data Packs: bundle, trade_rebalance, vanilla, mod/entity_model_features (incompatible), mod/entity_texture_features (incompatible), mod/geckolib, mod/kingsrequiem, mod/neoforge, mod/pixelgore (incompatible), mod/player_animation_library, mod_data
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: -1469026910266459689
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'neoforge'; Server brand changed to 'neoforge'
+	Launched Version: 21.1.172
+	ModLauncher: 11.0.4+main.d2e20e43
+	ModLauncher launch target: forgeclientdev
+	ModLauncher services: 
+		sponge-mixin-0.15.2+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.39.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.39.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.39.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.4.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.4.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		entity_model_features-3.3.16-1.21-neoforge.jar    |Entity Model Features         |entity_model_features         |3.3.16              |Manifest: NOSIGNATURE
+		entity_texture_features-7.2.9-1.21-neoforge.jar   |Entity Texture Features       |entity_texture_features       |7.2.9               |Manifest: NOSIGNATURE
+		geckolib-neoforge-1.21.1-4.8.3.jar                |GeckoLib 4                    |geckolib                      |4.8.3               |Manifest: NOSIGNATURE
+		main                                              |KingsRequiem                  |kingsrequiem                  |1.0.2               |Manifest: NOSIGNATURE
+		neoforge-21.1.172.jar                             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
+		neoforge-21.1.172.jar                             |NeoForge                      |neoforge                      |21.1.172            |Manifest: NOSIGNATURE
+		pixelgore-neoforge-1.21.1-2.4.2.jar               |PixelGore                     |pixelgore                     |2.4.2               |Manifest: NOSIGNATURE
+		PlayerAnimationLibNeo-1.1.6+mc.1.21.1.jar         |Player Animation Library      |player_animation_library      |1.1.6+mc.1.21.1     |Manifest: NOSIGNATURE
+	Crash Report UUID: 80b3eb09-0d20-4564-b07b-02afad54e502
+	FML: 4.0.39
+	NeoForge: 21.1.172

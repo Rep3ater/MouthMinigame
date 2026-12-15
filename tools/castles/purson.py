@@ -37,6 +37,8 @@ def build(b):
     court_and_wings(b)
     listening_hall(b)
     terraces_and_towers(b)
+    beggar_encampments(b)
+    poster_galleries(b)
 
     b.route("Entrance", 37, 1, 2)
     b.route("Market loggia", 17, 1, 16)
@@ -254,7 +256,8 @@ def listening_hall(b):
     b.fill(36, 8, 66, 38, 11, 66, DARK_BAND)
     b.set(36, 9, 65, PAVERS)
     b.set(38, 9, 65, PAVERS)
-    b.entity(37.5, 9, 65.5, "kingsrequiem:purson", yaw=180, PersistenceRequired=True, NpcDuty="throne")
+    b.entity(37.5, 9, 65.5, "kingsrequiem:purson", yaw=180, PersistenceRequired=True,
+             NpcDuty="throne", NpcSkin="kingsrequiem:textures/entity/purson.png")
 
     # Sunken joints and recessed light in the cast coffered ceiling.
     for x in (26, 32, 37, 42, 48):
@@ -400,3 +403,181 @@ def tower(b, x1, inside_x, x2, z1, front, z2, floors, *, east):
         b.set(15, roof + 4, 53, "heavy_core")
         illuminated_panel(b, 12, roof + 5, 53)
         illuminated_panel(b, 18, roof + 5, 53)
+
+
+def mendigo(b, x, y, z, block, facing="north"):
+    b.set(x, y, z, f"kingsrequiem:{block}[facing={facing}]")
+
+
+def beggar_encampments(b):
+    """Decorate Purson's brutalist concrete forecourt and exterior tiers with street poverty."""
+    west_forecourt = [
+        (17, 1, 2, "scrap_tarp_shelter", "south"),
+        (18, 1, 2, "cardboard_bed", "south"),
+        (19, 1, 2, "cardboard_box_pile", "east"),
+        (21, 1, 2, "burn_barrel", "north"),
+        (22, 1, 2, "milk_crate_seat", "west"),
+        (23, 1, 3, "litter_scatter", "north"),
+        (18, 1, 5, "dirty_mattress", "south"),
+        (20, 1, 5, "beggar_tin_cup", "north"),
+        (21, 1, 5, "beggar_sign", "north"),
+        (24, 1, 4, "broken_shopping_cart", "east"),
+        (25, 1, 2, "trash_bag_pile", "west"),
+        (26, 1, 5, "eviction_notice_board", "north"),
+        (19, 1, 7, "litter_scatter", "east"),
+        (23, 1, 7, "cardboard_box_pile", "north"),
+    ]
+    east_forecourt = [
+        (55, 1, 2, "scrap_tarp_shelter", "south"),
+        (54, 1, 2, "dirty_mattress", "south"),
+        (53, 1, 2, "trash_bag_pile", "east"),
+        (51, 1, 2, "burn_barrel", "north"),
+        (50, 1, 2, "milk_crate_seat", "east"),
+        (49, 1, 4, "litter_scatter", "west"),
+        (54, 1, 5, "cardboard_bed", "north"),
+        (52, 1, 5, "beggar_tin_cup", "north"),
+        (51, 1, 5, "beggar_sign", "north"),
+        (48, 1, 2, "eviction_notice_board", "north"),
+        (56, 1, 5, "broken_shopping_cart", "west"),
+        (57, 1, 3, "cardboard_box_pile", "south"),
+        (55, 1, 7, "litter_scatter", "south"),
+    ]
+    approach_and_corners = [
+        (30, 1, 2, "eviction_notice_board", "east"),
+        (44, 1, 2, "eviction_notice_board", "west"),
+        (30, 1, 4, "beggar_tin_cup", "east"),
+        (44, 1, 4, "beggar_sign", "west"),
+        (31, 1, 3, "litter_scatter", "north"),
+        (43, 1, 3, "litter_scatter", "south"),
+        (9, 1, 8, "burn_barrel", "north"),
+        (10, 1, 8, "milk_crate_seat", "west"),
+        (12, 1, 9, "trash_bag_pile", "south"),
+        (8, 1, 9, "cardboard_bed", "east"),
+        (13, 1, 8, "litter_scatter", "north"),
+        (64, 1, 8, "burn_barrel", "north"),
+        (63, 1, 8, "cardboard_box_pile", "west"),
+        (65, 1, 9, "dirty_mattress", "west"),
+        (61, 1, 8, "litter_scatter", "east"),
+        (66, 1, 8, "trash_bag_pile", "north"),
+        (14, 1, 13, "beggar_tin_cup", "north"),
+        (19, 1, 14, "litter_scatter", "south"),
+        (15, 1, 21, "cardboard_box_pile", "east"),
+        (18, 1, 22, "eviction_notice_board", "north"),
+        (14, 1, 17, "milk_crate_seat", "west"),
+    ]
+    podium_slums = [
+        (25, 6, 17, "cardboard_bed", "east"),
+        (25, 6, 18, "beggar_sign", "east"),
+        (26, 6, 21, "burn_barrel", "north"),
+        (26, 6, 22, "milk_crate_seat", "north"),
+        (48, 6, 17, "dirty_mattress", "west"),
+        (48, 6, 18, "beggar_tin_cup", "west"),
+        (47, 6, 21, "trash_bag_pile", "south"),
+        (47, 6, 22, "broken_shopping_cart", "west"),
+        (32, 6, 17, "litter_scatter", "north"),
+        (42, 6, 17, "litter_scatter", "south"),
+        (33, 6, 24, "eviction_notice_board", "north"),
+        (41, 6, 24, "eviction_notice_board", "north"),
+        (25, 6, 29, "cardboard_box_pile", "east"),
+        (25, 6, 39, "litter_scatter", "north"),
+        (49, 6, 29, "trash_bag_pile", "west"),
+        (49, 6, 39, "litter_scatter", "south"),
+        (32, 6, 43, "beggar_tin_cup", "north"),
+        (42, 6, 43, "beggar_sign", "north"),
+        (29, 6, 43, "eviction_notice_board", "north"),
+        (45, 6, 43, "eviction_notice_board", "north"),
+        (35, 6, 43, "litter_scatter", "north"),
+        (39, 6, 43, "litter_scatter", "east"),
+    ]
+    for x, y, z, block, facing in (*west_forecourt, *east_forecourt, *approach_and_corners, *podium_slums):
+        mendigo(b, x, y, z, block, facing)
+
+    # São Paulo slum weathering, shanty walls, street decals, storm grates, and overhead wires.
+    for x in (17, 19, 21, 24, 50, 52, 54, 56):
+        b.set(x, 0, 1, "kingsrequiem:stained_concrete")
+        b.set(x, 0, 4, "kingsrequiem:cracked_slum_concrete")
+    for x in (30, 34, 40, 44):
+        b.set(x, 0, 5, "kingsrequiem:cracked_slum_concrete")
+    for z in (1, 2, 3, 4):
+        b.set(16, z, 2, "kingsrequiem:exposed_baiano_brick")
+        b.set(58, z, 2, "kingsrequiem:exposed_baiano_brick")
+    b.fill(16, 4, 1, 18, 4, 3, "kingsrequiem:corrugated_zinc_block")
+    b.fill(56, 4, 1, 58, 4, 3, "kingsrequiem:corrugated_zinc_block")
+
+    for x in (10, 13, 21, 23, 51, 55, 62):
+        b.set(x, 2, 11, "kingsrequiem:stained_concrete")
+        b.set(x, 1, 11, "kingsrequiem:cracked_slum_concrete")
+    for x in (25, 27, 47, 49):
+        b.set(x, 7, 45, "kingsrequiem:stained_concrete")
+        b.set(x, 6, 45, "kingsrequiem:cracked_slum_concrete")
+
+    decals = [
+        (12, 2, 10, "pixacao_graffiti", "north"),
+        (20, 2, 10, "poster_lambe_decal", "north"),
+        (22, 1, 10, "street_grime_decal", "north"),
+        (52, 2, 10, "pixacao_graffiti", "north"),
+        (60, 2, 10, "poster_lambe_decal", "north"),
+        (64, 1, 10, "street_grime_decal", "north"),
+        (27, 2, 7, "pixacao_graffiti", "west"),
+        (47, 2, 7, "poster_lambe_decal", "east"),
+        (27, 7, 44, "pixacao_graffiti", "north"),
+        (32, 7, 44, "poster_lambe_decal", "north"),
+        (43, 7, 44, "pixacao_graffiti", "north"),
+        (48, 7, 44, "street_grime_decal", "north"),
+        (21, 1, 7, "sewer_grate_decal", "north"),
+        (53, 1, 7, "sewer_grate_decal", "north"),
+        (34, 1, 3, "sewer_grate_decal", "north"),
+        (40, 1, 3, "sewer_grate_decal", "north"),
+        (29, 6, 20, "sewer_grate_decal", "north"),
+        (45, 6, 20, "sewer_grate_decal", "north"),
+    ]
+    for x, y, z, block, facing in decals:
+        mendigo(b, x, y, z, block, facing)
+
+    for x in range(18, 27):
+        mendigo(b, x, 5, 4, "tangled_wires", "north")
+    for x in range(48, 57):
+        mendigo(b, x, 5, 4, "tangled_wires", "north")
+
+
+def poster_galleries(b):
+    # Recessed exhibition walls flank the hall, below a repeating lintel.
+    for i, (x, z, facing) in enumerate((
+        (23, 49, "east"), (23, 53, "east"), (23, 57, "east"), (23, 61, "east"),
+        (51, 49, "west"), (51, 53, "west"), (51, 57, "west"), (51, 61, "west"),
+        (31, 68, "north"),
+    ), 1):
+        mendigo(b, x, 8, z, f"purson_art_{i}", facing)
+        b.set(x, 10, z, "polished_andesite_slab[type=top]")
+        b.set(x, 9, z, LIGHT)
+
+    # A long rear service plinth leads to a cut-out beneath the auditorium.
+    b.fill(23, 5, 70, 51, 5, 73, PAVERS)
+    for x in (24, 30, 44, 50):
+        b.fill(x, 6, 70, x, 9, 71, CONCRETE)
+        b.set(x, 10, 71, DARK_BAND)
+    b.fill(24, 10, 70, 50, 10, 71, SHADOW)
+    for y in range(5, -1, -1):
+        z = 74 + 5 - y
+        if y > 0:
+            b.fill(34, 0, z, 40, y - 1, z, FOUNDATION)
+        b.fill(34, y, z, 40, y, z, f"{STAIR}[facing=north]")
+    mendigo(b, 37, 7, 70, "destrua_purson", "south")
+
+
+def dye_concrete(b):
+    palette = {
+        "white_concrete": (0xCFCCBE, 0xD5D0C4, 0xBFBDB4),
+        "light_gray_concrete": (0x989793, 0xA4A09A, 0x929C9A),
+        "gray_concrete": (0x595D60, 0x636969, 0x555B63),
+        "black_concrete": (0x292D32, 0x313438, 0x383735),
+        "kingsrequiem:stained_concrete": (0x737166, 0x6A6F67),
+        "kingsrequiem:cracked_slum_concrete": (0x555A56, 0x686761),
+    }
+    for (x, y, z), block in b.blocks.items():
+        if block in palette:
+            colors = palette[block]
+            index = (x // 5 + 2 * (y // 3) + z // 5) % len(colors)
+            pos = (x, y, z)
+            b.blocks[pos] = "kingsrequiem:raw_concrete"
+            b.block_entities[pos] = {"id": "kingsrequiem:raw_concrete", "Color": colors[index]}

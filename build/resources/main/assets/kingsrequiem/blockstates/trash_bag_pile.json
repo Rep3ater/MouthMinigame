@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/trash_bag_pile"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/trash_bag_pile",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/trash_bag_pile",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/trash_bag_pile",
+      "y": 270
+    }
+  }
+}

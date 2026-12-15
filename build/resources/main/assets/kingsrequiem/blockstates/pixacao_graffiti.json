@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/pixacao_graffiti"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/pixacao_graffiti",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/pixacao_graffiti",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/pixacao_graffiti",
+      "y": 270
+    }
+  }
+}

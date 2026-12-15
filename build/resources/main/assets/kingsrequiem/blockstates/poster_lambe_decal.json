@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/poster_lambe_decal"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/poster_lambe_decal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/poster_lambe_decal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/poster_lambe_decal",
+      "y": 270
+    }
+  }
+}

@@ -18,31 +18,40 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.joml.Vector3f;
 
 import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import org.slf4j.Logger;
 
 /**
  * Server-authoritative momentum for Asmoday's Spear.
  *
- * Momentum is deliberately uncapped: sprinting while holding the spear builds it
- * continuously. It increases movement speed and the damage of spear hits, and
- * bleeds away when the player stops sprinting or puts the spear away.
+ * Tracks actual server-side horizontal displacement per tick (because {@code ServerPlayer#getDeltaMovement()}
+ * is near-zero on dedicated/integrated servers), builds uncapped Arcane momentum while moving with the spear,
+ * boosts movement speed, and scales melee &amp; thrown damage.
  */
 public final class AsmodaysSpearMomentum {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Map<UUID, Double> MOMENTUM = new HashMap<>();
+    private static final Map<UUID, Vec3> LAST_POS = new HashMap<>();
+    private static final Map<UUID, Integer> GRACE_TICKS = new HashMap<>();
     private static final Set<UUID> LOGGED_ACTIVE_PLAYERS = new HashSet<>();
 
-    private static final double MOMENTUM_GAIN_PER_TICK = 0.02D;
+    private static final double MOMENTUM_GAIN_PER_TICK = 0.032D;
     private static final double MOMENTUM_DECAY_PER_TICK = 0.025D;
-    private static final double SPEED_PER_MOMENTUM = 0.035D;
-    private static final double DAMAGE_PER_MOMENTUM = 0.10D;
+    private static final double SPEED_PER_MOMENTUM = 0.04D;
+    private static final double DAMAGE_PER_MOMENTUM = 0.14D;
+
+    private static final DustParticleOptions ARCANE_PURPLE =
+            new DustParticleOptions(new Vector3f(0.36F, 0.08F, 0.72F), 0.95F);
+    private static final DustParticleOptions ARCANE_MAGENTA =
+            new DustParticleOptions(new Vector3f(0.98F, 0.18F, 0.82F), 0.85F);
+    private static final DustParticleOptions ARCANE_BLACK =
+            new DustParticleOptions(new Vector3f(0.04F, 0.01F, 0.08F), 0.9F);
 
     private static final net.minecraft.resources.ResourceLocation SPEED_MODIFIER_ID =
-        MouthMinigameMod.id("asmodays_spear_momentum_speed");
+            MouthMinigameMod.id("asmodays_spear_momentum_speed");
 
     private AsmodaysSpearMomentum() {}
 
@@ -52,20 +61,39 @@ public final class AsmodaysSpearMomentum {
         }
 
         UUID playerId = player.getUUID();
+        Vec3 pos = player.position();
+        Vec3 prev = LAST_POS.put(playerId, pos);
+
         if (!player.isAlive() || !player.getMainHandItem().is(MouthItems.ASMODAYS_SPEAR.get())) {
             clear(player);
             return;
         }
 
-        Vec3 velocity = player.getDeltaMovement();
-        double horizontalSpeedSqr = velocity.x * velocity.x + velocity.z * velocity.z;
-        // Use actual horizontal movement rather than isSprinting(): sprint state can be
-        // suppressed by other combat mods or movement states even while the player runs.
-        boolean buildingMomentum = horizontalSpeedSqr > 1.0E-6D;
+        double horizDist = 0.0D;
+        if (prev != null) {
+            double dx = pos.x - prev.x;
+            double dz = pos.z - prev.z;
+            double d = Math.hypot(dx, dz);
+            if (d < 4.0D) {
+                horizDist = d;
+            }
+        }
+
+        boolean movingNow = horizDist > 0.075D || player.isSprinting();
+        if (movingNow) {
+            GRACE_TICKS.put(playerId, 4);
+        } else {
+            int grace = GRACE_TICKS.getOrDefault(playerId, 0);
+            if (grace > 0) {
+                GRACE_TICKS.put(playerId, grace - 1);
+                movingNow = true;
+            }
+        }
 
         double momentum = MOMENTUM.getOrDefault(playerId, 0.0D);
-        if (buildingMomentum) {
-            momentum += MOMENTUM_GAIN_PER_TICK;
+        if (movingNow) {
+            double speedFactor = Math.min(2.4D, 0.75D + horizDist * 4.2D);
+            momentum += MOMENTUM_GAIN_PER_TICK * speedFactor;
         } else {
             momentum = Math.max(0.0D, momentum - MOMENTUM_DECAY_PER_TICK);
         }
@@ -78,11 +106,11 @@ public final class AsmodaysSpearMomentum {
 
         MOMENTUM.put(playerId, momentum);
         applySpeedModifier(player, momentum);
-        if (buildingMomentum && LOGGED_ACTIVE_PLAYERS.add(playerId)) {
+        if (movingNow && LOGGED_ACTIVE_PLAYERS.add(playerId)) {
             LOGGER.info("Asmoday's Spear momentum activated for {}", player.getGameProfile().getName());
         }
 
-        if (buildingMomentum) {
+        if (movingNow) {
             spawnMomentumParticles(player, momentum);
         }
     }
@@ -99,9 +127,9 @@ public final class AsmodaysSpearMomentum {
 
         Entity direct = event.getSource().getDirectEntity();
         boolean spearMeleeHit = direct == player
-            && player.getMainHandItem().is(MouthItems.ASMODAYS_SPEAR.get());
+                && player.getMainHandItem().is(MouthItems.ASMODAYS_SPEAR.get());
         boolean thrownSpearHit = direct instanceof ItemSupplier projectile
-            && projectile.getItem().is(MouthItems.ASMODAYS_SPEAR.get());
+                && projectile.getItem().is(MouthItems.ASMODAYS_SPEAR.get());
         if (!spearMeleeHit && !thrownSpearHit) {
             return;
         }
@@ -111,14 +139,20 @@ public final class AsmodaysSpearMomentum {
             return;
         }
 
-        // Apply after vanilla's attack damage calculation but before mitigation,
-        // so armor and other target-side defenses still work normally.
         double damageMultiplier = 1.0D + momentum * DAMAGE_PER_MOMENTUM;
         event.setAmount((float) (event.getAmount() * damageMultiplier));
+
+        if (player instanceof ServerPlayer sp) {
+            Vec3 hit = event.getEntity().getBoundingBox().getCenter();
+            sp.serverLevel().sendParticles(ARCANE_MAGENTA, hit.x, hit.y, hit.z, 12, 0.30, 0.35, 0.30, 0.05);
+            sp.serverLevel().sendParticles(ARCANE_PURPLE, hit.x, hit.y, hit.z, 10, 0.35, 0.40, 0.35, 0.04);
+            sp.serverLevel().sendParticles(ARCANE_BLACK, hit.x, hit.y, hit.z, 6, 0.25, 0.25, 0.25, 0.02);
+        }
     }
 
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         clear(event.getEntity());
+        LAST_POS.remove(event.getEntity().getUUID());
     }
 
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
@@ -132,9 +166,9 @@ public final class AsmodaysSpearMomentum {
         }
 
         movementSpeed.addOrUpdateTransientModifier(new AttributeModifier(
-            SPEED_MODIFIER_ID,
-            momentum * SPEED_PER_MOMENTUM,
-            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                SPEED_MODIFIER_ID,
+                momentum * SPEED_PER_MOMENTUM,
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         ));
     }
 
@@ -148,25 +182,20 @@ public final class AsmodaysSpearMomentum {
     private static void spawnMomentumParticles(ServerPlayer player, double momentum) {
         ServerLevel level = player.serverLevel();
         Vec3 look = player.getLookAngle();
+        double x = player.getX() - look.x * 0.45D;
+        double y = player.getY() + 0.35D;
+        double z = player.getZ() - look.z * 0.45D;
 
-        // Leave the purple trail just behind the runner rather than at the spear tip.
-        double x = player.getX() - look.x * 0.4D;
-        double y = player.getY() + 0.18D;
-        double z = player.getZ() - look.z * 0.4D;
-        float particleScale = (float) (0.35D + momentum * 0.015D);
-
-        level.sendParticles(
-            new DustParticleOptions(new Vector3f(0.52F, 0.12F, 0.95F), particleScale),
-            x, y, z,
-            2,
-            0.10D, 0.12D, 0.10D,
-            0.005D
-        );
+        level.sendParticles(ARCANE_PURPLE, x, y, z, 2, 0.16, 0.20, 0.16, 0.01);
+        level.sendParticles(ARCANE_MAGENTA, x, y + 0.25D, z, momentum > 1.5D ? 2 : 1, 0.18, 0.24, 0.18, 0.015);
+        level.sendParticles(ARCANE_BLACK, x, y + 0.1D, z, 1, 0.12, 0.16, 0.12, 0.005);
     }
 
     private static void clear(Player player) {
-        MOMENTUM.remove(player.getUUID());
-        LOGGED_ACTIVE_PLAYERS.remove(player.getUUID());
+        UUID id = player.getUUID();
+        MOMENTUM.remove(id);
+        GRACE_TICKS.remove(id);
+        LOGGED_ACTIVE_PLAYERS.remove(id);
         removeSpeedModifier(player);
     }
 }

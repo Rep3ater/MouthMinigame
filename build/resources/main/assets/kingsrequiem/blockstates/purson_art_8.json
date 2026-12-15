@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/purson_art_8"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/purson_art_8",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/purson_art_8",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/purson_art_8",
+      "y": 270
+    }
+  }
+}

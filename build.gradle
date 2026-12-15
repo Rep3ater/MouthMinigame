@@ -23,6 +23,11 @@ repositories {
         name = "RedlanceMinecraft"
         url = uri("https://repo.redlance.org/public")
     }
+    maven {
+        name = "Modrinth"
+        url = uri("https://api.modrinth.com/maven")
+        content { includeModule('maven.modrinth', 'skinrestorer') }
+    }
 }
 
 base {
@@ -64,6 +69,8 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
+
+    addModdingDependenciesTo(sourceSets.test)
 }
 
 configurations {
@@ -72,6 +79,8 @@ configurations {
 
 dependencies {
     implementation files('libs/geckolib-neoforge-1.21.1-4.8.3.jar')
+    // Skin Restorer 2.11.1 for NeoForge 1.21.1. Only the server needs it at runtime.
+    compileOnly('maven.modrinth:skinrestorer:VW4OYPBP') { transitive = false }
 
     // PAL Core publishes newer standalone versions of libraries that Minecraft 1.21.1
     // strictly pins (Gson, SLF4J, Fastutil and Netty). Use the versions supplied by

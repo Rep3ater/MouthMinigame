@@ -2,10 +2,14 @@ package ladysnake.mouthminigame.common.asmoday;
 
 import java.util.Comparator;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import ladysnake.mouthminigame.common.castle.CastleSecurity;
 import ladysnake.mouthminigame.common.compat.PixelGoreCompat;
 import ladysnake.mouthminigame.common.entity.AsmodayEntity;
 import ladysnake.mouthminigame.common.item.AsmodayArtifactItem.Artifact;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +25,36 @@ public final class AsmodayArtifacts {
     private static final double EATING_RANGE = 8.0D;
 
     private AsmodayArtifacts() {}
+
+    public static LiteralArgumentBuilder<CommandSourceStack> resetCommand() {
+        var target = Commands.argument("player", EntityArgument.player())
+            .then(Commands.literal("all").executes(context ->
+                reset(context.getSource(), EntityArgument.getPlayer(context, "player"), ALL_ARTIFACTS, "all artifacts")))
+            .then(resetArtifact("lamb_skin", Artifact.LAMB_SKIN))
+            .then(resetArtifact("bull_eyes", Artifact.BULL_EYES))
+            .then(resetArtifact("cracked_horn", Artifact.ASMODAY_EYES));
+        return Commands.literal("asmodayartifacts")
+            .requires(source -> source.hasPermission(2))
+            .then(Commands.literal("reset").then(target));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> resetArtifact(String name, Artifact artifact) {
+        return Commands.literal(name).executes(context -> reset(context.getSource(),
+            EntityArgument.getPlayer(context, "player"), artifact.bit(), artifact.displayName()));
+    }
+
+    private static int reset(CommandSourceStack source, ServerPlayer player, int bits, String name) {
+        int before = progress(player);
+        int after = before & ~bits;
+        if (before == after) {
+            source.sendFailure(Component.literal("No matching artifact progress for " + player.getGameProfile().getName()));
+            return 0;
+        }
+        if (after == 0) player.getPersistentData().remove(PROGRESS_KEY);
+        else player.getPersistentData().putInt(PROGRESS_KEY, after);
+        source.sendSuccess(() -> Component.literal("Reset " + name + " for " + player.getGameProfile().getName()), true);
+        return 1;
+    }
 
     /** Keep consumed artifacts when a player is cloned on death or dimension-related respawn. */
     public static void onPlayerClone(PlayerEvent.Clone event) {

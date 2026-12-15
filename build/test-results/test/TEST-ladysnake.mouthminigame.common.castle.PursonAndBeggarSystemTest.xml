@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ladysnake.mouthminigame.common.castle.PursonAndBeggarSystemTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-15T22:31:56.039Z" hostname="WIN_11_REP3ATER" time="0.58">
+  <properties/>
+  <testcase name="allThreeLangFilesContainCompleteBeggarRobberyPursonAndMendigoKeys()" classname="ladysnake.mouthminigame.common.castle.PursonAndBeggarSystemTest" time="0.069"/>
+  <testcase name="pursonStartsWaryWithNegativeDefaultRelationAndBeggarProfileIsConfigured()" classname="ladysnake.mouthminigame.common.castle.PursonAndBeggarSystemTest" time="0.042"/>
+  <testcase name="animationsModelsBlockstatesLootTablesAndTexturesAreValid()" classname="ladysnake.mouthminigame.common.castle.PursonAndBeggarSystemTest" time="0.102"/>
+  <testcase name="pursonCastleStructureContainsDecorBlocksPursonBeggarsAndRobbers()" classname="ladysnake.mouthminigame.common.castle.PursonAndBeggarSystemTest" time="0.365"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,153 @@
+{
+  "general": {
+    "enabled": true,
+    "allMobs": true,
+    "players": true,
+    "hauresChatCurse": true,
+    "excluded": [
+      "minecraft:armor_stand",
+      "minecraft:giant"
+    ]
+  },
+  "wounds": {
+    "size": 1.0,
+    "styleSize": {},
+    "severing": true,
+    "tearFraction": 0.2,
+    "headshotsKill": true,
+    "headLoss": 0.85,
+    "coreKills": true,
+    "coreLoss": 0.7,
+    "mobAttacks": true,
+    "environment": true,
+    "detectWeapons": true,
+    "explosionGibs": true,
+    "minPieceVoxels": 6,
+    "critBonus": 1.35
+  },
+  "bleeding": {
+    "enabled": true,
+    "undeadBleeding": true,
+    "damage": false,
+    "damagePerSecond": 0.25,
+    "duration": 12.0,
+    "playerRegeneration": true,
+    "mobRegeneration": true,
+    "paperBandages": true
+  },
+  "bodies": {
+    "corpses": true,
+    "playerCorpses": true,
+    "ragdoll": true,
+    "corpseLifetime": 180,
+    "limbLifetime": 90,
+    "maxCorpses": 32,
+    "maxLimbs": 48,
+    "carveCorpses": true,
+    "pushable": true,
+    "floatInWater": true,
+    "crawling": true,
+    "limping": true,
+    "dropItemsWithArm": true,
+    "mobGearDrops": true,
+    "shovelCarry": true,
+    "stonecutterSaw": true,
+    "deathForce": 1.0,
+    "hitPush": 1.0,
+    "gunKnockback": 0.25,
+    "maxActiveSeconds": 20
+  },
+  "decay": {
+    "enabled": true,
+    "freshMinutes": 2.0,
+    "minutesToBone": 12.0,
+    "boneMinutes": 8.0,
+    "flies": true,
+    "erode": true
+  },
+  "fire": {
+    "enabled": true,
+    "burnSeconds": 30.0,
+    "spread": false,
+    "charWounds": true,
+    "burnLiving": true,
+    "livingBurnSpeed": 1.0,
+    "burnsKill": true,
+    "lethalBurn": 0.6
+  },
+  "scavenging": {
+    "enabled": true,
+    "eaters": {
+      "minecraft:ocelot": "meat",
+      "minecraft:cat": "meat",
+      "minecraft:fox": "meat",
+      "minecraft:axolotl": "meat",
+      "minecraft:zombie": "meat",
+      "minecraft:drowned": "meat",
+      "minecraft:zombie_villager": "meat",
+      "minecraft:wolf": "all",
+      "minecraft:polar_bear": "meat",
+      "minecraft:husk": "meat"
+    },
+    "moddedZombies": true,
+    "searchRange": 16.0,
+    "biteInterval": 1.2,
+    "healPerBite": 0.5,
+    "tamedEat": false
+  },
+  "butchering": {
+    "enabled": true,
+    "speed": 1.0,
+    "rottenMeat": true,
+    "rottenMinutes": 1.75,
+    "cookedMeat": true,
+    "butcheryModCompat": true,
+    "interactiveOrgans": true
+  },
+  "vision": {
+    "enabled": true,
+    "sightRange": 16.0,
+    "noticeSpeed": 1.0,
+    "stage1LingerSeconds": 9.0,
+    "workbenchFocusSeconds": 10.0,
+    "showIdleEye": false,
+    "witnessOnlyGolemAggro": true,
+    "bellReporting": true,
+    "ignoreHostileCorpses": true
+  },
+  "effects": {
+    "blood": 1.0,
+    "debris": 1.0,
+    "decals": true,
+    "maxDecals": 600,
+    "decalLifetime": 300,
+    "pools": true,
+    "trails": true,
+    "spurts": true,
+    "waterBlood": true,
+    "weaponBlood": true,
+    "screenBlood": true,
+    "hitFeel": 0.5,
+    "sounds": true,
+    "corpseFlash": true
+  },
+  "performance": {
+    "detailDistance": 48,
+    "maxDebrisParticles": 1500,
+    "ragdollSubsteps": 6,
+    "physicsBudgetMs": 35,
+    "cacheRemains": true,
+    "maxCorpseVoxels": 6500
+  },
+  "colors": {
+    "blood": -1,
+    "brain": -1,
+    "flesh": -1,
+    "bone": -1,
+    "organ": -1,
+    "marrow": -1
+  },
+  "mobs": {},
+  "weapons": {},
+  "damageTypes": {}
+}

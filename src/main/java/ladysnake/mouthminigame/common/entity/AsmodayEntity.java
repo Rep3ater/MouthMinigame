@@ -232,6 +232,11 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         return throneSeated || isPassenger() || getPose() == Pose.SITTING;
     }
 
+    public BlockPos castleThrone() {
+        if (isFinaleForm()) return null;
+        return thronePosition != null ? thronePosition : isThroneSeated() ? blockPosition() : null;
+    }
+
     private void lockThroneFacing() {
         setYRot(throneYaw);
         setYBodyRot(throneYaw);
@@ -374,10 +379,22 @@ public final class AsmodayEntity extends DialogueNpc implements GeoEntity {
         }
     }
 
+    public boolean canRetaliate() {
+        return sceneStage == ThroneSceneStage.IDLE && !isSpared() && !isWeakened() && !isFinaleForm();
+    }
+
     @Override
     public void aiStep() {
         if (level() instanceof ServerLevel server) {
-            boolean shouldSleep = !server.isDay() && !isFinaleForm()
+            boolean fightingBack = canRetaliate() && getTarget() != null && getTarget().isAlive();
+            if (fightingBack && throneSeated) {
+                setThroneSeated(false);
+                stopRiding();
+                setPose(Pose.STANDING);
+                startGesture(Gesture.IDLE, 0);
+                setNoAi(false);
+            }
+            boolean shouldSleep = !fightingBack && !server.isDay() && !isFinaleForm()
                 && sceneStage == ThroneSceneStage.IDLE;
             if (isSleeping() != shouldSleep) setSleeping(shouldSleep);
         }

@@ -4,7 +4,7 @@ license="GPL-3.0-or-later"
 
 [[mods]]
 modId="kingsrequiem"
-version="1.0.0"
+version="1.0.2"
 displayName="KingsRequiem"
 description='''
 Standalone Mouth Chase corridor minigame, entity, and custom school/corridor blocks for NeoForge 1.21.1.

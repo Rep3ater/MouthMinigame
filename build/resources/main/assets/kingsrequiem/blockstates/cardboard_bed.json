@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kingsrequiem:block/cardboard_bed"
+    },
+    "facing=east": {
+      "model": "kingsrequiem:block/cardboard_bed",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kingsrequiem:block/cardboard_bed",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kingsrequiem:block/cardboard_bed",
+      "y": 270
+    }
+  }
+}

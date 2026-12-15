@@ -9,6 +9,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -85,11 +87,31 @@ public final class MouthItems {
                         AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ENTITY_INTERACTION_RANGE,
+                    new AttributeModifier(
+                        MouthMinigameMod.id("asmodays_spear_reach"),
+                        1.0D,
+                        AttributeModifier.Operation.ADD_VALUE
+                    ),
+                    EquipmentSlotGroup.MAINHAND)
                 .build()))
     );
     public static final DeferredItem<TrumpetItem> TRUMPET = ITEMS.register(
         "trumpet",
         () -> new TrumpetItem(new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<PursonsSwordItem> PURSONS_SWORD = ITEMS.register(
+        "pursons_sword",
+        () -> new PursonsSwordItem(new Item.Properties()
+            .rarity(Rarity.EPIC)
+            .durability(1800)
+            .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 4, -2.2F)))
+    );
+    public static final DeferredItem<PursonsShieldItem> PURSONS_SHIELD = ITEMS.register(
+        "pursons_shield",
+        () -> new PursonsShieldItem(new Item.Properties()
+            .rarity(Rarity.EPIC)
+            .durability(1200))
     );
 
     private MouthItems() {}

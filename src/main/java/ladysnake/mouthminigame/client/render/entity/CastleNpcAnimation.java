@@ -35,7 +35,8 @@ final class CastleNpcAnimation extends AnimationController {
         return PlayerAnimationController.BONE_POSITIONS.getOrDefault(name, Vec3f.ZERO);
     }
 
-    void apply(PlayerModel<DialogueNpc> model, DialogueNpc npc, String name, float age, float speed) {
+    void apply(PlayerModel<DialogueNpc> model, DialogueNpc npc, String name, float age, float speed,
+               boolean holdLast, boolean desync) {
         Animation animation = PlayerAnimResources.getAnimation(MouthMinigameMod.id(name));
         if (animation == null || animation.length() <= 0) return;
         if (clip != animation) {
@@ -44,10 +45,17 @@ final class CastleNpcAnimation extends AnimationController {
             clip = animation;
         }
         float elapsed = Math.max(0.0F, npc.gestureAge() + (age - npc.tickCount));
+        float offset = desync ? Math.floorMod(npc.getUUID().hashCode(), 97) * 0.73F : 0.0F;
         float phase = name.equals("knight_guard") ? Math.max(0, animation.length() - 0.001F)
-            : name.equals("asmoday_sleep") ? Math.min(animation.length() - 0.001F, elapsed)
-            : elapsed % animation.length();
+            : (holdLast || name.equals("asmoday_sleep")) ? Math.min(animation.length() - 0.001F, elapsed)
+            : (elapsed + offset) % animation.length();
         setupAnim(new AnimationData(speed, phase));
+        model.head.resetPose();
+        model.body.resetPose();
+        model.rightArm.resetPose();
+        model.leftArm.resetPose();
+        model.rightLeg.resetPose();
+        model.leftLeg.resetPose();
         applyPart(model.head, poses[0]);
         applyPart(model.body, poses[1]);
         applyPart(model.rightArm, poses[2]);

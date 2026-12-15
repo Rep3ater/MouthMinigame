@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import ladysnake.mouthminigame.common.castle.CastleReign;
 import ladysnake.mouthminigame.common.castle.CastleSecurity;
 import ladysnake.mouthminigame.common.chase.MouthArena;
 import ladysnake.mouthminigame.common.chase.MouthChaseMinigame;
@@ -149,13 +150,46 @@ public final class AsmodaySequence {
     }
 
     public static boolean stop(ServerPlayer player, boolean notify) {
+        return stop(player, notify, true);
+    }
+
+    public static void onLogout(ServerPlayer player) {
+        stop(player, false, false);
+    }
+
+    private static boolean stop(ServerPlayer player, boolean notify, boolean closeClientScreen) {
         Session session = SESSIONS.remove(player.getUUID());
         if (session == null) {
             return false;
         }
-        Cutscene.close(player);
+        if (closeClientScreen) {
+            Cutscene.close(player);
+        }
         Cutscene.clear(player);
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.server.getLevel(session.dimension);
+        if (level != null) {
+            if (level == player.serverLevel()) {
+                for (PaperEntity paper : level.getEntitiesOfClass(
+                    PaperEntity.class, player.getBoundingBox().inflate(128.0D)
+                )) {
+                    Entity owner = paper.getOwnerMob();
+                    if (owner != null && containsUuid(session.mobs, owner.getUUID())) {
+                        paper.discard();
+                    }
+                }
+            }
+            discardEncounterEntities(level, session);
+        }
+        player.removeEffect(MobEffects.DARKNESS);
+        player.removeEffect(UnknownIdentityEffects.UNKNOWN_IDENTITY);
+        MouthChaseMinigame.stopQuietly(player);
+        if (notify) {
+            player.sendSystemMessage(Component.literal("Asmoday sequence stopped."));
+        }
+        return true;
+    }
+
+    private static void discardEncounterEntities(ServerLevel level, Session session) {
         for (UUID id : session.mobs) {
             Entity entity = level.getEntity(id);
             if (entity != null) {
@@ -168,22 +202,6 @@ public final class AsmodaySequence {
                 entity.discard();
             }
         }
-        for (PaperEntity paper : level.getEntitiesOfClass(
-            PaperEntity.class,
-            player.getBoundingBox().inflate(128.0D)
-        )) {
-            Entity owner = paper.getOwnerMob();
-            if (owner != null && containsUuid(session.mobs, owner.getUUID())) {
-                paper.discard();
-            }
-        }
-        player.removeEffect(MobEffects.DARKNESS);
-        player.removeEffect(UnknownIdentityEffects.UNKNOWN_IDENTITY);
-        MouthChaseMinigame.stopQuietly(player);
-        if (notify) {
-            player.sendSystemMessage(Component.literal("Asmoday sequence stopped."));
-        }
-        return true;
     }
 
     public static void tick(MinecraftServer server) {
@@ -196,18 +214,7 @@ public final class AsmodaySequence {
                 Session session = entry.getValue();
                 ServerLevel level = server.getLevel(session.dimension);
                 if (level != null) {
-                    for (UUID id : session.mobs) {
-                        Entity entity = level.getEntity(id);
-                        if (entity != null) {
-                            entity.discard();
-                        }
-                    }
-                    if (session.asmodayUuid != null) {
-                        Entity entity = level.getEntity(session.asmodayUuid);
-                        if (entity != null) {
-                            entity.discard();
-                        }
-                    }
+                    discardEncounterEntities(level, session);
                 }
                 SESSIONS.remove(entry.getKey());
                 continue;
@@ -430,12 +437,19 @@ public final class AsmodaySequence {
             player.sendSystemMessage(Component.literal(
                 "You extended your hand. Asmoday will spare others, and you are trusted in his castle."
             ));
-        } else {
+        } else if (throneAsmoday != null && throneAsmoday.isAlive() && !throneAsmoday.isSpared()) {
+            boolean crowned = CastleReign.crown(returnLevel, session.thronePosition, player);
             spawnThroneMacePvper(returnLevel, player, session);
-            if (throneAsmoday != null) throneAsmoday.discard();
+            throneAsmoday.discard();
+            player.sendSystemMessage(Component.translatable(crowned ? "command.kingsrequiem.castle.crowned"
+                : "command.kingsrequiem.castle.throne_challenger"));
+        } else if (session.throneAsmodayUuid == null) {
+            spawnThroneMacePvper(returnLevel, player, session);
             player.sendSystemMessage(Component.literal(
                 "You ended Asmoday's tyranny. A challenger now guards the throne."
             ));
+        } else {
+            player.sendSystemMessage(Component.translatable("command.kingsrequiem.castle.succession_closed"));
         }
 
         // Remove the temporary arena copy and its mobs before returning to the saved castle
